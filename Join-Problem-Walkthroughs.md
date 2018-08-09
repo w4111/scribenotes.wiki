@@ -138,6 +138,8 @@ R<sub>1</sub> = T<sub>3</sub> Hash-INL T<sub>2</sub>
 |Secondary BTree INL                                |   ✖    |130     |  
 |Nested Loops                                      |40030  |400030  |   
 |Hash Join                                         |1050   |100050  | 
+
+
  We observe that the Index Nested Loop using the T1 Primary B-Tree Index is the least costly operation with a cumulative 90 page cost.  
 R<sub>2</sub> = R<sub>1</sub> Primary-B-Tree-INL T<sub>1</sub>
 </p></details>
