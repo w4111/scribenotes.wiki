@@ -27,4 +27,4 @@
 [[Playing With Constraints | Livecode---Playing-With-Constraints]] (5)  
 ***
 
-[[Contributors | contributors 2018F]]
+[[Contributors | contributors]]
