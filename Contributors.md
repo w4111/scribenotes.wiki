@@ -1,5 +1,5 @@
 Eugene Wu (ew2493)
-1. Created first entry in [[contributor's page | Contributors 2018F]]
+1. Created first entry in [[contributor's page | Contributors]]
 
 
 Your name (UNI)
