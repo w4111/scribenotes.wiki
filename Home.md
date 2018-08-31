@@ -34,32 +34,36 @@ There are multiple ways to contribute:
 
 **If you contribute, add your name in the [[Contributors|contributors]] page along with a _very_ short description of the contribution**
 
-### Sign Up
+### Sign Up to be Primary Lecture Scriber
 
-Reserve the lecture that you will scribe for by adding your github username next to the lecture number.  **Do not remove an existing username**  Working together is encouraged, *particularly* if you are scribing for the same topic..
+Sign up to be the primary scriber for a lecture.  This means you get control to edit, revamp, or create the page for the corresponding lecture for 3 weeks from the lecture.  After that, others in the class may contribute as well.
+
+Initial versions of scribe notes for most lecture topics have already been written.  You still have the opportunity to make those notes considerably easier to understand, and fleshed out, than they are now.   This includes clarifying possibly confusing points, providing motivation or cool examples, improving the organization, filling in gaps from the lecture by reading about the topic online or coming to OH, etc.
+
+Reserve the lecture that you will scribe for by adding your github username next to the lecture number.  **Do not remove an existing username** Up to 2 people can sign up for a given lecture.  You may sign up for at most one lecture.
 
 * LX: TOPIC (YOUR GITHUB USERNAME)
-* L2: Entity-Relationship Modeling (micklinISgood)
-* L3: Entity-Relationship Modeling (ggfisher)
-* L4: Relational Model (leighton613)
-* L5: Relational Model (davidkuhta)
-* L6: Relational Model (mayavanand?, davidkuhta)
-* L7: Relational Algebra (WillCC)
-* L8: Relational Algebra (sacrespo,kailichen)
-* L9: Relational Algebra (chjoanna)
-* L10: SQL (cchao595)
-* L11: SQL (zzhanzzhao)
-* L12: SQL (hermshermsherms)
-* L15: APIs (Wangler)
-* L16: Normalization (pw2393)
-* L17: Normalization (kellielu,micklinISgood)
-* L18: Physical Design (pyw2102,zw2396)
-* L19: Physical Design (shy2116, JisongLiu)
-* L20: Query Processing(YunxuanZhu，xw2337)
-* L21: Query Processing(xz2581,zw2396)
-* L22: Transaction Processing (agango, zhaosjason)
-* L23: Transaction Processing (harrybari, JisongLiu)
-* L24: Guest Lecture/Review (cp2923, simonzhang0158)
+* L2: Entity-Relationship Modeling ()
+* L3: Entity-Relationship Modeling ()
+* L4: Relational Model ()
+* L5: Relational Model ()
+* L6: Relational Model ()
+* L7: Relational Algebra ()
+* L8: Relational Algebra ()
+* L9: Relational Algebra ()
+* L10: SQL ()
+* L11: SQL ()
+* L12: SQL ()
+* L15: APIs ()
+* L16: Normalization ()
+* L17: Normalization ()
+* L18: Physical Design ()
+* L19: Physical Design ()
+* L20: Query Processing()
+* L21: Query Processing()
+* L22: Transaction Processing ()
+* L23: Transaction Processing ()
+* L24: Guest Lecture/Advanced Topics ()
 
 
 ### Credit
@@ -67,22 +71,18 @@ Reserve the lecture that you will scribe for by adding your github username next
 Extra credit may be earned for contributing to the scribe notes.  The credit will be assigned subjectively based on the quality and value of the written notes, and the amount that you contribute.  The most important aspect is that the edits are concrete contributions.  Some rough guidelines are the following:
 
 * >5%: above and beyond what is listed below.
-* 3-5%: write and edit the scribe contents for one lecture.  Of the quality that can be publicly shared and helpful to classmates.
-* <2%: adding new examples, fleshing out ambiguous text, and otherwise improvements on the order of paragraphs.
-* <1%: minor edits (e.g., typos) on the order of sentences
+* up to 5%: write the scribe notes for a lecture that does not yet exist on the Wiki. 
+* up to 2%: adding new examples, fleshing out ambiguous text, and otherwise improvements on the order of paragraphs.
+* ~0.5%: minor edits (e.g., typos) on the order of sentences
 * <0%: NOOP edits or those that introduce more errors/confusion than they remove.
 
 
 
-## Primary Scribe Content
 
-Your scribe notes should cover all the material covered in the lecture, as well as relevant references or examples for the covered material.  Your notes should be understandable to someone who has not been to the lecture.  In most cases, you should write in complete sentences so that the text can be easily followed.  Use numbered sections, subsections, etc. to organize the material hierarchically and with _meaningful_ titles.  Try to describe the motivation of the topic, the technical difficulties, solution ideas, solutions that don't work, and examples.
-
-You may use the lecture slides as a reference when writing the scribe notes.  You are expected to "fill in the gaps" by fleshing out the bullet points in the slides, going into more detail, and including examples as well as solutions to questions brought up in lecture or on piazza.
 
 ## Format
 
-Write your notes using Markdown with proper heading, lists, and code blocks.
+Write your notes using Markdown with proper heading, lists, and code blocks.  Render it to see if looks presentable!
 
 ## Timing
 
