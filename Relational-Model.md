@@ -13,8 +13,8 @@
 * widely used, runs the world's most workloads
 * major U.S. insurance companies use, while may not be adapted by new applications
 * tree structure:
- * with data layouts as tree structure
-* Cons:
+ * with data layouts as tree structure\
+**Cons:**
  * Limited ability to write arbitrary queries, needs for loops to navigate tree structure;
  * Changing hierarchy structure can breaks the whole application;
  * Lacks of physical data independence;
@@ -26,20 +26,20 @@
 * connected by named sets
 * graph structure
  * uses arrows: 1-many relationship;
- * uses at least one root for accessing the graph;
-* Cons:
+ * uses at least one root for accessing the graph;  
+**Cons:**
  * Complex without tool to guide in graph, and have to keep track of where you are in the graph
  * Must load all data while memory is expensive at that time
  * No physical nor logical data independence
 * Example: [Oracle CODASYL DBMS](http://www.oracle.com/technetwork/products/rdb/index-086844.html)
 
 ## Relational Model, 1970
-* [A relational model of data for large shared data banks](https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf) 
-* Key properties:
+* [A relational model of data for large shared data banks](https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf)   
+**Key properties:**
    * simple representation: table
    * set oriented model
-   * no physical data model needed
-* Pros and Cons
+   * no physical data model needed  
+**Pros and Cons**
    * Pros: simple
    * Cons: slow
 
@@ -77,12 +77,13 @@
  **DDL**: a syntax defining data structures, especially database schemas.[Ref: wiki](https://en.wikipedia.org/wiki/Data_definition_language)
 * `CREATE`: creates database, table or index.
 
-  ```sql 
+```sql
 CREATE TABLE Name(   -- syntax to create a table
     columnName columnType,
 ...
 )
-  ```
+```
+
 
 * `DROP`: destroys an existing database, table, index, or view
 * `ALTER`: modifies existing database object
@@ -93,7 +94,7 @@ CREATE TABLE Name(   -- syntax to create a table
 
 * **Domain Constraints** -- Attribution type
         
-  ```sql
+```sql
 CREATE TABLE Students (
     sid int,    -- syntax: colname type
     name text,  -- specific type of sid is int
@@ -101,12 +102,12 @@ CREATE TABLE Students (
     age int,
     gpa real
 )
-  ```
+```
    * Programmers can make type assumptions on data, and no need to check every time
    * Tells Database hints how to store data
 * **Null Constraints**
 
-  ```sql
+```sql
 CREATE TABLE Students(
     sid int NOT NULL, -- Default: can take NULL value
     name text,        -- NULL means empty/no value/ill defined/not exist/know nothing about
@@ -114,14 +115,15 @@ CREATE TABLE Students(
     age int,
     gpa real
     )
-  ```
+```
 * **[Functional Dependencies ](https://github.com/w4111/scribenotes/wiki/Normalization#iv-functional-dependency)**
 
 # Keys
 ## Candidate key
 * Conditions:
   1. Two distinct valid tuples cannot have same values (distinct);
-  2. This is not true for any subset of the key (minimal)
+  2. This is not true for any subset of the key (minimal);
+  3. Key value cannot be null
 * **superkey**: if (b) is false
 
 ## Primary key
