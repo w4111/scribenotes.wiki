@@ -34,6 +34,7 @@ There are multiple ways to contribute:
 
 **If you contribute, add your name in the [[Contributors|contributors]] page along with a _very_ short description of the contribution**
 
+<!--
 ### Sign Up to be Primary Lecture Scriber
 
 Sign up to be the primary scriber for a lecture.  This means you get control to edit, revamp, or create the page for the corresponding lecture for 3 weeks from the lecture.  After that, others in the class may contribute as well.
@@ -64,7 +65,7 @@ Reserve the lecture that you will scribe for by adding your github username next
 * L22: Transaction Processing ()
 * L23: Transaction Processing ()
 * L24: Guest Lecture/Advanced Topics ()
-
+-->
 
 ### Credit
 
