@@ -1,66 +1,63 @@
 # Lecture 7 Relational Algebra
 
-#####[Questions regrading to ISA relationships is at the end](#ISA_QA).
+##### Questions regrading to ISA relationships is at the [end](#ISA_QA).
 
 Relational algebra [Wikipedia](https://en.wikipedia.org/wiki/Relational_algebra)
 
-##Overview
+## Overview
 
-- relational algebra:   operational 
-  - clean query semantics : core fundamental operation 
+- relational algebra: operational 
+  - clean query semantics: core fundamental operation 
 - relational calculus: logical
-  - Grounded in mathematical notations , borrow from math analysis. 
+  - grounded in mathematical notations, borrow from math analysis. 
 
-##What's a query language?
-- Allows manipulate and `retrieve data` from database. 
+## What's a query language?
+- It allows us to manipulate and retrieve data from database. 
 - It is a domain specific language. 
 
 
-##Relational Algebra vs. Relational calculus 
-- Q: How many ways you can add two numbers to 3 ?  
-- Answer of Relational Algebra: 
-  - 1+2
-  - 3+0
-  - ...
-- Answer of Relational Calculus: 
+## Relational Algebra vs. Relational calculus 
+Q: How many ways you can add two numbers to 3 ?  
+- Answer in Relational Algebra: 
+  - Enumerate 1+2, 3+0, ...
+- Answer in Relational Calculus: 
   - {(a,b) | a,b are integers and a+b = 3}
 
 
-##Prelims
-- Query is a function over `relation instances` 
+## Prelims
+- Query is a function over _relation instances_
 
 - Relation
   - Instance is a set of tuples
   - Schema defines field names and types 
 
-- how are relations different than generic sets?
+- how are relations different from generic sets?
   - One can assume item structure due to schema
-  - Some algebra operations (x) need to be modified
+  - Some set operations need to be modified so that they can work with relations
 
 
-
-##5 Core operations
+## 5 Core operations
 - [PROJECT](#project)
 - [SELECT](#select)
 - [UNION](#union)
-- [SET DIFFERENCE](#setdifference)
+- [SET DIFFERENCE](#set-difference)
 - [CROSSPRODUCT](#crossproduct)
 
 
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/GraphForOperations.JPG)
 
-###<a id="project">PROJECT</a>
+## <a id="project">PROJECT</a>
 - Given attributes to reflect results
 - No duplicate results because PROJECT returns a set 
-- real systems typically don't remove duplicates because you want to know the distribution 
-and deleting duplication is expensive.
+- Real systems typically don't remove duplicates because you want to know the distribution 
+and deleting duplicates is expensive.
 
 
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/PROJECT.JPG)
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/ProjectExp.JPG)
 
- 
-###<a id="select">SELECT</a>
+
+## <a id="select">SELECT</a>
 
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/SELECT.JPG)
 - select subset of rows that satisfy condition 
@@ -78,85 +75,26 @@ and deleting duplication is expensive.
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/Commutatively5.JPG)
 
 
+### Comments on PROJECT and SELECT 
 
-###<a id="union setdifference">UNION,SET DIFFERENCE</a>
+##### Commutatively is allowed between PROJECT and SELECT. 
+##### Commutatively is not allowed if project different attributes.  
+
+If one table is very wide, use PROJECT to narrow down the columns first (think about efficiency).
+
+## <a id="union">UNION</a>
 - A op B = Result 
-- A and B must be union-compatible (types should be compatible )
-- union remove duplicate 
+- A and B must be union-compatible (types should be compatible)
+- union remove duplicate, because we are operating on relations, which are sets
 
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/Union2.JPG)
 
+## <a id="set-difference">SET DIFFERENCE</a>
+- A and B must be union-compatible
+
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/Union.JPG)
 
-![](https://github.com/WillCGitHub/scribenotes/blob/master/SETDIFFERENCE.JPG)
-
-
-###<a id="crossproduct">CROSSPRODUCT</a>
-- Vertically concatenate tables 
-- Rename duplicate names 
-- All pairwise combination 
-- Loose foreign key references 
-
-![](https://github.com/WillCGitHub/scribenotes/blob/master/Crossproduct.JPG)
-
-![](https://github.com/WillCGitHub/scribenotes/blob/master/Crossproduct2.JPG)
-
-
-##additional operations
-###interset
-- A and B must be union compatible 
-
-![](https://github.com/WillCGitHub/scribenotes/blob/master/IntersectExp.JPG)
-
-##Joins (3 types)
-General definition: cross-product followed by selections and projections (Ramakrishnan 107)
-
-###Condition Join (Theta Join)
-- Most general form of join
-- All fields of cross product retained
-- select(<sub>c</sub>)(A X B)
-
-###Equi-join
-- A special case of condition join where the join condition consists solely of equalities.
-- To avoid redundancy, left side of the equality is retained, right side dropped.
-- E.g., if the join condition is (R.name1 = S.name2), S.name2 is dropped as the final step of the join (after doing the cross product and selection)
-
-###Natural join
-- Further special case of equi-join in which equalities are specified on all fields having the same name.
-
-###Example: join where one of the conditions is an equality, the other not
-Consider the following join: T1⋈<sub>((T1.A>T2.C)∧(T1.B=T2.D))</sub>T2.
-
-Will the output contain fields (T1.A, T1.B, T2.C) or (T1.A, T1.B, T2.C, T2.D)?
-
-Answer: The join condition does NOT consist solely of equalities, so it is considered a theta join, not an equi join. Therefore, all fields of the cross product are retained. Output relation contains fields (T1.A, T1.B, T2.C, T2.D). (Table 1's fields come first)
-
-
-![](https://github.com/WillCGitHub/scribenotes/blob/master/EquiJoin.JPG)
-###divide 
-
-#####Commutatively is allowed between PROJECT and SELECT. 
-#####Commutatively is not allowed if project different attributes.  
-
-- If S1 is very wide, use project narrow down.
-  - think about efficiency 
-
-
-###<a id="ISA_QA">ISA Relationships Questions</a>
-
-- Users(uid, name)
-- Students(grades) isa Users
-- Staff(ratings) isa User
-
-Question
-- what if Employs table wants to reference Users? 
-- what if Employs table wants to reference Students and Staff?
-
-Constraints
-- Covering: must be an instructor or student 
-- Overlaps: can be an instructor and student
-
-##Set Difference and Performance
+### Set Difference and Performance
 
 Most operations are **monotonic**: 
 * The more input => the more output grows. 
@@ -178,21 +116,73 @@ Given Op1(Op2(table)), where Op1 takes 10 seconds, and Op2 takes 10 seconds:
 
 Note: when aggregating data, there is usually an elegant incremental solution. 
 
-##Recap: Joins
+![](https://github.com/WillCGitHub/scribenotes/blob/master/SETDIFFERENCE.JPG)
+
+
+## <a id="crossproduct">CROSSPRODUCT</a>
+- Vertically concatenate tables 
+- Rename duplicate names 
+- All pairwise combination 
+- Loose foreign key references 
+
+![](https://github.com/WillCGitHub/scribenotes/blob/master/Crossproduct.JPG)
+
+![](https://github.com/WillCGitHub/scribenotes/blob/master/Crossproduct2.JPG)
+
+
+## Additional Operations
+- [INSERSECT](#intersect)
+- [JOIN](#join)
+- [DIVISION](#division)
+
+## <a id="intersect">INSERSECT</a>
+- A and B must be union compatible 
+
+![](https://github.com/WillCGitHub/scribenotes/blob/master/IntersectExp.JPG)
+
+## <a id="join">JOIN (3 types)</a>
+General definition: cross-product followed by selections and projections (Ramakrishnan '07)
+
+### Condition Join (Theta Join)
+- Most general form of join
+- All fields of cross product retained
+- select(<sub>c</sub>)(A X B)
+
+### Equi-join
+- A special case of condition join where the join condition consists solely of equalities.
+- To avoid redundancy, left side of the equality is retained, right side dropped.
+- E.g., if the join condition is (R.name1 = S.name2), S.name2 is dropped as the final step of the join (after doing the cross product and selection)
+
+### Natural join
+- Further special case of equi-join in which equalities are specified on all fields having the same name.
+
+![](https://github.com/WillCGitHub/scribenotes/blob/master/EquiJoin.JPG)
+
+#### Example: join where one of the conditions is an equality, the other not
+Consider the following join: T1⋈<sub>((T1.A>T2.C)∧(T1.B=T2.D))</sub>T2.
+
+Will the output contain fields (T1.A, T1.B, T2.C) or (T1.A, T1.B, T2.C, T2.D)?
+
+Answer: The join condition does NOT consist solely of equalities, so it is considered a theta join, not an equi join. Therefore, all fields of the cross product are retained. Output relation contains fields (T1.A, T1.B, T2.C, T2.D). (Table 1's fields come first)
+
+### Recap
 * The definition of joins is you do the cross-product, and then filter.
 * Join only takes two tables as input. Need to decide which two tables join first.
 * Joins are very popular and are natively supported.
 
 Note: We can’t express left outer join and right outer join in relational algebra. The reason is we haven’t introduced NULL in this model.
 
-##Relational Operator: Set Division 
+## <a id="division">DIVISION</a>
 **General Form:**
 * Relations: A(x,y) and B(y). 
 * Division: A/B = { <x> | ∀y ∈ B<x,y> ∈ A }
+* Note that here x and y can represent a set of fields. The result of A/B will have the same schema as the set of fields specified by x. For example, for A(f1, f2, f3, f4) and B(f1, f3), A/B has schema (f2, f4). 
+
 **Example:** 
 * Relations: A(name,bid) and B(bid), where name is a student’s name and bid is a book ID. 
 * Division: A/B = { <name> | ∀bid ∈ B<name,bid> ∈ A }
 * Meaning: Find ALL students that have reserved all books. 
+
 **Meaning:** 
 * Used to express “ALL.”
 * Example: Which students are registered in ALL courses given by Prof. Wu? 
@@ -206,40 +196,29 @@ Division is not supported in most systems:
 * Blocking operation. Not monotonic.
 * There are alternative methods to accomplish “ALL” statements. 
 
-##Examples of Set Division 
+### How to Express Set Division?
+* Find all x's not “disqualified” by some y in B.
 
-A/R1
-![](https://github.com/sacrespo/ScribeNotes/blob/master/1.png)
-
-A/R2
-![](https://github.com/sacrespo/ScribeNotes/blob/master/2.png)
-
-A/R3
-![](https://github.com/sacrespo/ScribeNotes/blob/master/3.png)
-
-##How to Express Set Division?
-* Find all xs not “disqualified” by some y in B.
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/4.png)
-
 
 **Meaning:** 
 * Disqualified: Students that do not reserve the particular books.
 * Final answer: All students minus disqualified students.
 
-## Additional Notes on Set Division
-###Division can be thought of in relation to the Cross Product
+### Additional Notes on Set Division
+### 1. Division can be thought of in relation to the Cross Product
 If A / B = C, B X C is a subset of A 
-#####Explanation and Example
+#### Explanation and Example
 From the above example, 
 * C(sid), or A/B can be thought of as "all students who have reserved all books"
 * B(bid) is the set of all books 
-* A (sid,bid) is the set of all reservations
+* A(sid, bid) is the set of all reservations
 
 Thus, 
 * B X C yields the set of reservations that have been made by "all students who have reserved all books", a subset of A
 Following, if every student in A had reserved all books in B, then A / B = C and B x C = A. 
 
-### Division as an SQL Query follows the principle of double negation 
+### 2. Division as an SQL Query follows the principle of double negation 
 In SQL queries, division A (sid, bid) / B(bid) is implemented using double negation. 
 
 #### SQL Query for above division example
@@ -270,49 +249,83 @@ This query can be explained from the *innermost* loop to the *outermost* loop -
 * 2 = Selected all the books that the student has not reserved
 * 1 = Select students where (query 2) returns empty, or where there are  no books that the student hasn't reserved
 
-### Division is affected by the number of attributes used in both the divisor and dividend
+### 3. Division is affected by the number of attributes used in both the divisor and dividend
 The number of attributes in the tables used by division matter in obtaining the correct result of division. 
 For example, 
 + Let there be tables A(x, a1, a2) and B(x). 
 + Let A1 = π <sub>x,a1</sub>(A) 
-+ π <sub>a1</sub>(  A / B ) will not yield the same results as A1 / B. 
++ π <sub>a1</sub>(A / B) will not yield the same results as A1 / B. 
 
 #### Explanation
-**Given tables A(x, a1,a2,...an) and B(x), then A / B finds all instances of (a1,a2..an) that contain every x in B.**
+**Given tables A(x, a1, a2, ..., an) and B(x), then A / B finds all instances of (a1, a2, ..., an) that contain every x in B.**
 
 * For table A1, this means A1(x,a1)/B(x) will yield a table C(a1) with every value a1 that has every x in B. 
 
 * However, for table A, this means π<sub>a1</sub>( A/B ) will yield a table C(a1) with the a1 value from every pair (a1,a2) that has every x in B. 
 
- *Following, even though a value of a1 may contain every x in B and be in A1/B, a pair of (a1,a2) may not contain every x in B, and may result in that a1 value being in A1/B but excluded from the result of π <sub>a1</sub>(  A / B ).*
+*Following, even though a value of a1 may contain every x in B and be in A1/B, a pair of (a1,a2) may not contain every x in B, and may result in that a1 value being in A1/B but excluded from the result of π <sub>a1</sub>(  A / B ).*
 
 **So to obtain the correct value for division, perform necessary projections on the divisor and dividend tables before executing the division.**
 
-##More Examples
+### Examples of Set Division 
+
+A/R1
+
+![](https://github.com/sacrespo/ScribeNotes/blob/master/1.png)
+
+A/R2
+
+![](https://github.com/sacrespo/ScribeNotes/blob/master/2.png)
+
+A/R3
+
+![](https://github.com/sacrespo/ScribeNotes/blob/master/3.png)
+
+#### More Examples
+
 Tables: Book(rid, type) Reserve(sid,rid) Students(sid)
 * Name of students that reserved DB books
+
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/5.png)
 
 Note: If there are many attributes and records, the cardinality is high. The latter one is a more efficient query.
 Note: Query optimizer can find the more efficient query!
 
 * Students that reserved DB or HCI book (Hint: or operation)
+
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/6.png)
 
 * Students that reserved DB and HCI book (Hint: find two sets, and perform intersection)
+
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/7.png)
 
 * Students that reserved all books
+
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/8.png)
 
 If primary key of Reserve is (sid, rid) and we forget to use sid, rid, we will still end up with the same result.
 
 * Students that reserved all horror books
+
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/9-1.png)
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/9-2.png)
 
+## <a id="ISA_QA">ISA Relationships Questions</a>
 
-##Why learn relational algebra? 
+- Users(uid, name)
+- Students(grades) ISA Users
+- Staff(ratings) ISA User
+
+Question
+- what if Employs table wants to reference Users? 
+- what if Employs table wants to reference Students and Staff?
+
+Constraints
+- Covering: must be an instructor or student 
+- Overlaps: can be an instructor and student
+
+
+## Why learn relational algebra? 
 
 Relational algebra is a language benchmark: if a language can express something as well as relational algebra, it is considered good. 
 
@@ -322,5 +335,5 @@ Relational algebra is a language benchmark: if a language can express something 
 * Equi-Joins are a lifestyle.  
 
 **Cons:**
-* Limits on nulls,aggregation, recursion, and duplicates, which cannot be expressed. 
+* Limits on nulls, aggregation, recursion, and duplicates, which cannot be expressed. 
 * All of the above can be carried out in other ways. 
