@@ -9,5 +9,9 @@ Arjun Srivatsa (ass2186)
 2. Added examples for division in the relational algebra page
 3. Organizational changes in relational algebra page, removed irrelevant content(ISA question).
 
+Ziao Wang (zw2498)
+1. Fix the WRONG statement regarding superkey and candidate key in midterm1 study guide.
+2. Fix some format errors in that page.
+
 Your name (UNI)
 1. your contribution
