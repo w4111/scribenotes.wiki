@@ -324,20 +324,6 @@ If primary key of Reserve is (sid, rid) and we forget to use sid, rid, we will s
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/9-1.png)
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/9-2.png)
 
-## <a id="ISA_QA">ISA Relationships Questions</a>
-
-- Users(uid, name)
-- Students(grades) ISA Users
-- Staff(ratings) ISA User
-
-Question
-- what if Employs table wants to reference Users? 
-- what if Employs table wants to reference Students and Staff?
-
-Constraints
-- Covering: must be an instructor or student 
-- Overlaps: can be an instructor and student
-
 
 ## Why learn relational algebra? 
 
