@@ -292,6 +292,9 @@ A/R3
 
 ![](https://github.com/sacrespo/ScribeNotes/blob/master/3.png)
 
+An example with multiple fields in common: 
+
+![](https://github.com/arjunsrivatsa/scribenotes/blob/master/division.jpg)
 #### More Examples
 
 Tables: Book(rid, type) Reserve(sid,rid) Students(sid)
