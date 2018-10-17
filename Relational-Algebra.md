@@ -165,6 +165,10 @@ Will the output contain fields (T1.A, T1.B, T2.C) or (T1.A, T1.B, T2.C, T2.D)?
 
 Answer: The join condition does NOT consist solely of equalities, so it is considered a theta join, not an equi join. Therefore, all fields of the cross product are retained. Output relation contains fields (T1.A, T1.B, T2.C, T2.D). (Table 1's fields come first)
 
+## Example of Thetajoin, natural join, and equi-join
+# Theta Join 
+![](https://github.com/arjunsrivatsa/scribenotes/blob/master/theta.PNG)
+First the cross product is computed between each pair of tuples in tables S1 and R1. Then for each tuple, we check if the theta condition holds. In this case we check whether S1.sid is less than R1.sid and select those tuples for which it is true
 ### Recap
 * The definition of joins is you do the cross-product, and then filter.
 * Join only takes two tables as input. Need to decide which two tables join first.
