@@ -166,9 +166,16 @@ Will the output contain fields (T1.A, T1.B, T2.C) or (T1.A, T1.B, T2.C, T2.D)?
 Answer: The join condition does NOT consist solely of equalities, so it is considered a theta join, not an equi join. Therefore, all fields of the cross product are retained. Output relation contains fields (T1.A, T1.B, T2.C, T2.D). (Table 1's fields come first)
 
 ## Example of Thetajoin, natural join, and equi-join
-# Theta Join 
+### Theta Join 
 ![](https://github.com/arjunsrivatsa/scribenotes/blob/master/theta.PNG)
 First the cross product is computed between each pair of tuples in tables S1 and R1. Then for each tuple, we check if the theta condition holds. In this case we check whether S1.sid is less than R1.sid and select those tuples for which it is true
+### Equi-join
+![](https://github.com/arjunsrivatsa/scribenotes/blob/master/equijoin.PNG)
+Since the equi-join is just a special case of theta join with the selection criterion being an equality, we apply the same thought process as before, first taking the cross product, then filtering via pairs where S1.sid = R1.sid 
+The crucial difference between this and theta join is only one copy of the attribute field is kept in the final results. For example, we can see only one copy of the sid attribute in the final table.
+### Natural join
+![](https://github.com/arjunsrivatsa/scribenotes/blob/master/natural%20join.jpg)
+The main difference between this and equijoin is that is checks ALL fields which share common attributes between the two tables. The algorithm for finding the natural join is as follows. First compute the cross product(like always), then discard the tuples for which attribute(table 1) != attribute(table2) for all attributes in common between tables. At the end, discard one column of each similar attribute. The final example within the image illustrates the case with more than one similar attribute. 
 ### Recap
 * The definition of joins is you do the cross-product, and then filter.
 * Join only takes two tables as input. Need to decide which two tables join first.
