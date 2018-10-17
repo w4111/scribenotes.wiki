@@ -6,5 +6,6 @@ Yuxuan Mei (ym2552)
 
 Arjun Srivatsa (ass2186)
 1. Added examples and definitions/clarifications for how to compute theta join, natural join, and equi-join
+
 Your name (UNI)
 1. your contribution
