@@ -197,6 +197,7 @@ WHERE qualification
       `SELECT S1.sid`  
       `FROM   Sailors AS S1, Sailors AS S2`  
       `WHERE  S1.age > S2.age`   
+![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img4.png)
       ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img4.png)
       <details>
          <summary>And if we want additional fields we must label them explicitly</summary>
