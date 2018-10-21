@@ -299,8 +299,7 @@ Break query into smaller parts first. First, we take a look at Sailor 1.
 ![](https://github.com/cchao595/scribenotes/blob/master/5a.png)
 <br/>
 Hint says that we can look at the negation of boats reserved by Sailor 1.
-<br/>
-![](https://github.com/cchao595/scribenotes/blob/master/9.png) 
+<br/> 
 ![](https://github.com/cchao595/scribenotes/blob/master/6.png) 
 <br/>
 For each boat, we want only boats that have not been reserved by Sailor 1. Equivalent statement: Select the boats which have not been reserved by Sailor 1.
