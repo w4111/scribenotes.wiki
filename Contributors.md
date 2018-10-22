@@ -4,6 +4,9 @@ Eugene Wu (ew2493)
 Yuxuan Mei (ym2552)
 1. Reorganized notes on [relational algebra](https://github.com/w4111/scribenotes/wiki/Relational-Algebra) so that it's more by topic and coherent; added one sentence about the schema of division result; general style fixing.
 
+Victoria Yang (vjy2102)
+1. Fixed formatting for [relational model](https://github.com/w4111/scribenotes/wiki/Relational-Model) so that the SQL code would show up and other small formatting errors.
+
 Arjun Srivatsa (ass2186)
 1. Added examples and definitions/clarifications for how to compute theta join, natural join, and equi-join
 2. Added examples for division in the relational algebra page
