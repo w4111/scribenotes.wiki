@@ -93,7 +93,7 @@ See below: functional dependencies and normal forms
 
 Intuitively, FD X->Y means that if two tuples agree on the values in attributes X, they mush also agree on the values in attributes Y. 
 
-#### Example 3: FDs
+#### Example 3_1: FDs
 
 <img src="https://github.com/pw2393/testrepo/blob/master/example3.png" width="450">
 
@@ -103,6 +103,19 @@ Intuitively, FD X->Y means that if two tuples agree on the values in attributes 
 
 For `sid -> name, address`, sid sufficient to identify name and address, but not hobby.
 In other words, if 2 records have the same sid, their name and address are the same.
+
+#### Example 3_2: 
+a | b | c | d
+1 | 1 | 1 | 1
+2 | 2 | 2 | 1
+2 | 3 | 4 | 1
+3 | 4 | 5 | 1
+4 | 5 | 6 | 1
+
+If the FDs are:
+a -> bc
+c -> d
+Then the table violates.
 
 #### Note that
 * A functional dependency is a integrity constraint. It is a statement about _all_ instances of relations.
