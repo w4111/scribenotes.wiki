@@ -18,7 +18,7 @@ In general, redundancy is bad. We want to find a systematic way to solve this pr
 <img src="https://github.com/pw2393/testrepo/blob/master/example1.PNG" width="450">
 
 Some information are stored repeated, e.g. (Eugene, amsterdam), (Bob, 40th), (cheese, $).
-These redundancies lead to anomalies:
+These redundancies lead to anomalies (inconsistence):
 
 * Update Anomaly
   * In Example: If we update Eugene's address, we need to change every record related to Eugene. The same for Bob.
@@ -29,6 +29,9 @@ These redundancies lead to anomalies:
 * Deletion Anomaly: 
   * In Example: If we delete a hobby e.g. swimming, Shaq's record will be deleted unless it's allowed to update all 'swimming' to 'NULL'.
   * Definition: It may not be possible to delete certain information without losing some other information.
+
+** A Possible Approach
+We can decompose a table into smaller table. Unfortunately, not all decompositions are good. For example, if we decompose the above table into person(sid, name, addr, cost) and personhobby(sid, hobbyname), then it is not clear which cost goes to which hobby, as the two tables only have one common field -- sid.
 
 # III. Decomposition
 1. What is decomposition?
