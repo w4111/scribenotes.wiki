@@ -119,9 +119,7 @@ a | b | c | d
 
 This table is not consistent with the following FDs:
 
-a -> bc
-
-c -> d
+a -> bc, c -> d.
 
 
 
