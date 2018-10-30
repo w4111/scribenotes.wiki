@@ -106,16 +106,22 @@ In other words, if 2 records have the same sid, their name and address are the s
 
 #### Example 3_2: 
 a | b | c | d
+
 1 | 1 | 1 | 1
+
 2 | 2 | 2 | 1
+
 2 | 3 | 4 | 1
+
 3 | 4 | 5 | 1
+
 4 | 5 | 6 | 1
 
 If the FDs are:
 a -> bc
 c -> d
 Then the table violates.
+
 
 #### Note that
 * A functional dependency is a integrity constraint. It is a statement about _all_ instances of relations.
