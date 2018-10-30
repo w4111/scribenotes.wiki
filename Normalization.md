@@ -117,10 +117,13 @@ a | b | c | d
 
 4 | 5 | 6 | 1
 
-If the FDs are:
+This table is not consistent with the following FDs:
+
 a -> bc
+
 c -> d
-Then the table violates.
+
+
 
 
 #### Note that
