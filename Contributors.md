@@ -16,5 +16,9 @@ Ziao Wang (zw2498)
 1. Fix the WRONG statement regarding superkey and candidate key in midterm1 study guide.
 2. Fix some format errors in that page.
 
+Yiguang Zhang (yz3423)
+1. Added Example 3_2 to the Normalisation lecture.
+2. Added Example 3_3 to the Normalization lecture.
+
 Your name (UNI)
 1. your contribution
