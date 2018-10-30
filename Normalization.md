@@ -121,9 +121,24 @@ This table is not consistent with the following FDs:
 
 a -> bc, c -> d.
 
+#### Example 3_3: primary key and redundancy
+a | b | c |  d  | e
 
+1 | 2 | 2 | cat | 1
 
+1 | 2 | 2 | dog | 2
 
+2 | 3 | 3 | dog | 2
+
+Suppose the FDs are:
+
+a -> bc, d->e.
+
+Here, neither ``a'' nor ``d'' can be a primary key. Then we can add data to make the above table clearly redundant. For example, if we add one row 
+
+3 | 4 | 4 | dog | 2,
+
+then dog and 2 shows redundancy.
 #### Note that
 * A functional dependency is a integrity constraint. It is a statement about _all_ instances of relations.
 * Redundancy depends on FDs (SUPER IMPORTAANT): 
