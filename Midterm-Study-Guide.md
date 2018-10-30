@@ -163,7 +163,7 @@ Here, the combination of {eid,eage} and {eid,ename} are both candidate keys.
 
 ***superkey***
 
-A ***superkey*** is a candidate key plus more attributes. Superkey is NOT a candidate key because it does not satisfy that "for any subset of the it, it could NOT uniquely identify a tuple".
+A ***superkey*** is a candidate key plus zero or more attributes. Superkey is NOT a candidate key because it does not satisfy that "for any subset of the it, it could NOT uniquely identify a tuple". However, keys are superkey according to its definition.
 
 Example:
 
