@@ -30,8 +30,8 @@ These redundancies lead to anomalies (inconsistence):
   * In Example: If we delete a hobby e.g. swimming, Shaq's record will be deleted unless it's allowed to update all 'swimming' to 'NULL'.
   * Definition: It may not be possible to delete certain information without losing some other information.
 
-* A Possible Approach
-We can decompose a table into smaller table. Unfortunately, not all decompositions are good. For example, if we decompose the above table into person(sid, name, addr, cost) and personhobby(sid, hobbyname), then it is not clear which cost goes to which hobby, as the two tables only have one common field -- sid.
+* A Possible Approach:
+we can decompose a table into smaller table. Unfortunately, not all decompositions are good. For example, if we decompose the above table into person(sid, name, addr, cost) and personhobby(sid, hobbyname), then it is not clear which cost goes to which hobby, as the two tables only have one common field -- sid.
 
 # III. Decomposition
 1. What is decomposition?
