@@ -9,6 +9,7 @@ Quick review on steps for a new application
 
 
 # II. Redundancy and Anomalies
+In general, redundancy is bad. We want to find a systematic way to solve this problem.
 #### Example 1: 
 * people have names and addresses 
 * hobbies have costs
