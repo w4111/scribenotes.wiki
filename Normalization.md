@@ -54,7 +54,21 @@ For example, a relation with attributes (ABCD) can be replaced with (AB,BCD) or 
 ### 2. What criteria of decomposition do we care?
 #### Example 2_1: A bad attempt
 
-<img src="https://github.com/pw2393/testrepo/blob/master/example2_1.PNG" width="450">
+|   sid(key)    | name           |  address  |   cost   |
+| ------------- |:--------------:|:---------:|---------:|
+|       1       |       Eugene   | amsterdam |  $$      |
+|       1       |       Eugene   | amsterdam |  $       |
+|       2       |       Bob      |   40th    |  $$$     |
+|       2       |       Bob      |   40th    |  $       |
+|       4       |      Shaq      |  florida  |  $       |
+
+|   sid(key)    |  hobby  |
+| ------------- |:-------:|
+|       1       |  trucks |
+|       1       |  cheese |
+|       2       |  paint  |
+|       2       |  cheese |
+|       4       |swimming |
 
 This is a bad attempt because you loose information in the decomposition, making it a lossy decomposition. Additionally it uses the same amount of memory to store the data so there is no benefit to decomposing the table in this way. 
 
