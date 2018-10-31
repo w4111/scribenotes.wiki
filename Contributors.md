@@ -21,6 +21,7 @@ Yiguang Zhang (yz3423)
 2. Added Example 3_3 to the Normalization lecture.
 3. Fixed the table of Example 1 in the Normalization lecture (the original link to the image was invalid).
 4. Fixed the table of Example 2_1 in the Normalization lecture (the original link to the image was invalid).
+5. Fixed the table of Example 3_1 in the Normalization lecture (the original link to the image was invalid).
 
 Your name (UNI)
 1. your contribution
