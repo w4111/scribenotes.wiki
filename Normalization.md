@@ -15,7 +15,13 @@ In general, redundancy is bad. We want to find a systematic way to solve this pr
 * hobbies have costs
 * many-to-many relationship between people and hobbies
 
-<img src="https://github.com/pw2393/testrepo/blob/master/example1.PNG" width="450">
+|   sid(key)    | name           |  address  |  hobby  |   cost   |
+| ------------- |:--------------:|:---------:|:-------:|---------:|
+|       1       |       Eugene   | amsterdam |  trucks |  $$      |
+|       1       |       Eugene   | amsterdam |  cheese |  $       |
+|       2       |       Bob      |   40th    |  paint  |  $$$     |
+|       2       |       Bob      |   40th    |  cheese |  $       |
+|       4       |      Shaq      |  florida  |swimming |  $       |
 
 Some information are stored repeated, e.g. (Eugene, amsterdam), (Bob, 40th), (cheese, $).
 These redundancies lead to anomalies (inconsistence):
