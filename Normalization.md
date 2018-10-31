@@ -132,30 +132,24 @@ For `sid -> name, address`, sid sufficient to identify name and address, but not
 In other words, if 2 records have the same sid, their name and address are the same.
 
 #### Example 3_2: 
-a | b | c | d
-
-1 | 1 | 1 | 1
-
-2 | 2 | 2 | 1
-
-2 | 3 | 4 | 1
-
-3 | 4 | 5 | 1
-
-4 | 5 | 6 | 1
+| a | b | c | d |
+| - |:-:|:-:| -:|
+| 1 | 1 | 1 | 1 |
+| 2 | 2 | 2 | 1 |
+| 2 | 3 | 4 | 1 |
+| 3 | 4 | 5 | 1 |
+| 4 | 5 | 6 | 1 |
 
 This table is not consistent with the following FDs:
 
 a -> bc, c -> d.
 
 #### Example 3_3: primary key and redundancy
-a | b | c |  d  | e
-
-1 | 2 | 2 | cat | 1
-
-1 | 2 | 2 | dog | 2
-
-2 | 3 | 3 | dog | 2
+| a | b | c | d | e |
+| - |:-:|:-:|:-:| -:|
+| 1 | 2 | 2 | cat | 1 |
+| 1 | 2 | 2 | dog | 2 |
+| 2 | 3 | 3 | dog | 2 |
 
 Suppose the FDs are:
 
