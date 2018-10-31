@@ -115,7 +115,14 @@ Intuitively, FD X->Y means that if two tuples agree on the values in attributes 
 
 #### Example 3_1: FDs
 
-<img src="https://github.com/pw2393/testrepo/blob/master/example3.png" width="450">
+
+|   sid(key)    | name           |  address  |  hobby  |   cost   |
+| ------------- |:--------------:|:---------:|:-------:|---------:|
+|       1       |       Eugene   | amsterdam |  trucks |  $$      |
+|       1       |       Eugene   | amsterdam |  cheese |  $       |
+|       2       |       Bob      |   40th    |  paint  |  $$$     |
+|       2       |       Bob      |   40th    |  cheese |  $       |
+|       4       |      Shaq      |  florida  |swimming |  $       |
 
 * sid -> name, address 
 * hobby -> cost
