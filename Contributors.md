@@ -22,6 +22,8 @@ Yiguang Zhang (yz3423)
 3. Fixed the table of Example 1 in the Normalization lecture (the original link to the image was invalid).
 4. Fixed the table of Example 2_1 in the Normalization lecture (the original link to the image was invalid).
 5. Fixed the table of Example 3_1 in the Normalization lecture (the original link to the image was invalid).
+6. Added the definition of sound and complete in the Normalization lecture.
+7. Added Example 4.2.2 to the Normalization lecture.
 
 Your name (UNI)
 1. your contribution
