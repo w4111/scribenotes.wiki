@@ -625,6 +625,10 @@ Relation `ABCDE`, FDs `A->BCDE`, `B->C`, `D->EC`.
 4. `D->C` is missing
 5. 3NF: `BC`, `DE`, `ABD`, `DC`
 ```
+
+Example 3:
+Decomposing the table `ABCD` with FDS `AB ->C`, `C->B`, `AB - >D` results in 4 tables: `ACD`, `ABC`, `ABD`, and `CB`.
+
 ## Practice problem and strategy to find minimal cover
 Find minimal cover for R(ABCDE) F={A->D, BC->AD, C->B, E->A, E->D}
 
