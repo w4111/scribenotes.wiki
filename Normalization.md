@@ -478,7 +478,7 @@ If there's a closure (a maximally expanded set of functional dependencies), then
 
 Minimum covers are not necessarily unique
 
-Examples:
+Examples 4.2.1:
 Consider the set A->B, ABC->E, EF->G, ACF->EG
 
 1. First convert to standard form (only one attribute on the right side):
@@ -489,6 +489,17 @@ Consider the set A->B, ABC->E, EF->G, ACF->EG
 3. Delete redundant FD's
     * A->B, AC->E, EF->G
         * ACF->E implied by AC->E (a smaller set of attributes that determines E), ACF->G implied by AC->E EF->G (we can substitute AC for E to get ACF->G to reconstruct this dependency)
+
+
+Example 4.2.2:
+Consider the set ABC -> DE, A -> DB, B -> DC.
+
+1. First convert to standard form:
+    * **ABC ->D**, **ABC ->E**, **A ->D**, **A ->B**, **B->D**, **B->C**.
+2. Minimise left side
+    * **A ->D**, **A ->E**, A ->D, A ->B, B->D, B->C.
+3. Remove Redundant ones:
+    * A ->E, A ->B, B->D, B->C.
 
 ## Principled Decomposition
 
