@@ -420,6 +420,10 @@ We can construct a closure of a set F using Armstrong's axioms
 * Transitivity: if X->Y and Y->Z, then X->Z
     * Apply them in sequence. If we know (x, y), we know that from X=x we can get Y=y. Similarly, if we know (y, z), we know that from Y=y we can get Z=z. Therefore, from X=x we can get Y=y, and since we know y, we can get Z=z. 
 
+These rules are sound and complete.
+* Sound: doesn’t produce FDs not in the closure.
+* Complete: doesn’t miss any FDs in the closure.
+
 Example: Consider the functional dependency F=(A->B, B->C, CB->E)
 Is A->E in the closure?
 Solution: 
