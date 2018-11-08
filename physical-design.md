@@ -115,6 +115,11 @@ Note: Typically multiple of 4 kBs
 * MySQL: 16kB
 * MongoDB: 32kB
 
+### Strategies for Fast Data Access
+* Amortize: sequentially read & write big chunks of bytes
+* Cache popular blocks
+* Pre-fetch what you will need later
+
 ### Disk Space Interface
 Below is the API. There are 4 ways of access things.
 
