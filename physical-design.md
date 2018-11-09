@@ -11,9 +11,13 @@
 3. It allows us to retrieve any page at a (more or less) fixed cost per page. However, if we read several pages in the order that they are stored physically, the cost can be much less than the cost of reading the same pages in a random order.
 
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/Physical-Design/disk.png?raw=true)
-
+- There is a total of 5 layers. Each of which is considered a separate component in the database management system software.
+- Query Optimization and Execution: This is the layer that processes the query we wrote. It's parse it, checks the syntax and verify the SQL query. For example, it checks whether the table to the in the from clause exist or not or any typos in the query. Then comes all the possible relational plans, which are different ways of ordering the relational algebra. The optimizer finds the best plan base on the time cost.
+- Relational Operators: This layer takes the query from the above layer and implement the necessary relational operator. This layer is also called the execution engine, because execute the query above.
+- Files and Access Methods: This layer organizes the tables, indexes as groups of pages in a "logical file". All the layers under this layer only works with pages because they are more easily manageable. There are many ways to organize pages; heap files are mention below.
+- Buffer Manager: This software layer that is responsible for bringing pages from disk to main memory as needed. (p232)  In addition, there is a limit on how many pages this manager contains. 
 - Disk space manager : The lowest layer of the DBMS software manage space on disk, where the data is stored. Disk space manager supports the concept of a page as a unit data, and provide commands to allocate or deallocate a page and read or write a page. Higher layers allocate, deallocate, read, and write pages through (routines provided by) this layer.(p231)
-- Buffer Manager: the software layer that is responsible for bringing pages from disk to main memory as needed. (p232)
+
 
 ## $ Matters 
  Data is literally driven by money.
@@ -165,7 +169,7 @@ DiskInterface: API, four ways of accessing things
 ### A data page is just a bunch of records + two pointers 
 - Each data page as a pointer to the next and previous data page
 - If we want to read and write data, we will start at the first page, and read on until the record I care about. 
-- Since this is unordered, we have to read all the pages. This is the dumbest way of representing it.
+- Since this is unordered, looking up records will still require reading potentially all the pages. This is the dumbest way of representing it.
 - Smarter way: keep track of which pages have full data and which pages have free space. (as shown in the image below).
 
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/Physical-Design/heapFile.png?raw=true)
@@ -174,9 +178,9 @@ DiskInterface: API, four ways of accessing things
 - We can have pointers to all pages. Instead of single header page, we use a directory. 
 - You keep track of two numbers: the data page it points to, the amount of free space. 
 - Small constant cost to reading the directory to find which pages are free if you want to insert data
-- If you want to read data, this way still requires you to read everything. 
+- Note that there is there are multiple data page rather than one is because when a record is removed from a full data page, the pointer of that page is reassigned to the end of the data page with free space.
 - Even smarter: we can ensure the pages are sorted. In order to do that, the directory also has to keep track of the minimum and maximum value of all the data in each page. This will allow us to do binary search faster. Slightly faster if we start storing more information in the header page. 
-
+- If you want to search for specific records, this way still requires you to read everything . 
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/Physical-Design/directory.png?raw=true)
 
 ##L20: Disk Storage, Heap Files, B+ Trees, Hash Files, Single Operation Optimizations
@@ -212,6 +216,7 @@ We need something to tell us where the pages are and what they contain without h
 ### Reason for using index
 - **Idea:** If you know you’re going to do something often, it’s worthwhile to make sure it can be done fast
  - Abraham Lincoln: "If I had eight hours to chop down a tree, I'd spend six sharpening my ax."
+ - Eugene Wu: "If I had eight hours to chop down a tree, I'd spend six organizing my indexes." Fall 2018
 - **Point:** Creating and storing indexes on pages takes up additional space; however, the amount of space is relatively small compared to the database it's based on, and the queries they are tailored to can execute infinitely faster.
 - **Offline (vs. online):** Allowing a database to prepare all the data structures and encoding it needs, so queries can run fast and efficiently
 - **Two types of queries:**
