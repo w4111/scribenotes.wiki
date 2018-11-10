@@ -24,7 +24,8 @@ Yiguang Zhang (yz3423)
 5. Fixed the table of Example 3_1 in the Normalization lecture (the original link to the image was invalid).
 6. Added the definition of sound and complete in the Normalization lecture.
 7. Added Example 4.2.2 to the Normalization lecture.
-8. Added ``Strategies for Fast Data Access'' section to the Physical Design lecture.
+8. Added "Strategies for Fast Data Access" section to the Physical Design lecture.
+9. Added an image under the "Record, Page and File Abstractions" section of the Physical Design lecture.
 
 Your name (UNI)
 1. your contribution
