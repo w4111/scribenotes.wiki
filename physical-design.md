@@ -135,6 +135,7 @@ DiskInterface: API, four ways of accessing things
 
 
 ### Record, Page and File Abstractions
+![](https://github.com/amanda132/W4111Notes/blob/master/file_page.png?raw=true)
 * File is a collection of pages for which if you collect all the pages together, you get all the data. 
 * Everything is going to be stored as files. 
 * A page is  “collection” of records because we can’t keep track of the order. Keeping track of the order is not needed as a guarantee. However, it is useful to have sorted pages to be able to perform binary search.
