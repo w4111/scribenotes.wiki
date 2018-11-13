@@ -77,7 +77,7 @@ Because we have two tuples with 'sid = 1', equi-join is ambiguous that for insta
 
 #### Example 2_2: A familiar attempt
 
-<img src="https://github.com/pw2393/testrepo/blob/master/example2_2.PNG" width="450">
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-13%20at%203.40.00%20PM.png?raw=true)
 
 It works out, thanks to heuristic ER diagram.
 
