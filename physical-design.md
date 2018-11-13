@@ -281,7 +281,7 @@ Because we use only pointers, a page can contain many more pointers, but need to
  - The fact that B+ Tree indexes are sorted on the index key is the root of their significant advantage in evaluating range queries.
 - Both equality and range queries can be used
  - Additional explanations and examples above
-- Self-balancing: The distance from the root to any leaf node is constant
+- Self-balancing: The distances from the root to the deepest node to the highest node differ at most 1
  - Implication: Amount of time to search is logarithmic to the amount of data you have (height)
 - Disk optimized: indexes are optimized for specific types of storage
 - Built bottom up: When you construct the B+ Tree, you need a starting point on the disk and the pages need to be sorted. - Given these two factors, it is much more efficient to build the tree bottom-up than inserting each record into the tree in a top-down approach.
