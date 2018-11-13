@@ -248,6 +248,7 @@ We need something to tell us where the pages are and what they contain without h
 ![](https://github.com/shy2116/project1/blob/master/SQL%20index.PNG?raw=true)
 
 - The database optimizer makes a cost analysis of the different indexes available and selects the method it deems the most efficient.
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-13%20at%204.24.44%20PM.png?raw=true)
 
 ### High Level (Primary) Index Structure
 ![](https://github.com/shy2116/project1/blob/master/High%20Level%20(Primary)%20index%20structure.PNG?raw=true)
