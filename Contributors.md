@@ -27,6 +27,8 @@ Yiguang Zhang (yz3423)
 8. Fixed the ER diagram under Example 2.2.2 in the Normalisation lecture (the original link to the image was invalid).
 9. Added "Strategies for Fast Data Access" section to the Physical Design lecture.
 10. Added an image under the "Record, Page and File Abstractions" section of the Physical Design lecture.
+11. Corrected the definition of "self-balancing" of a B+ tree in the Physical Design lecture.
+12. Added an image for primary and secondary index files in the Physical Design lecture.
 
 Your name (UNI)
 1. your contribution
