@@ -10,7 +10,7 @@ Quick review on steps for a new application
 
 # II. Redundancy and Anomalies
 In general, redundancy is bad. We want to find a systematic way to solve this problem.
-#### Example 1: 
+#### Example 2.1: 
 * people have names and addresses 
 * hobbies have costs
 * many-to-many relationship between people and hobbies
@@ -52,7 +52,7 @@ s.t.
 For example, a relation with attributes (ABCD) can be replaced with (AB,BCD) or (AB, BC, CD).
 
 ### 2. What criteria of decomposition do we care?
-#### Example 2.1: A bad attempt
+#### Example 3.1: A bad attempt
 
 |   sid(key)    | name           |  address  |   cost   |
 | ------------- |:--------------:|:---------:|---------:|
@@ -75,7 +75,7 @@ This is a bad attempt because you loose information in the decomposition, making
 Explanation: If we read 'person' relation only, we cannot understand the meaning of attribute 'cost' without join, since it's the hobby's cost. However, if we equi-join two relations on sid, it actually cannot recover the original relation. 
 Because we have two tuples with 'sid = 1', equi-join is ambiguous that for instance cost '$$' can be associated with 'cheese' or 'trucks'. The decomposition breaks the original association between hobby and cost, and thus loses information. We call such decomposition as a 'lossy decomposition'.
 
-#### Example 2.2: A familiar attempt
+#### Example 3.2: A familiar attempt
 
 ![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-13%20at%203.40.00%20PM.png?raw=true)
 
@@ -113,7 +113,7 @@ See below: functional dependencies and normal forms
 
 Intuitively, FD X->Y means that if two tuples agree on the values in attributes X, they mush also agree on the values in attributes Y. 
 
-#### Example 3_1: FDs
+#### Example 4.1: FDs
 
 
 |   sid(key)    | name           |  address  |  hobby  |   cost   |
@@ -131,7 +131,7 @@ Intuitively, FD X->Y means that if two tuples agree on the values in attributes 
 For `sid -> name, address`, sid sufficient to identify name and address, but not hobby.
 In other words, if 2 records have the same sid, their name and address are the same.
 
-#### Example 3_2: 
+#### Example 4.2: 
 | a | b | c | d |
 | - |:-:|:-:| -:|
 | 1 | 1 | 1 | 1 |
@@ -144,7 +144,7 @@ This table is not consistent with the following FDs:
 
 a -> bc, c -> d.
 
-#### Example 3_3: primary key and redundancy
+#### Example 4.3: primary key and redundancy
 | a | b | c | d | e |
 | - |:-:|:-:|:-:| -:|
 | 1 | 2 | 2 | cat | 1 |
