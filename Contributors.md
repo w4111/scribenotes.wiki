@@ -35,6 +35,7 @@ Yiguang Zhang (yz3423):
 16. Clarified sentences and re-numbered examples in Normalization lecture.
 17. Added Eugene's clarification on FDs to section 5 in the Normalization lecture.
 18. Added Example 5.6 for the Normalization lecture.
+19. Added Example 6.10 to the Normalization lecture.
 
 Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
