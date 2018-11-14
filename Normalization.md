@@ -543,7 +543,7 @@ Consider the set ABC -> DE, A -> DB, B -> DC.
 3. Remove Redundant ones:
     * A ->E, A ->B, B->D, B->C.
 
-## Principled Decomposition
+## 4. Principled Decomposition
 
 We eventually want to be able to decompose relation R into sub-relations R1, R2,..., Rn such that we can do a join on R1, R2, ..., Rn and get back the original relation R, while preserving the functional dependencies F of R. 
 
@@ -553,7 +553,7 @@ However, we've seen issues with decomposition:
     
     * Lost dependencies (we cannot enforces all the dependencies when we decompose R into the sub-relations)
 
-### How can we tell if a decomposition will yield lossless joins?
+### (1). How can we tell if a decomposition will yield lossless joins?
 
 Consider the decomposition of R into R1 and R2
 
@@ -581,7 +581,7 @@ R1 intersect R2 = A, so we get the FD A -> AC (which can be decomposed to A->A, 
 
 **Note:** Just as a quick note, the difference between a BCNF decomposition that loses a functional dependency, and an invalid BCNF decomposition is the lossless join component. Even if we have lost an FD in the new relations, if they can be joined together to recover the original relation, then they are in BCNF. However, a bad or invalid BCNF decomposition will suffer from lossy decomposition. 
  
-### What about dependency preservation?
+### (2). What about dependency preservation?
 
 Let F<sub>R</sub> be the projection of F onto R
 
@@ -611,7 +611,7 @@ BCNF decomposition: BCD, DA
 
 AB->C doesn't apply to either of the new relations, so this decomposition is not dependency preserving. 
 
-## Decomposing into 3NF
+## (3). Decomposing into 3NF
 
 We have already seen above the algorithm for BCNF decomposition. Just to refresh:
 
@@ -671,7 +671,7 @@ Relation `ABCDE`, FDs `A->BCDE`, `B->C`, `D->EC`.
 #### Example 6.10
 Decomposing the table `ABCD` with FDS `AB ->C`, `C->B`, `AB - >D` results in 4 tables: `ACD`, `ABC`, `ABD`, and `CB`.
 
-## Practice problem and strategy to find minimal cover
+## (4). Practice problem and strategy to find minimal cover
 Find minimal cover for R(ABCDE) F={A->D, BC->AD, C->B, E->A, E->D}
 
 *1. singleton right hand-side
