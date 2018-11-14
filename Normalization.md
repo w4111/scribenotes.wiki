@@ -307,6 +307,7 @@ In words:
 * **NOTE:** Superkey: a combination of attributes that can uniquely identify an entity (row) in a relation (table).
  * So a trivial superkey would just be a tuple of every attribute and candidate keys are a subset of superkeys, since they are *minimal* superkeys
  * More importantly, we say an attribute is a superkey of a relation w.r.t. FDs iff every attribute in the relation is defined in the functional dependency (eg. given `ABC` and `A -> BC`, `A` is a superkey of `ABC` because `A` uniquely identifies `B` and `C` as stated in the FD `A -> BC`)
+ * If you can not check a FD in a relation, it defaults to be true
 
 ### 2. A Few Examples:
 #### Example 5.1
