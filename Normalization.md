@@ -416,9 +416,9 @@ We relax BCNF (BCNF is a stricter version of 3NF):
 
     F: a set of functional dependencies over relation R
         for (X->Y) in R:
-            Y is in X OR X is a super key of R OR 
-            Y is some attribute in a key of R OR
-            is some attribute in a key in R
+            Y is in X OR 
+            X is a super key of R OR 
+            Y is part of a key in R
 
 This new condition is NOT trivial, as this key is minimal, not a superkey. This guarantees lossless join AND dependency preserving decomposition
 
