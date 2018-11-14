@@ -25,7 +25,7 @@ Yiguang Zhang (yz3423):
 6. Restated Section 3.3 -- Potential Problems with Decompositions (the original one wasn't clear).
 7. Corrected Example 4.1 in the Normalization lecture (the original FDs were wrong).
 8. Added the definition of sound and complete in the Normalization lecture.
-9. Added Example 4.2.2 to the Normalization lecture.
+9. Added Example 6.4 to the Normalization lecture.
 10. Fixed the ER diagram under Example 3.2 in the Normalization lecture (the original link to the image was invalid).
 11. Added "Strategies for Fast Data Access" section to the Physical Design lecture.
 12. Added an image under the "Record, Page and File Abstractions" section of the Physical Design lecture.
