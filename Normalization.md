@@ -452,20 +452,21 @@ All the functional dependencies that can be implied from F is called the closure
 We can construct a closure of a set F using Armstrong's axioms
 
 ## 2. Armstrong's Axioms:
-* Reflexivity: if attribute Y is a subset of key X, then X->Y
+* **Reflexivity**: if attribute Y is a subset of key X, then X->Y
     The "trivial" rule-a column always determines itself, and a set of column always determines a subset of that set
     * A->A
     * (X, Y)->Y
-* Augmentation: if X->Y, then XZ->YZ for any Z
+* **Augmentation**: if X->Y, then XZ->YZ for any Z
     * Example: A->B, C->C by reflexivity. So, (A,C)->(B,C)
-* Transitivity: if X->Y and Y->Z, then X->Z
+* **Transitivity**: if X->Y and Y->Z, then X->Z
     * Apply them in sequence. If we know (x, y), we know that from X=x we can get Y=y. Similarly, if we know (y, z), we know that from Y=y we can get Z=z. Therefore, from X=x we can get Y=y, and since we know y, we can get Z=z. 
 
 These rules are sound and complete.
 * Sound: doesn’t produce FDs not in the closure.
 * Complete: doesn’t miss any FDs in the closure.
 
-Example: Consider the functional dependency F=(A->B, B->C, CB->E)
+####Example 6.1: 
+Consider the functional dependency F=(A->B, B->C, CB->E)
 Is A->E in the closure?
 Solution: 
 * A->B (given) 
@@ -475,15 +476,15 @@ Solution:
 * BC->E (given)
 * A->E (transitivity)
 
-We can generate some rules from Armstrong's axioms. 
+#### We can generate some rules from Armstrong's axioms. 
 
-Union: If A->B and A->C, then A->BC (from A->B, we can augment C to both sides to get AC->BC, and substitute A for C to get A->BC)
+**Union**: If A->B and A->C, then A->BC (from A->B, we can augment C to both sides to get AC->BC, and substitute A for C to get A->BC)
 
-Decomposition: If A->BC, then A->B and A->C (this is also standard form). 
+**Decomposition**: If A->BC, then A->B and A->C (this is also standard form). 
 
-Pseudo-transitivity: If A->B, and CB->D, then CA->D holds (We can prove this using augmentation. We can augment C to both sides of A->B to get CA->CB, and use transitivity to get CA->D). 
+**Pseudo-transitivity**: If A->B, and CB->D, then CA->D holds (We can prove this using augmentation. We can augment C to both sides of A->B to get CA->CB, and use transitivity to get CA->D). 
 
-Example:
+### Example 6.2:
 
 Consider the following relation scheme R=(A, B, C, G, H, I), and the set of functional dependencies A->B, A->C, CG->H, CG->I, B->H.
 
@@ -497,7 +498,7 @@ Our closure, F+, is then the following:
 
 -AG->I. We can augment G to both sides of AG->CG, because CG->I, we get AG->I. It is important to note that we could do this in one step using pseudo-transitivity (A->C, so we can substitute A for C in CG->I to get AG->I).
 
-## Minimum Cover of Functional Dependencies
+## 3. Minimum Cover of Functional Dependencies
 
 Closures can allow us to compare sets of FD's meaningfully. 
 
