@@ -603,7 +603,7 @@ We can instead decompose this into R1(AB), R2(BC), R3(AD)
 
 Here, both FD's are preserved (A->B preserved in R1, B->C preserved in R2), so this decomposition is dependency preserving.
 
-#### Example 6.7
+#### Example 6.8
 
 Consider ABCD, C is the key, AB->C, D->A
 
@@ -642,7 +642,7 @@ For X->Y in Fmin not in projection onto R1,.., Rn
 4. Remove redundant tables. (Redundant tables are those whose attributes are a subset of another table in the decomposition)
 ```
 
-#### Example 6.7
+#### Example 6.8
 
 **Given the relation `BCNO` and the FDs `BC -> N` and `N -> BO`, decompose R using the following steps:**
  1. `BCNO` violates BCNF
@@ -656,7 +656,7 @@ For X->Y in Fmin not in projection onto R1,.., Rn
  7. Since `CN` is a subset of `BCN`, remove redundant table `CN`
  8. Final results: `NBO`, `BCN`
 
-#### Example 6.8
+#### Example 6.9
 
 Relation `ABCDE`, FDs `A->BCDE`, `B->C`, `D->EC`.
 
@@ -668,7 +668,7 @@ Relation `ABCDE`, FDs `A->BCDE`, `B->C`, `D->EC`.
 5. 3NF: `BC`, `DE`, `ABD`, `DC`
 ```
 
-#### Example 6.9
+#### Example 6.10
 Decomposing the table `ABCD` with FDS `AB ->C`, `C->B`, `AB - >D` results in 4 tables: `ACD`, `ABC`, `ABD`, and `CB`.
 
 ## Practice problem and strategy to find minimal cover
