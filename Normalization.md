@@ -286,11 +286,11 @@ Hence we will focus on two normal forms: BCNF and 3NF
 * 3NF preserves all dependencies but has some redundancy (A lossless-join, dependency-preserving decomposition of R
 ￼into a collection of 3NF relations is always possible.)
 
-## BCNF: Boyce-Codd Normal Form
+## 1. BCNF: Boyce-Codd Normal Form
 * BCNF ensures that no redundancy occurs from Functional Dependencies (other forms redundancy can occur)
 * In ensuring no redundancy, BCNF may not preserve all dependencies (ie. constraints may need to be enforced with joins)
 
-### 1. Definition:
+### (1). Definition:
 Given a relation *R* and a set of functional dependencies *F* of the form (*X* -> *A*), we say that *R* is in BCNF if:
 
 ```
@@ -309,7 +309,7 @@ In words:
  * More importantly, we say an attribute is a superkey of a relation w.r.t. FDs iff every attribute in the relation is defined in the functional dependency (eg. given `ABC` and `A -> BC`, `A` is a superkey of `ABC` because `A` uniquely identifies `B` and `C` as stated in the FD `A -> BC`)
  * If you can not check a FD in a relation, it defaults to be true
 
-### 2. A Few Examples:
+### (2). A Few Examples:
 #### Example 5.1
 ** Given the relation `ABCD` and the FDs `A -> B`, `A -> C`**
 
@@ -357,7 +357,7 @@ Things to note about this last example:
 * We can also begin to see a rough outline of the algorithm for decomposing a relation to BCNF
  * Basically, if the relation isn't in BCNF, just keep breaking the relation up along the lines mentioned above until the relation is in BCNF
 
-### 3. An informal BCNF Decomposition Algorithm
+### (3). An informal BCNF Decomposition Algorithm
 #### Algorithm
 ```
 while BCNF is violated: 
@@ -377,7 +377,7 @@ Intuitively, we can understand this as, "while BCNF is violated, find a relation
 
 **NOTE:** that we have "lost" `BC -> N` since there is no longer a relation that contains all three attributes, but this is ok because we are in BCNF and apparently no one cares :/
 
-### 4. A formal BCNF Decomposition Algorithm
+### (4). A formal BCNF Decomposition Algorithm
 #### Algorithm
 ```
     DecomposedRelations = { R }
@@ -411,7 +411,7 @@ Intuitively, we can understand this as, "while BCNF is violated, find a relation
 
     ACE has empty projection, thus it's in BCNF
 ```
-## 3rd Normal Form (3NF)
+## 2. 3rd Normal Form (3NF)
 We relax BCNF (BCNF is a stricter version of 3NF):
 
     F: a set of functional dependencies over relation R
@@ -441,7 +441,7 @@ I thought we were trying to get rid of redundancies?
 Yes, but we can improve our data design abilities by understanding redundancy 
 
 # VI. Formalization of Normal Forms
-### 1. Closure of FDs
+## 1. Closure of FDs
 Let's start with an example: 
 If we know that Name->BDay, and BDay->Age, then we know that Name->Age
 
@@ -451,7 +451,7 @@ All the functional dependencies that can be implied from F is called the closure
 
 We can construct a closure of a set F using Armstrong's axioms
 
-## Armstrong's Axioms:
+## 2. Armstrong's Axioms:
 * Reflexivity: if attribute Y is a subset of key X, then X->Y
     The "trivial" rule-a column always determines itself, and a set of column always determines a subset of that set
     * A->A
