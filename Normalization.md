@@ -527,7 +527,7 @@ Consider the set A->B, ABC->E, EF->G, ACF->EG
     * We get A->B, ABC->E, EF->G, **ACF->E**, **ACF->G**
 2. Minimize left side
     * A->B, **AC->E**, EF->G, ACF->E, ACF->G
-        * Why? AC->E and AC->B implies ABC->E
+        * Why? ABC->E and A->B implies AC->E
 3. Delete redundant FD's
     * A->B, AC->E, EF->G
         * ACF->E implied by AC->E (a smaller set of attributes that determines E), ACF->G implied by AC->E EF->G (we can substitute AC for E to get ACF->G to reconstruct this dependency)
