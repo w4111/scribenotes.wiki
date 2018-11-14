@@ -32,5 +32,8 @@ Yiguang Zhang (yz3423):
 13. Corrected the definition of "self-balancing" of a B+ tree in the Physical Design lecture.
 14. Added an image for primary and secondary index files in the Physical Design lecture.
 
+Timothy Luk (tcl2131)
+1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
+
 Your name (UNI)
 1. your contribution
