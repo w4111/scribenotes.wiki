@@ -430,8 +430,7 @@ SBD -> C,S -> C is not in 3NF;
 SBD -> C,S -> C, C->S is.
 In both cases, SC is stored redundantly.
 
-Let's look at the pizza example:
-#### Example 5.7
+#### Example 5.7: a pizza example
 ![](https://github.com/agango/Scribesnotes-image/blob/master/image.png)
   
 The key for this table is (Pizza, Type)-unique pairing of attributes, each pizza has one of every type
@@ -442,7 +441,7 @@ I thought we were trying to get rid of redundancies?
 Yes, but we can improve our data design abilities by understanding redundancy 
 
 # VI. Formalization of Normal Forms
-## Closure of FDs
+### 1. Closure of FDs
 Let's start with an example: 
 If we know that Name->BDay, and BDay->Age, then we know that Name->Age
 
