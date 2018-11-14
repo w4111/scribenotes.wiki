@@ -295,8 +295,8 @@ Given a relation *R* and a set of functional dependencies *F* of the form (*X* -
 
 ```
 for every X -> A in F:
-  if (A is in X OR 
-      X is a superkey of R)
+  (A is in X OR 
+   X is a superkey of R)
 ```
 
 In words:
