@@ -357,7 +357,7 @@ Things to note about this last example:
 * We can also begin to see a rough outline of the algorithm for decomposing a relation to BCNF
  * Basically, if the relation isn't in BCNF, just keep breaking the relation up along the lines mentioned above until the relation is in BCNF
 
-### 3. BCNF Decomposition Algorithm
+### 3. An informal BCNF Decomposition Algorithm
 #### Algorithm
 ```
 while BCNF is violated: 
@@ -367,7 +367,7 @@ while BCNF is violated:
 ```
 Intuitively, we can understand this as, "while BCNF is violated, find a relation that is violating a FD and decompose it further by splitting it into two tables: one with all the attributes defined in the FD and another with everything else and the key of the FD (ie. left side of FD = `X`).
 
-#### Step By Step Example
+#### Example 5.4: Step By Step Example
 **Given the relation `BCNO` and the FDs `BC -> N` and `N -> BO`, decompose R using the following steps:**
  1. `BCNO` violates BCNF
  2. Break `BCNO` (in this example we use `N -> BO` as the "base" FD)
@@ -377,6 +377,40 @@ Intuitively, we can understand this as, "while BCNF is violated, find a relation
 
 **NOTE:** that we have "lost" `BC -> N` since there is no longer a relation that contains all three attributes, but this is ok because we are in BCNF and apparently no one cares :/
 
+### 4. A formal BCNF Decomposition Algorithm
+#### Algorithm
+```
+    DecomposedRelations = { R }
+
+    while DecomposedRelations is not empty
+      R = pop a relation from DecomposedRelations
+      FR = subset of FDs in R's projection
+      for fd X->Y in FR
+        if fd violates BCNF with respect to R
+          NewRs = decompose R using fd 
+          add NewRs to DecomposedRelations
+          continue while loop
+```
+#### Example 5.5: Step By Step Example
+```
+    R:   ABCDE
+    FDS: A->BCDE, BC->A, D->B, C->D
+
+    # suppose we first check D->B:
+
+    D doesn't determine R, thus we decompose into: BD, ACDE
+
+    Let's check BD:
+    
+      Only D->B is in its projection, thus its in BCNF.  
+      
+    Let's check ACDE:
+    
+      Only C->D is in its projection, so ACDE is redundant.
+      Decompose into: CD, ACE
+
+    ACDE has empty projection, thus it's in BCNF
+```
 ## 3rd Normal Form (3NF)
 We relax BCNF (BCNF is a stricter version of 3NF):
 
