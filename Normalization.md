@@ -465,7 +465,7 @@ These rules are sound and complete.
 * **Sound**: doesn’t produce FDs not in the closure.
 * **Complete**: doesn’t miss any FDs in the closure.
 
-#### Example 6.1: 
+#### Example 6.1
 Consider the functional dependency F=(A->B, B->C, CB->E)
 Is A->E in the closure?
 Solution: 
@@ -484,7 +484,7 @@ We can generate some rules from Armstrong's axioms.
 
 **Pseudo-transitivity**: If A->B, and CB->D, then CA->D holds (We can prove this using augmentation. We can augment C to both sides of A->B to get CA->CB, and use transitivity to get CA->D). 
 
-#### Example 6.2:
+#### Example 6.2
 
 Consider the following relation scheme R=(A, B, C, G, H, I), and the set of functional dependencies A->B, A->C, CG->H, CG->I, B->H.
 
@@ -520,7 +520,7 @@ If there's a closure (a maximally expanded set of functional dependencies), then
 
 Minimum covers are not necessarily unique
 
-Examples 4.2.1:
+#### Examples 6.3
 Consider the set A->B, ABC->E, EF->G, ACF->EG
 
 1. First convert to standard form (only one attribute on the right side):
@@ -533,7 +533,7 @@ Consider the set A->B, ABC->E, EF->G, ACF->EG
         * ACF->E implied by AC->E (a smaller set of attributes that determines E), ACF->G implied by AC->E EF->G (we can substitute AC for E to get ACF->G to reconstruct this dependency)
 
 
-Example 4.2.2:
+#### Examples 6.4
 Consider the set ABC -> DE, A -> DB, B -> DC.
 
 1. First convert to standard form:
