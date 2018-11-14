@@ -126,7 +126,7 @@ Intuitively, FD X->Y means that if two tuples agree on the values in attributes 
 
 * sid -> name, address 
 * hobby -> cost
-* hobby -> name, address cost
+* sid, hobby -> name, address, cost
 
 For `sid -> name, address`, sid sufficient to identify name and address, but not hobby.
 In other words, if 2 records have the same sid, their name and address are the same.
