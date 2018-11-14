@@ -290,7 +290,7 @@ Hence we will focus on two normal forms: BCNF and 3NF
 * BCNF ensures that no redundancy occurs from Functional Dependencies (other forms redundancy can occur)
 * In ensuring no redundancy, BCNF may not preserve all dependencies (ie. constraints may need to be enforced with joins)
 
-### Definition:
+### 1. Definition:
 Given a relation *R* and a set of functional dependencies *F* of the form (*X* -> *A*), we say that *R* is in BCNF if:
 
 ```
@@ -308,7 +308,7 @@ In words:
  * So a trivial superkey would just be a tuple of every attribute and candidate keys are a subset of superkeys, since they are *minimal* superkeys
  * More importantly, we say an attribute is a superkey of a relation w.r.t. FDs iff every attribute in the relation is defined in the functional dependency (eg. given `ABC` and `A -> BC`, `A` is a superkey of `ABC` because `A` uniquely identifies `B` and `C` as stated in the FD `A -> BC`)
 
-### A Few Examples:
+### 2. A Few Examples:
 **Given the relation `ABCD` and the FDs `A -> B`, `A -> C`**
 
 | Relations | BCNF? | Reason |
@@ -355,7 +355,7 @@ Things to note about this last example:
 * We can also begin to see a rough outline of the algorithm for decomposing a relation to BCNF
  * Basically, if the relation isn't in BCNF, just keep breaking the relation up along the lines mentioned above until the relation is in BCNF
 
-### A ~More~ Formal Algorithm for BCNF Decomposition
+### 3. A ~More~ Formal Algorithm for BCNF Decomposition
 #### Algorithm
 ```
 while BCNF is violated: 
