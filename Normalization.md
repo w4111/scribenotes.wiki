@@ -465,7 +465,7 @@ These rules are sound and complete.
 * Sound: doesn’t produce FDs not in the closure.
 * Complete: doesn’t miss any FDs in the closure.
 
-####Example 6.1: 
+#### Example 6.1: 
 Consider the functional dependency F=(A->B, B->C, CB->E)
 Is A->E in the closure?
 Solution: 
@@ -484,7 +484,7 @@ Solution:
 
 **Pseudo-transitivity**: If A->B, and CB->D, then CA->D holds (We can prove this using augmentation. We can augment C to both sides of A->B to get CA->CB, and use transitivity to get CA->D). 
 
-### Example 6.2:
+#### Example 6.2:
 
 Consider the following relation scheme R=(A, B, C, G, H, I), and the set of functional dependencies A->B, A->C, CG->H, CG->I, B->H.
 
