@@ -457,13 +457,13 @@ We can construct a closure of a set F using Armstrong's axioms
     * A->A
     * (X, Y)->Y
 * **Augmentation**: if X->Y, then XZ->YZ for any Z
-    * Example: A->B, C->C by reflexivity. So, (A,C)->(B,C)
+    * A->B, C->C by reflexivity. So, (A,C)->(B,C)
 * **Transitivity**: if X->Y and Y->Z, then X->Z
     * Apply them in sequence. If we know (x, y), we know that from X=x we can get Y=y. Similarly, if we know (y, z), we know that from Y=y we can get Z=z. Therefore, from X=x we can get Y=y, and since we know y, we can get Z=z. 
 
 These rules are sound and complete.
-* Sound: doesn’t produce FDs not in the closure.
-* Complete: doesn’t miss any FDs in the closure.
+* **Sound**: doesn’t produce FDs not in the closure.
+* **Complete**: doesn’t miss any FDs in the closure.
 
 #### Example 6.1: 
 Consider the functional dependency F=(A->B, B->C, CB->E)
@@ -476,7 +476,7 @@ Solution:
 * BC->E (given)
 * A->E (transitivity)
 
-#### We can generate some rules from Armstrong's axioms. 
+We can generate some rules from Armstrong's axioms. 
 
 **Union**: If A->B and A->C, then A->BC (from A->B, we can augment C to both sides to get AC->BC, and substitute A for C to get A->BC)
 
