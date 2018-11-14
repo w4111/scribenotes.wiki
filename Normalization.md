@@ -52,7 +52,7 @@ s.t.
 For example, a relation with attributes (ABCD) can be replaced with (AB,BCD) or (AB, BC, CD).
 
 ### 2. What criteria of decomposition do we care?
-#### Example 2_1: A bad attempt
+#### Example 2.1: A bad attempt
 
 |   sid(key)    | name           |  address  |   cost   |
 | ------------- |:--------------:|:---------:|---------:|
@@ -75,7 +75,7 @@ This is a bad attempt because you loose information in the decomposition, making
 Explanation: If we read 'person' relation only, we cannot understand the meaning of attribute 'cost' without join, since it's the hobby's cost. However, if we equi-join two relations on sid, it actually cannot recover the original relation. 
 Because we have two tuples with 'sid = 1', equi-join is ambiguous that for instance cost '$$' can be associated with 'cheese' or 'trucks'. The decomposition breaks the original association between hobby and cost, and thus loses information. We call such decomposition as a 'lossy decomposition'.
 
-#### Example 2_2: A familiar attempt
+#### Example 2.2: A familiar attempt
 
 ![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-13%20at%203.40.00%20PM.png?raw=true)
 
@@ -99,9 +99,9 @@ Explanation: In ER model, attributes only describe the entity they belongs to, a
 See below: functional dependencies and normal forms
 
 ### 3. Potential Problems with Decompositions
-* Some queries become more expensive.
-* Given instances of the decomposed relations, we may not be able to reconstruct the corresponding instance of the original relation! (If “lossy”...)
-* Checking some dependencies may require joining the instances of the decomposed relations.
+* **Lossy-join**: able to recover R from smaller relations
+* **Non-dependency-preserving**: constraints on R hold by only enforcing constraints on smaller schemas
+* **Performance**: additional joins, may affect performance
 
 # IV. Functional Dependency
 1. What is FD?
