@@ -603,7 +603,7 @@ We can instead decompose this into R1(AB), R2(BC), R3(AD)
 
 Here, both FD's are preserved (A->B preserved in R1, B->C preserved in R2), so this decomposition is dependency preserving.
 
-#### Example 6.8
+#### Example 6.7
 
 Consider ABCD, C is the key, AB->C, D->A
 
