@@ -277,8 +277,7 @@ Attributes used for keys: A, B, C
 Attributes not used for keys: null
 
 # V. Normal Forms
-Relationships between normal forms:
-![](https://github.com/jh3768/imgs/blob/master/imgs/normforms.png?raw=true)
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-13%20at%2011.36.51%20PM.png?raw=true)
 
 If a relation is in a certain normal form (BCNF, 3NF etc.), it is known that certain kinds of problems are avoided/minimized. This can be used to help us decide whether decomposing the relation will help.
 
