@@ -420,11 +420,18 @@ We relax BCNF (BCNF is a stricter version of 3NF):
             X is a super key of R OR 
             Y is part of a key in R
 
+
 This new condition is NOT trivial, as this key is minimal, not a superkey. This guarantees lossless join AND dependency preserving decomposition
 
 Tradeoff is that a relation in 3NF form does retain some redundancies. 
+#### Example 5.6
+Schema: SBDC
+SBD -> C,S -> C is not in 3NF;
+SBD -> C,S -> C, C->S is.
+In both cases, SC is stored redundantly.
 
 Let's look at the pizza example:
+#### Example 5.7
 ![](https://github.com/agango/Scribesnotes-image/blob/master/image.png)
   
 The key for this table is (Pizza, Type)-unique pairing of attributes, each pizza has one of every type
