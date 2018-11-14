@@ -33,6 +33,7 @@ Yiguang Zhang (yz3423):
 14. Added an image for primary and secondary index files in the Physical Design lecture.
 15. Added an image at the beginning of section V in the Normalization lecture.
 16. Clarified sentences and re-numbered examples in Normalization lecture.
+17. Added Eugene's clarification on FDs to section 5 in the Normalization lecture.
 
 Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
