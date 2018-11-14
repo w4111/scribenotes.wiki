@@ -356,7 +356,7 @@ Things to note about this last example:
 * We can also begin to see a rough outline of the algorithm for decomposing a relation to BCNF
  * Basically, if the relation isn't in BCNF, just keep breaking the relation up along the lines mentioned above until the relation is in BCNF
 
-### 3. A ~More~ Formal Algorithm for BCNF Decomposition
+### 3. BCNF Decomposition Algorithm
 #### Algorithm
 ```
 while BCNF is violated: 
