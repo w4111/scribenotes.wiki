@@ -1,7 +1,5 @@
 # Lecture 7 Relational Algebra
 
-##### Questions regrading to ISA relationships is at the [end](#ISA_QA).
-
 Relational algebra [Wikipedia](https://en.wikipedia.org/wiki/Relational_algebra)
 
 ## Overview
