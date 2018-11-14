@@ -309,7 +309,8 @@ In words:
  * More importantly, we say an attribute is a superkey of a relation w.r.t. FDs iff every attribute in the relation is defined in the functional dependency (eg. given `ABC` and `A -> BC`, `A` is a superkey of `ABC` because `A` uniquely identifies `B` and `C` as stated in the FD `A -> BC`)
 
 ### 2. A Few Examples:
-**Given the relation `ABCD` and the FDs `A -> B`, `A -> C`**
+#### Example 5.1
+** Given the relation `ABCD` and the FDs `A -> B`, `A -> C`**
 
 | Relations | BCNF? | Reason |
 | ------ | ------ | ------ |
@@ -322,7 +323,7 @@ So why is `AB, AC, AD` considered a "good" decomposition while `AB, AC, D` is "b
 * Because we know `A` is a key of `AB` and `AC`, we can accurately recover the original schema `ABCD` by performing a join on `A`
 * Conversely, we cannot do this on `AB, AC, D` because after joining `AB` and `AC` on `A` we have no lossless way of combining `ABC` and `D` (ie. we can only perform a cross-product, which will most likely produce too many tuples)
 
-
+#### Example 5.2
 **Given the relation `SHNAC` and the function dependencies `S -> NA` and `H -> C`**
 
 | Relations | BCNF? | Reason |
@@ -331,7 +332,7 @@ So why is `AB, AC, AD` considered a "good" decomposition while `AB, AC, D` is "b
 | SNA, SHC | NO | for `S -> NA`, `S` is a superkey of `SNA`... ignore `SHC` because does not contain `NA`... for `H -> C`, ignore `SNA`... `H` not superkey of `SHC` => NOT BCNF (ie. `H -> C` FD is not satisfied) |
 | SNA, HC, SH | YES | for `S -> NA`, `S` is a superkey of `SNA`... ignore `HC` and `SH`... for `H -> C`, ignore `SNA`... `H` is a superkey of `HC`... ignore `SH` => YES BCNF (ie. all FDs satisfied!) |
 
-
+#### Example 5.3
 **Given the relation `IJKLM` and the functional dependency `IJ -> K`**
 
 | Relations | BCNF? | Reason |
