@@ -669,7 +669,17 @@ Relation `ABCDE`, FDs `A->BCDE`, `B->C`, `D->EC`.
 ```
 
 #### Example 6.10
-Decomposing the table `ABCD` with FDS `AB ->C`, `C->B`, `AB - >D` results in 4 tables: `ACD`, `ABC`, `ABD`, and `CB`.
+Relation `ABCDE`, key `A`, `BC ->A`, `D->B`, `C->D`
+1. Get Fmin:
+* A->B, A->C, A ->D, A ->E, BC ->A, D->B, C->D
+* A->B, A->C, A ->D, A ->E, C ->A, D->B, C->D (since C->D and D->B)
+* A->B, A->C, A ->D, A ->E, C ->A, D->B (since C->A and A->D)
+2. BCNF:
+* DB,ACDE using D->B
+* DB,AC,ADE using A->C
+* DB, CD, AE, AD using A->E
+3. Recover dependency:
+* DB,AC,AE,AD,AB to recover lost dependency A->B.
 
 ## (4). Practice problem and strategy to find minimal cover
 Find minimal cover for R(ABCDE) F={A->D, BC->AD, C->B, E->A, E->D}
