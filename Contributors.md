@@ -19,15 +19,14 @@ Ziao Wang (zw2498)
 Yiguang Zhang (yz3423):
 1. Added Example 4.2 to the Normalization lecture.
 2. Added Example 4.3 to the Normalization lecture.
-3. Fixed the table of Example 1 in the Normalization lecture (the original link to the image was invalid).
-4. Fixed the table of Example 2_1 in the Normalization lecture (the original link to the image was invalid).
+3. Fixed the table of Example 2.1 in the Normalization lecture (the original link to the image was invalid).
+4. Fixed the table of Example 3.1 in the Normalization lecture (the original link to the image was invalid).
 5. Added 'lossy decomposition' definition.
 6. Restated Section 3.3 -- Potential Problems with Decompositions (the original one wasn't clear).
-7. Fixed the table of Example 3_1 in the Normalization lecture (the original link to the image was invalid).
+7. Corrected Example 4.1 in the Normalization lecture (the original FDs were wrong).
 8. Added the definition of sound and complete in the Normalization lecture.
 9. Added Example 4.2.2 to the Normalization lecture.
-10. Fixed the ER diagram under Example 2.2.2 in the Normalisation lecture (the original link to the image was invalid).
-11. Corrected Example 4.1
+10. Fixed the ER diagram under Example 3.2 in the Normalization lecture (the original link to the image was invalid).
 11. Added "Strategies for Fast Data Access" section to the Physical Design lecture.
 12. Added an image under the "Record, Page and File Abstractions" section of the Physical Design lecture.
 13. Corrected the definition of "self-balancing" of a B+ tree in the Physical Design lecture.
