@@ -409,7 +409,7 @@ Intuitively, we can understand this as, "while BCNF is violated, find a relation
       Only C->D is in its projection, so ACDE is redundant.
       Decompose into: CD, ACE
 
-    ACDE has empty projection, thus it's in BCNF
+    ACE has empty projection, thus it's in BCNF
 ```
 ## 3rd Normal Form (3NF)
 We relax BCNF (BCNF is a stricter version of 3NF):
