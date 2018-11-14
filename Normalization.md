@@ -180,7 +180,7 @@ We can never deduce that an FD does hold by looking at one or more instances of 
 
 There is a tabular method to finding keys (even composite ones) using these Function Dependencies (FD's). Take a look at the following example:
 
-**Ex: 1**
+#### Example 4.4
 
 R(ABC)
 
@@ -210,7 +210,7 @@ Attributes used for keys: A
 
 Attributes not used for keys: B, C
 
-**Ex: 2**
+#### Example 4.5
 
 R(ABCD)
 
@@ -250,7 +250,7 @@ Attributes used for keys: A, B, C
 
 Attributes not used for keys: D
 
-**Ex: 3**
+#### Example 4.6
 
 R(ABC)
 
