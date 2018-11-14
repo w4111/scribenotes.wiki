@@ -73,7 +73,7 @@ For example, a relation with attributes (ABCD) can be replaced with (AB,BCD) or 
 This is a bad attempt because you loose information in the decomposition, making it a lossy decomposition. Additionally it uses the same amount of memory to store the data so there is no benefit to decomposing the table in this way. 
 
 Explanation: If we read 'person' relation only, we cannot understand the meaning of attribute 'cost' without join, since it's the hobby's cost. However, if we equi-join two relations on sid, it actually cannot recover the original relation. 
-Because we have two tuples with 'sid = 1', equi-join is ambiguous that for instance cost '$$' can be associated with 'cheese' or 'trucks'. The decomposition breaks the original association between hobby and cost, and thus loses information.
+Because we have two tuples with 'sid = 1', equi-join is ambiguous that for instance cost '$$' can be associated with 'cheese' or 'trucks'. The decomposition breaks the original association between hobby and cost, and thus loses information. We call such decomposition as a 'lossy decomposition'.
 
 #### Example 2_2: A familiar attempt
 
@@ -660,7 +660,7 @@ strategy: do it one FD at a time, pretend if it does not exist and see if we can
 	(3) C->D
 		C+ without this FD: CADB. We can get C->D w/o this FD. ELIMINATE it.
 	(4) C->B
-		C+ without this FD: CAD. KEEP it.
+		C+ without t1. * his FD: CAD. KEEP it.
 	(5) E->A
 		E+ without this FD: ED. KEEP it.
 	(6) E->D
