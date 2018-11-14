@@ -31,6 +31,8 @@ Yiguang Zhang (yz3423):
 12. Added an image under the "Record, Page and File Abstractions" section of the Physical Design lecture.
 13. Corrected the definition of "self-balancing" of a B+ tree in the Physical Design lecture.
 14. Added an image for primary and secondary index files in the Physical Design lecture.
+15. Added an image at the beginning of section V in the Normalization lecture.
+16. Re-numbered the examples in Normalization lecture.
 
 Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
