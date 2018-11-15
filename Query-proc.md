@@ -74,6 +74,7 @@ It uses index to find all record, identify first index page and number of pages 
 ### Trade-off
 **Pull**
 pipelining
+
 **Push**
 vectorization, batched computation
 ## Access path
@@ -83,6 +84,8 @@ Access Path refers to the path chosen by the system to retrieve data after a str
 +    Sequential Scan: doesn't accept condition.
 +    Hash Index Search: accept equality conditions on all search keys.
 +    Tree Index Search: accept conditions on prefix of search keys.
+
+Based on whether there is a "filter" operator directly above the scan operator, we can decide whether or not we want to use indices.
 
 ### How to pick access path
 + 'SELECT' is required to choose the appropriate index to use.
