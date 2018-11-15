@@ -82,8 +82,8 @@ Access Path refers to the path chosen by the system to retrieve data after a str
 
 ### Index + matching condition
 +    Sequential Scan: doesn't accept condition.
-+    Hash Index Search: accept equality conditions on all search keys.
-+    Tree Index Search: accept conditions on prefix of search keys.
++    Hash Index Search: accepts conjunction of equality conditions on all search keys.
++    Tree Index Search: accepts conjunction of terms of prefix of search keys.
 
 Based on whether there is a "filter" operator directly above the scan operator, we can decide whether or not we want to use indices.
 
