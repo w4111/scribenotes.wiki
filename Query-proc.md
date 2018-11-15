@@ -20,6 +20,9 @@
 -    Push: Operators are input-driven; As operator gets data, push it to parent operator.
 -    Pull: The root operator is likely the cursor; Operators are demand-driven; Do not do anything until parent operator asks for the next data.
 
+#### Example
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-15%20at%204.38.46%20PM.png?raw=true)
+
 ### Condition 1: Data is not indexed.
 B: number of pages; M: number of pages matched in WHERE clause.
 +    Execution Types:
