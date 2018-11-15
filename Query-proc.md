@@ -4,6 +4,7 @@
     Cost Factors: Disk accesses, read/write operations, [I/O, page transfer] (CPU time is typically ignored).
 
 ## Translate Sql to query plan
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-15%20at%204.32.41%20PM.png?raw=true)
 +    Query plan: A query plan (or query execution plan) is an ordered set of steps used to access data in a SQL relational database management system. This is a specific case of the relational model concept of access plans.
 +    Parsing and Translating: Translate the query into its internal form/ parse tree (Given query may have many kinds of trees). This is then translated into an expression of the relational algebra. – Parser checks syntax, validates relations, attributes and access permissions.
 +    Evaluation: The query execution engine takes a physical query plan (aka execution plan), executes the plan, and returns the result.
