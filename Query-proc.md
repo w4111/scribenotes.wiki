@@ -71,7 +71,11 @@ It uses index to find all record, identify first index page and number of pages 
           +    One level up is 1 page, root page. 
           +    Total height: 3. 
           +    Total cost: 90K+900+2.
-
+### Trade-off
+**Pull**
+pipelining
+**Push**
+vectorization, batched computation
 ## Access path
 Access Path refers to the path chosen by the system to retrieve data after a structured query language (SQL) request is executed. A query may request at least one variable to be filled up with one value or more.
 
@@ -427,4 +431,3 @@ Note: The following two joins are not the same!
 
 ### The full process for determining the join orders is shown below
 <img src = "https://github.com/xz2581/project1/blob/master/7.png">
-
