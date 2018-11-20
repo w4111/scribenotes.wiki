@@ -367,9 +367,11 @@ Given an operate, input and statistics, we should be able to estimate the cost
   + Selectivity is defined with respect to cross product size
   + estimate wrong if this is a key/foreign key (ex: assumes that dept.did is the primary key and emp.did refers to dept.did, then join on emp.did = dept.did should yield 1000 results, not 10, because each emp.did has a corresponding dept.did. But when emp.did and dept.did are both primary keys in each table, the result should be 10, i.e. the smaller one, because the primary key should be distinct.)
 
-## Example: switch join and projection
+### Example: switch orders
 ![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.33.36%20PM.png?raw=true)
 ![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.35.47%20PM.png?raw=true)
+
+
 ### 2. Join plan space
 A⨝B⨝C 
 Possible plans: 12
