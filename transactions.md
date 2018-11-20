@@ -2,12 +2,12 @@
 ### Example
 If there are $N$ clients, and everyone wants to write on your application. A dummy way is to have exactly one person edits at a time. In this way, there is no concurrency. However, if we allow multiple people to edit the app at the same time, then concurrency may happen. 
 
-x += y
-a1 = read(x)
+x += y <br />
+a1 = read(x) <br />
 a2 = read(x)
 b2 = read(Y)
 store(a2 - b2)
-b1 = ready(y)\\
+b1 = ready(y)
 store(a1 + b1).
 
 We call this scenario **isolation**.
