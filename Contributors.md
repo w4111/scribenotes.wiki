@@ -40,6 +40,7 @@ Yiguang Zhang (yz3423):
 21. Added from sql to query tree diagram at the beginning of the Query process lecture.
 22. Added a screenshot of "Estimate Size of Output" under the cost estimation session in the Query process lecture, and added explanations.
 23. Added **two** examples in the cost estimation session in the Query process lecture.
+24. Added an introduction section with examples in the transactions lecture.
 
 Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
