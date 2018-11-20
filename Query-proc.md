@@ -349,6 +349,11 @@ Given an operate, input and statistics, we should be able to estimate the cost
   - use selectivity. assume attributes are independent
 
 #### Estimate Size of Output
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.22.50%20PM.png?raw=true)
++ To check if col = v, we assume uniform guess.
++ To check col1 = col2, the selectivity is min(ICARD_{col1}, ICARD_{col2})/ICARD_{col1} * ICARD_{col2}.
++ To check col > v, we assume all the values are uniformly distributed.
+
 + Emp: 1000 Cardinality
 + Dept: 10 Cardinality
 + Cost(Emp join Dept) = ?
