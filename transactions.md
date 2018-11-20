@@ -1,3 +1,16 @@
+# Why do we want transactions? What guarantees do we want from transactions?
+### Example
+If there are $N$ clients, and everyone wants to write on your application. A dummy way is to have exactly one person edits at a time. In this way, there is no concurrency. However, if we allow multiple people to edit the app at the same time, then concurrency may happen. 
+x + = y
+a1 = read(x)
+a2 = read(x)
+b2 = read(Y)
+store(a2 - b2)
+b1 = ready(y)
+store(a1 + b1).
+
+We call this scenario **isolation**.
+
 # I. Terminology
 * **Transaction:** A transaction is the DBMS’s abstract view of a user program (essentially a simpler and more fundamental sequence of reads/writes)
    * **Why do we need to know about transactions?** Concurrent execution of user programs is essential for good DBMS performance because disk accesses are frequent, and relatively slow, it is important to keep the CPU cores humming by working on several user programs concurrently. Transactions provides us an abstract view managing the concurrency of DBMS.
