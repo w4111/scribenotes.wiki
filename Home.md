@@ -69,7 +69,7 @@ Reserve the lecture that you will scribe for by adding your github username next
 
 ### Credit
 
-Extra credit may be earned for contributing to the scribe notes.  The credit will be assigned subjectively based on the quality and value of the written notes, and the amount that you contribute.  The most important aspect is that the edits are concrete contributions.  Some **rough guidelines** are the following:
+Extra credit may be earned for contributing to the scribe notes.  The credit will be assigned subjectively based on the quality and value of the written notes, and the amount that you contribute.  The most important aspect is that the edits are concrete contributions.  The assignment is completely qualitative based on Professor Wu's discretion. Some **rough guidelines** are the following:
 
 * 5% or more: above and beyond what is listed below.
 * up to 5%: write the scribe notes for a lecture that does not yet exist on the Wiki. 
