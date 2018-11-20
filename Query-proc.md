@@ -369,7 +369,7 @@ Given an operate, input and statistics, we should be able to estimate the cost
 
 ## Example: switch join and projection
 ![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.33.36%20PM.png?raw=true)
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.33.43%20PM.png?raw=true)
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.35.47%20PM.png?raw=true)
 ### 2. Join plan space
 A⨝B⨝C 
 Possible plans: 12
