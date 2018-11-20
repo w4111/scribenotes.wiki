@@ -404,6 +404,9 @@ Note: The following two joins are not the same!
   compute best join size 1, then size 2, ... ~O(N*2N) 
 5. Consider interesting sort orders  
 
+### Reference Algorithm
+![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.56.49%20PM.png?raw=true)
+
 ## Selinger Optimizer Example A⋈<sub>x</sub>B⋈<sub>x</sub>C⋈<sub>x</sub>D
 ### Preliminaries
 + We have primary B trees B(x) and C(x) both with height 2.
