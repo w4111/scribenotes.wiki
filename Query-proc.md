@@ -378,7 +378,10 @@ Possible plans: 12
 + (AB)C (AC)B (BC)A (BA)C (CA)B (CB)A
 + A(BC) A(CB) B(CA) B(AC) C(AB) C(BA)
 
-number of plans = number of permutation  * number of possible trees
+number of plans = number of permutation  * number of possible strings.
+
++ number of parenthetizations: choose(2(n-1), (n-1))/N
++ number of possible strings: n!
 + e.g. N = 10  number of plans =17,643,225,600
 Note: The following two joins are not the same!
       + The "outer" table in these two cases is likely to have different cardinalities thus the two joins is likely to have different costs
