@@ -36,6 +36,10 @@ Yiguang Zhang (yz3423):
 17. Added Eugene's clarification on FDs to section 5 in the Normalization lecture.
 18. Added Example 5.6 for the Normalization lecture.
 19. Added Example 6.10 to the Normalization lecture.
+20. Added formula for calculating number of plans in the "join the plan space" section.
+21. Added from sql to query tree diagram at the beginning of the Query process lecture.
+22. Added a screenshot of "Estimate Size of Output" under the cost estimation session in the Query process lecture, and added explanations.
+23. Added **two** examples in the cost estimation session in the Query process lecture.
 
 Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
