@@ -4,13 +4,15 @@ If there are $N$ clients, and everyone wants to write on your application. A dum
 
 x += y <br />
 a1 = read(x) <br />
-a2 = read(x)
-b2 = read(Y)
-store(a2 - b2)
-b1 = ready(y)
+a2 = read(x) <br />
+b2 = read(Y) <br />
+store(a2 - b2) <br />
+b1 = ready(y) <br />
 store(a1 + b1).
 
-We call this scenario **isolation**.
+We call this scenario **isolation**. 
+
+A second scenario that can usually happen is when one client has power down while runs big update query. In this case, can the database recover to something sensible? We use **atomicity** and **durability** as two properties to measure this "sensibility".
 
 # I. Terminology
 * **Transaction:** A transaction is the DBMS’s abstract view of a user program (essentially a simpler and more fundamental sequence of reads/writes)
