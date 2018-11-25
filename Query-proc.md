@@ -114,7 +114,7 @@ Based on whether there is a "filter" operator directly above the scan operator, 
   + Ex5. A has 100 values, B has 10 values:
     + selectivity(A join B) = 1 / max(A, B) = 1 / max(100, 10) = 0.01
 
-##System Catalog Keeps Statistics
+## System Catalog Keeps Statistics
 
 + The statistics info is kept as another table in most databases,
 we can query this table like we query anything else.
@@ -134,7 +134,7 @@ database today has much more complicated statistics information.
     Secondary: leaf nodes only contain pointers to actual data files.
     The query optimizer attempts to determine the most efficient way to execute a given query by considering the possible query plans.
 
-##lec 21
+## lec 21
 
 ## Primary Index and Secondary Index Example
 + Example of a way to think about what is stored in data pages and directory pages
