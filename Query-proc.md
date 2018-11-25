@@ -70,7 +70,7 @@ It uses index to find all record, identify first index page and number of pages 
           +    Given 100 DEs of each page, number of pages one level up: 1K/100=10. 
           +    One level up is 1 page, root page. 
           +    Total height: 3. 
-          +    Total cost: 90K+900+2.
+          +    Total cost: 90K+900+2. (2 to find start point, 900 for find all match pages(pointer), 90K = 900 * 100 (tuples per data page))
 ### Trade-off
 **Pull**
 pipelining
