@@ -140,13 +140,13 @@ database today has much more complicated statistics information.
 + Example of a way to think about what is stored in data pages and directory pages
 <img src="https://github.com/xz2581/project1/blob/master/15.png" width="450">
 
-###Preliminaries
+### Preliminaries
 + IF we thought of the data being stored in the pages as tuples, THEN Underlying data has the schema R(a int, b int, c int, d int)
 + We built primary and secondary B+ trees with key = a.
 + Leaf page for primary index is data page. It stores the actual tuples.
 + Leaf page for secondary index is directory page. It stores a values with corresponding pointers to the actual tuples.
 
-###Assumptions
+### Assumptions
 + Each page can fit in 8000 bytes of data.
 + An integer costs 8 bytes.
 + For simplicity, each pointer object has the type int.
@@ -171,13 +171,13 @@ database today has much more complicated statistics information.
     + ex1. count queries 
     + ex2. Select a from R where a > 0 
 
-##What Optimization Options Do We Have? 
+## What Optimization Options Do We Have? 
 - Access Path ✔ 
 - Predicate push-down 
 - Join implementation 
 - Join ordering
 
-##Predicate Push down: 
+## Predicate Push down: 
 <img src = "https://github.com/xz2581/project1/blob/master/8.png">
 
 + if I see (b), (b) can be transformed into (a) by pushing the selection operator down.
@@ -187,7 +187,7 @@ Which option is faster if we have a B+ tree index on a?
 + a)Log F(B) + M pages: using Btree, go down the tree and find the starting value for a and scan to the right
 + b)B pages : not using B tree, scans entire relation
 
-##Projection with DISTINCT clause
+## Projection with DISTINCT clause
 need to de-duplicate e.g., π</sub>rating<sub> Sailors
 						
 Basic approaches
@@ -210,7 +210,7 @@ Basic approaches
 - Best join implementation depends on the query, the data, the indices, hardware, etc
 
 
-###1.Nested Loops Join
+### 1.Nested Loops Join
 ```		 	 	 		
 # outer ⨝1 inner
 # outer JOIN inner ON outer.1 = inner.1 
@@ -219,7 +219,7 @@ for row in outer:
        if row.attr == irow.attr:      # could be any check
                 yield (row, irow)
 ```
-####Property: 						
+#### Property: 						
 - Very flexible,can implement theta join
 - Equality check can be replaced with any condition
 - Incremental algorithm
@@ -231,7 +231,7 @@ for row in outer:
   - No, for cross product, just remove the predicate check.
 
 
-####What this means in terms of disk IO					
+#### What this means in terms of disk IO					
 + Ex. A join B
   + A is outer. M pages
   + B is inner. N pages 
@@ -252,7 +252,7 @@ for row in outer:
 + You have to incur a quadratic cost for implement this join, ideally you want something linear, so we can try indexed nested loops join
 
 
-###2.Indexed Nested Loops Join					
+### 2.Indexed Nested Loops Join					
 ```						
 for row in outer:
     for irow in index.get(row[0], []):
@@ -263,7 +263,7 @@ for row in outer:
 + Only supports conditions that the index supports 
 
 
-####What this means in terms of disk IO						
+#### What this means in terms of disk IO						
 + A join B on sid
   + M pages in A 
   + N pages in B
@@ -283,7 +283,7 @@ for each tuple t in A:
   + Cost is approximately M + T × M × C1 x 0.05
 
 
-###3. Hash Join
+### 3. Hash Join
 + Type of index Nested Loops Join;
 + When no index on inner table A join B on sid
 + How: Create a hash table on inner loop and then run indexed nested loops
@@ -306,7 +306,7 @@ index = build_hash_table(B)                    #N pages
 ```
 <img src = "https://github.com/xz2581/project1/blob/master/9.png">
 
-####Questions:
+#### Questions:
 + Q: Given a bunch of joins, which order do we use?
 + Q: given two tables and a bunch of indices, what is the best way to execute it?
 + A: Use cost model to decide join order and what the best execution for single join should be
