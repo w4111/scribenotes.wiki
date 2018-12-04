@@ -216,26 +216,19 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
 * What should we do?
    * **Lock-based concurrency control**
        * The idea is to have a shared(read) lock where both parties can perform the function and exclusive(write) lock where only one party can write on an object at a time.
-               * The original idea is not so useful in the following case:
-
+           * The original idea is not so useful in the following case:
                * T1  `R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B) ABORT`
-
                * T2 &emsp;&emsp;&emsp;&emsp;`R(A) COMMIT`
-
                * The case will cause some problems, but it is allowed for this lock mechanism.
        * Two-phase locking(2PL) Growing phase: acquire locks   Shrinking phase: release locks
-               * The idea is not so useful in the following case:
-
-               * T1  `R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
-
+           * The idea is not so useful in the following case:
+               * T1  `R(A) W(B) W(A)` &emsp; &emsp; &emsp; &emsp;`ABORT`
                * T2  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A) W(A)`
-
                * The case will cause some problems(it is unrecoverable), but it is allowed for this lock mechanism.
        * Strict two-phase locking (Strict 2PL): Growing phase: acquire locks   Shrinking phase: release locks. But HOLD ON locks until commit/abort.
-               * This idea is useful and can avoid cascading rollbacks and guarantees serializable schedules.
-               * To be specific the following case is forbidden since T1 will hold the lock for W(A) before ABORT op
+           * This idea is useful and can avoid cascading rollbacks and guarantees serializable schedules.
+           * To be specific the following case is forbidden since T1 will hold the lock for W(A) before ABORT op
                * T1  `R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
-
                * T2  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A) W(A)`
 
 #IX.  More Notes : To get better prepared for final
