@@ -41,6 +41,15 @@ Yiguang Zhang (yz3423):
 22. Added a screenshot of "Estimate Size of Output" under the cost estimation session in the Query process lecture, and added explanations.
 23. Added **two** examples in the cost estimation session in the Query process lecture.
 24. Added an introduction section with examples in the transactions lecture.
+25. Fixed images in the physical design lecture.
+26. Fixed images to the query lecture.
+27. Made the API lecture better structured, and added explanation to many concepts.
+28. Fixed images to the API lecture.
+29. Made physical design lecture better structured.
+30. Made query lecture better structured.
+31. Added explantations to the physical design lecture.
+32. Added explantations to the query lecture.
+
 
 Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
