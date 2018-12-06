@@ -1,9 +1,10 @@
-## Background
+# I. Introduction
+## 1.1 Background
     Task: Find an efficient physical query plan (execution plan) for an sql query.
     Goal: minimize the evaluation time for the query, compute query result as fast as possible.
     Cost Factors: Disk accesses, read/write operations, [I/O, page transfer] (CPU time is typically ignored).
 
-## Translate Sql to query plan
+## 1.2 Translate Sql to query plan
 ![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-15%20at%204.32.41%20PM.png?raw=true)
 +    Query plan: A query plan (or query execution plan) is an ordered set of steps used to access data in a SQL relational database management system. This is a specific case of the relational model concept of access plans. It can be represented as a tree of relational operators. You can translate from SQL to relational algebra, or you can build the tree directly.
 +    Parsing and Translating: Translate the query into its internal form/ parse tree (Given query may have many kinds of trees). This is then translated into an expression of the relational algebra. – Parser checks syntax, validates relations, attributes and access permissions.
@@ -15,40 +16,117 @@
     An annotated expression specifying detailed evaluation strategy is called the execution plan 
     (includes, e.g., whether index is used, join algorithms, . . . ) 
     among all semantically equivalent expressions, the one with the least costly evaluation plan is chosen.
+## 1.3 What Optimization Options Do We Have?
++    Access Path 
++    Predicate push-down 
++    Join implementation 
++    Join ordering
 
-## Query Evaluation
--    Push: Operators are input-driven; As operator gets data, push it to parent operator.
--    Pull: The root operator is likely the cursor; Operators are demand-driven; Do not do anything until parent operator asks for the next data.
+# II. Access Path
+#### 2.1 Example
+<img src = "https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-12-05%20at%201.08.14%20AM.png?raw=true" width = "300">
 
-#### Example
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-15%20at%204.38.46%20PM.png?raw=true)
+- Push-based execution (op at a time)
+  * read R
+  * filter a>10 and write out 
+  * read and project a
+  * Cost: B + M + M
 
+- Pipelined exec (page at a time): Read a page from offers and pass to selection. As selection looks for tuples in the page that satisfy the predicate, can read the next page from offers. Similarly, pass valid pages to projection, and as projection returns value of projected attributes, selection can look for tuples in the page that satisfy the predicate.
+  * read first page of R 
+  * pass to σ filter $a > 10$ and pass to $\pi$ 
+  * project a (all operators run concurrently) 
+  * Cost: B
+  * Pipelining is usually cheaper than naive execution, because temporary relations are not generated and stored on disk. However, it is not always possible. For example, sorting, as each page needs to be compared to the rest unsorted pages.
+
+- (if R is indexed) Hash index
+  * Not appropriate
+- (if R is indexed) B+Tree index
+  * use a>10 to find initial data page 
+  * scan leaf data pages
+  * Cost: $\log_F B + M$.
+
+## 2.1 Push vs Pull?
+- Push: 
+   * Operators are input-driven
+   * As operator gets data, push it to parent operator.
+   * vectorization, batched computation
+- Pull: 
+   * The root operator is likely the cursor
+   * Operators are demand-driven
+   * Do not do anything until parent operator asks for the next data.
+   * pipelining
+
+## 2.2 How to pick Access paths?
+Access Path refers to the path chosen by the system to retrieve data after a structured query language (SQL) request is executed. A query may request at least one variable to be filled up with one value or more.
+
+### 2.2.1 Index + matching condition
++    Sequential Scan: doesn't accept condition.
++    Hash Index Search: accepts conjunction of equality conditions on all search keys.
++    Tree Index Search: accepts conjunction of terms of prefix of search keys.
+
+Based on whether there is a "filter" operator directly above the scan operator, we can decide whether or not we want to use indices.
+
+### 2.2.2 Selectivity
++    Ratio of # outputs satisfying predicates vs # inputs
++    Assume attribute selectivity is independent
++    If attributes is primary key, you know exactly one matches it, and number of value equals to cardinality.
+
+#### Example 2.2
+Let: a=1 has 0.1 selectivity, and b>3 has 0.6 selectivity. The selectivity of a=1 & b>3 is 0.1* 0.6 = 0.06.
+
+#### Example 2.3
++ Example of computing selectivity:
+  + Ex1. A has 100 values: 
+    + selectivity(A = 1) = 1 / 100 = 0.01
+  + Ex2. A has 1000 values and 100 distinct values:
+    + selectivity(A = 1) = 1 / 100 = 0.01
+  + Ex3. A has 100 values, B has 10 values and C has 1 values:
+    + selectivity(A = 1 and B = 1 and C = 1) = 1 / (100 * 10 * 1) = 0.001
+  + Ex4. The range of A is [0, 50):
+    + selectivity(A < 5) = 5 / 50 = 0.1
+  + Ex5. A has 100 values, B has 10 values:
+    + selectivity(A join B) = 1 / max(A, B) = 1 / max(100, 10) = 0.01
+
+### 2.2.3 System Catalog Keeps Statistics
++ The statistics info is kept as another table in most databases,
+we can query this table like we query anything else.
++ System R is the first relational database. [See more about System R](http://www.webopedia.com/TERM/S/System_R.html)
++ Below is the statistics stored in System R, the information is not much because statistics in 1979 is very expensive, 
+database today has much more complicated statistics information.
+  + NCARD "relation cardinality” # tuples in relation
+  + TCARD # pages relation occupies
+  + ICARD # keys (distinct values) in index
+  + NINDX pages occupied by index
+  + min and max keys in indexes
++ Database will use this information to compute the selectivity, otherwise it'll use the default estimate (5%).
+
+## 2.3 Re-cap
 ### Condition 1: Data is not indexed.
-B: number of pages; M: number of pages matched in WHERE clause.
+B: number of pages; M: number of pages matched in WHERE clause; Example query: SELECT a FROM R WHERE a>10
 +    Execution Types:
      +    Naive execution: Following query steps and only pass data to next level if it is completely processed in one level. Cost can be up to B+M+M given a where clause.
      +    Pipelining. evaluate several operations simultaneously, and pass the result on to the next operation. Cost: B.
 +    Comparison:
      +    Pipelining is usually cheaper than naive execution, because temporary relations are not generated and stored on disk.
      +    Pipelining is not always possible, e.g. sort because each page needs to be compared to the rest unsorted pages.
-+    Example query: SELECT a FROM R WHERE a>10
 +    Pipeline Execution: Read a page from offers and pass to selection. As selection looks for tuples in the page that satisfy the predicate, can read the next page from offers. Similarly, pass valid pages to projection, and as projection returns value of projected attributes, selection can look for tuples in the page that satisfy the predicate.
 
 ### Condition 2: Data is indexed as hash table.
- Treat data pages as buckets
+Treat data pages as buckets
   + One primary bucket and possibly overflow buckets.
   + A hashing function maps a key value into the bucket number where the data entry is stored .
 
 It is only applicable for equalities.
-+    Example query: 
++ Example query: 
     +    SELECT a FROM R WHERE a>10. 
     +    Assume we have 10K pages, 
     +    each page has 10 tuples, 
     +    each page has 100 directory entries. 
     +    Assume uniform distribution with ‘a’ ranging from 0 to 100. 
-+    Need to go over all pages since hash table only supports equality. Cost: 10K pages
+    +    Need to go over all pages since hash table only supports equality. Cost: 10K pages
 ￼￼￼￼￼￼￼
-### Querying And Performance
+#### Querying And Performance
 + Because buckets are indexed by this hashed key value, searching on this value is very efficient
   + Since the number of buckets in a hashing file is known when the file is created, the primary pages can be stored on successive disk pages. Hence, a search ideally requires just one disk I/O, and insert and delete operations require two I/Os (read and write the page)
     + Cost could be higher in the presence of overflow pages.
@@ -71,98 +149,61 @@ It uses index to find all record, identify first index page and number of pages 
           +    One level up is 1 page, root page. 
           +    Total height: 3. 
           +    Total cost: 90K+900+2. (2 to find start point, 900 for find all match pages(pointer), 90K = 900 * 100 (tuples per data page))
-### Trade-off
-**Pull**
-pipelining
 
-**Push**
-vectorization, batched computation
-## Access path
-Access Path refers to the path chosen by the system to retrieve data after a structured query language (SQL) request is executed. A query may request at least one variable to be filled up with one value or more.
+# III. Predicate Push down: 
+<img src = "https://github.com/xz2581/project1/blob/master/8.png">
++ Access Path selection looks at operator right above the Scan. Thus, move filters close to Scan (change (b) -> (a) by pushing the selection operator down)
++ in a) we can combine scan data(R) and filter (a>10) together into index to find all the a > 10, but it is not applicable for b).
 
-### Index + matching condition
-+    Sequential Scan: doesn't accept condition.
-+    Hash Index Search: accepts conjunction of equality conditions on all search keys.
-+    Tree Index Search: accepts conjunction of terms of prefix of search keys.
+Which option is faster if we have a B+ tree index on a?
++ a)Log F(B) + M pages: using Btree, go down the tree and find the starting value for a and scan to the right
++ b)B pages : not using B tree, scans entire relation
 
-Based on whether there is a "filter" operator directly above the scan operator, we can decide whether or not we want to use indices.
+## Projection with DISTINCT clause
+Need to de-duplicate e.g., π<sub> Sailors </sub> (a<sub> rating >1 </sub>)
+						
+Basic approaches
 
-### How to pick access path
-+ 'SELECT' is required to choose the appropriate index to use.
-+ Depend on number of data pages: secondary indicies, less than 2%, not worthy to use.
-+ Selectivity only for selection operation.
++ 1. Sort: fundamental database operation
+  + sort on rating, remove duplicates by scanning sorted data
+  + O(2n + n): 2n to sort and n to scan
++ 2. Hash: partition into N buckets remove duplicates on insert						
++ 3. Index on projected fields: scan the index pages, avoid reading data 
 
-### How to determine/compute selectivity
-+    Scan the whole data and multiple, assuming the distribution over all values is uniform.
-+    How many distinct values in a hash table.
-+    Default estimate -- if know nothing else, assume 5%.
 
-### Notice:
-        If attributes is primary key, you know exactly one matches it.
-        Number of value equals to cardinality.
-        Assumption: attribute selectivity is independent 
-
-+ Example of computing selectivity:
-  + Ex1. A has 100 values: 
-    + selectivity(A = 1) = 1 / 100 = 0.01
-  + Ex2. A has 1000 values and 100 distinct values:
-    + selectivity(A = 1) = 1 / 100 = 0.01
-  + Ex3. A has 100 values, B has 10 values and C has 1 values:
-    + selectivity(A = 1 and B = 1 and C = 1) = 1 / (100 * 10 * 1) = 0.001
-  + Ex4. The range of A is [0, 50):
-    + selectivity(A < 5) = 5 / 50 = 0.1
-  + Ex5. A has 100 values, B has 10 values:
-    + selectivity(A join B) = 1 / max(A, B) = 1 / max(100, 10) = 0.01
-
-## System Catalog Keeps Statistics
-
-+ The statistics info is kept as another table in most databases,
-we can query this table like we query anything else.
-+ System R is the first relational database. [See more about System R](http://www.webopedia.com/TERM/S/System_R.html)
-+ Below is the statistics stored in System R, the information is not much because statistics in 1979 is very expensive, 
-database today has much more complicated statistics information.
-  + NCARD "relation cardinality” # tuples in relation
-  + TCARD # pages relation occupies
-  + ICARD # keys (distinct values) in index
-  + NINDX pages occupied by index
-  + min and max keys in indexes
-+ Database will use this information to compute the selectivity, otherwise it'll use the default estimate (5%).
-
-## Complementary Concepts
-### Primary and Secondary Index
+# IV. Complementary Concepts
+## 4.1 Primary and Secondary Index
     Primary: data is store in the leaf nodes. 
     Secondary: leaf nodes only contain pointers to actual data files.
     The query optimizer attempts to determine the most efficient way to execute a given query by considering the possible query plans.
 
-## lec 21
 
-## Primary Index and Secondary Index Example
+#### Example 4.1: Primary Index and Secondary Index Example
 + Example of a way to think about what is stored in data pages and directory pages
 <img src="https://github.com/xz2581/project1/blob/master/15.png" width="450">
 
-### Preliminaries
+### 4.2 Preliminaries
 + IF we thought of the data being stored in the pages as tuples, THEN Underlying data has the schema R(a int, b int, c int, d int)
 + We built primary and secondary B+ trees with key = a.
 + Leaf page for primary index is data page. It stores the actual tuples.
 + Leaf page for secondary index is directory page. It stores a values with corresponding pointers to the actual tuples.
 
-### Assumptions
+#### Example 4.2 Assumptions
 + Each page can fit in 8000 bytes of data.
 + An integer costs 8 bytes.
 + For simplicity, each pointer object has the type int.
 + There are 10,000 tuples total.
 
-### Calculations for the Height of the two B+ Trees
+#### Calculations for the Height of the two B+ Trees
 <img src = "https://github.com/xz2581/project1/blob/master/2.png">
 
-### Calculations for Accessing a Tuple for the two B+ Trees 
-#### Finding the access cost for a tuple in a Primary B+ Tree 
-+ Because the leaf pages of a primary B+ tree are data pages, access cost is Height(access leaf page) + 1 (from data page access tuple)
+#### Calculations for Accessing a Tuple for the two B+ Trees 
++ Finding the access cost for a tuple in a Primary B+ Tree 
+    + Because the leaf pages of a primary B+ tree are data pages, access cost is Height(access leaf page) + 1 (from data page access tuple)
++ Finding the access cost for  a tuple in a Secondary B+ Tree
+    + Because the leaf pages of a secondary B+ tree are directory pages, access cost is Height (access leaf page) + 1(from directory page access data page) + 1 (from data page access tuple)
 
-#### Finding the access cost for  a tuple in a Secondary B+ Tree
-+ Because the leaf pages of a secondary B+ tree are directory pages, access cost is Height (access leaf page) + 1(from directory page access data page) + 1 (from data page access tuple)
-
-### Additional Notes
+### 4.3 Additional Notes
 + Leaves of the primary index are pages similar to the data page, and leaves for the secondary index are pages similar to the directory page in the previous graph.
 + Leaf pages in both trees ARE sorted on the search key.
 + Typically, the secondary tree is smaller than the primary tree. For example, in this case, there are 40 leaf pages for primary and only 20 leaf pages for secondary.
@@ -171,35 +212,9 @@ database today has much more complicated statistics information.
     + ex1. count queries 
     + ex2. Select a from R where a > 0 
 
-## What Optimization Options Do We Have? 
-- Access Path ✔ 
-- Predicate push-down 
-- Join implementation 
-- Join ordering
-
-## Predicate Push down: 
-<img src = "https://github.com/xz2581/project1/blob/master/8.png">
-
-+ if I see (b), (b) can be transformed into (a) by pushing the selection operator down.
-+ in a) we can combine scan data(R) and filter (a>10) together into index to find all the a > 10, but it is not applicable for b).
-
-Which option is faster if we have a B+ tree index on a?
-+ a)Log F(B) + M pages: using Btree, go down the tree and find the starting value for a and scan to the right
-+ b)B pages : not using B tree, scans entire relation
-
-## Projection with DISTINCT clause
-need to de-duplicate e.g., π</sub>rating<sub> Sailors
-						
-Basic approaches
-
-+ 1. Sort: fundamental database operation
-  + sort on rating, remove duplicates by scanning sorted data
-  + O(2n + n): 2n to sort and n to scan
-+ 2. Hash: partition into N buckets remove duplicates on insert						
-+ 3.Index on projected fields: scan the index pages, avoid reading data 
 
 
-## The Join 
+# V. The Join 
 - Core database operation
  join of 10s of tables common in enterprise apps
 						
@@ -210,7 +225,7 @@ Basic approaches
 - Best join implementation depends on the query, the data, the indices, hardware, etc
 
 
-### 1.Nested Loops Join
+## 5.1 Nested Loops Join
 ```		 	 	 		
 # outer ⨝1 inner
 # outer JOIN inner ON outer.1 = inner.1 
@@ -252,12 +267,14 @@ for row in outer:
 + You have to incur a quadratic cost for implement this join, ideally you want something linear, so we can try indexed nested loops join
 
 
-### 2.Indexed Nested Loops Join					
+## 5.2 Indexed Nested Loops Join					
 ```						
-for row in outer:
-    for irow in index.get(row[0], []):
-	yield (row, irow)
+for opage in outer: # read from disk 
+    for orow in opage: # in memory
+        for ipage in index.get(orow.p): # read from disk 
+	    joinrow(orow, ipage)
 ```
++ inner is already indexed on join attribute p
 + For every row in outer, do index look up and only iterates through everything that matches.		
 + Slightly less flexible
 + Only supports conditions that the index supports 
@@ -283,7 +300,7 @@ for each tuple t in A:
   + Cost is approximately M + T × M × C1 x 0.05
 
 
-### 3. Hash Join
+## 5.3 Hash Join
 + Type of index Nested Loops Join;
 + When no index on inner table A join B on sid
 + How: Create a hash table on inner loop and then run indexed nested loops
@@ -297,13 +314,18 @@ for each tuple t in A:
 + Cost = N + M + T × M × 0.05 × C<sub>1<sub>
 
 ```
-# for every sid in B, create a key, and then match all the tuple with that particular sid. 
-# By doing so, we can speed up C<sub>1<sub>
-index = build_hash_table(B)                    #N pages
-    for each tuple t in the A:                 #M pages,TM tuples					
-         if predicate(t):                      #5% of tuples satisfy predicate
-            lookup_in_index(t.sid)             #C1 cost
+index = initialize hash index
+for ipage in inner:
+    for irow in ipage: 
+        index.insert(irow.p, irow)
+
+for opage in outer: 
+    for orow in opage:
+        for irow in index.get(orow.p):
+           yield (row, irow)
 ```
+
+## 5.4 Recap
 <img src = "https://github.com/xz2581/project1/blob/master/9.png">
 
 #### Questions:
@@ -325,7 +347,7 @@ index = build_hash_table(B)                    #N pages
 #### Optimizing joins within multiple tables:
 + Use Selinger Optimizer (ex. R⋈S⋈T)
 					
-### Selinger Optimizer 
+# VI. Selinger Optimizer 
 Goals: don’t go for best plan, go for least worst plan
 						
 Two Big Ideas:
@@ -340,7 +362,7 @@ Two Big Ideas:
    + Only join ordering remaining 
    + Try to reduce the possible trees to one that is manageable. 
 							
-### 1. Cost estimation
+## 6.1 Cost estimation
 Given an operate, input and statistics, we should be able to estimate the cost
 - Estimate cost for each operator
   - depends on input cardinalities (# tuples)  and data structure you have					
@@ -348,14 +370,15 @@ Given an operate, input and statistics, we should be able to estimate the cost
   - need to call estimate() on inputs!
   - use selectivity. assume attributes are independent
 
-#### Estimate Size of Output
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.22.50%20PM.png?raw=true)
+#### Example 6.1
+<img src = "https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.22.50%20PM.png" width = "450">
+
 + To check if col = v, we assume uniform guess.
 + To check col1 = col2, the selectivity is min(ICARD_{col1}, ICARD_{col2})/ICARD_{col1} * ICARD_{col2}.
 + To check col > v, we assume all the values are uniformly distributed.
 
-### Example
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.29.02%20PM.png?raw=true)
+#### Example 6.2
+<img src = "https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.29.02%20PM.png" width = "450">
 						 	 	 		
 - Naïvely
   - total records		1000* 10		=10,000
@@ -367,12 +390,11 @@ Given an operate, input and statistics, we should be able to estimate the cost
   + Selectivity is defined with respect to cross product size
   + estimate wrong if this is a key/foreign key (ex: assumes that dept.did is the primary key and emp.did refers to dept.did, then join on emp.did = dept.did should yield 1000 results, not 10, because each emp.did has a corresponding dept.did. But when emp.did and dept.did are both primary keys in each table, the result should be 10, i.e. the smaller one, because the primary key should be distinct.)
 
-### Example: switch orders
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.33.36%20PM.png?raw=true)
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.35.47%20PM.png?raw=true)
+### Example 6.3: switch orders
+<img src = "https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.33.36%20PM.png" width = "450">
+<img src = "https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.35.47%20PM.png" width = "450">
 
-
-### 2. Join plan space
+### 6.2 Join plan space
 A⨝B⨝C 
 Possible plans: 12
 + (AB)C (AC)B (BC)A (BA)C (CA)B (CB)A
@@ -385,7 +407,7 @@ number of plans = number of permutation  * number of possible strings.
 + e.g. N = 10  number of plans =17,643,225,600
 Note: The following two joins are not the same!
       + The "outer" table in these two cases is likely to have different cardinalities thus the two joins is likely to have different costs
-<img src = "https://github.com/xz2581/project1/blob/master/13.png">
+<img src = "https://github.com/xz2581/project1/blob/master/13.png" width = "450">
 
 
 ### If the plan space is too large,we can simplify the set of plans so it's tractable and do the following:  
@@ -405,9 +427,9 @@ Note: The following two joins are not the same!
 5. Consider interesting sort orders  
 
 ### Reference Algorithm
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.56.49%20PM.png?raw=true)
+<img src = "https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-20%20at%204.56.49%20PM.png" width = "450">
 
-## Selinger Optimizer Example A⋈<sub>x</sub>B⋈<sub>x</sub>C⋈<sub>x</sub>D
+## 6.3 Selinger Optimizer Example A⋈<sub>x</sub>B⋈<sub>x</sub>C⋈<sub>x</sub>D
 ### Preliminaries
 + We have primary B trees B(x) and C(x) both with height 2.
   + C = cost of indexing
@@ -424,7 +446,7 @@ Note: The following two joins are not the same!
 + The existence of B tree indices B(x) and C(x) suggest that B or C should be the "inner" table for the two table join.
 + Assume we use indexed nested loops, the possible combinations of joins and their corresponding costs are: 
 
-<img src = "https://github.com/xz2581/project1/blob/master/3.png">
+<img src = "https://github.com/xz2581/project1/blob/master/3.png" width = "450">
 
 + Here we have a tie between AC and AB, let's say we decided to go with AC.
 
@@ -438,7 +460,7 @@ Note: The following two joins are not the same!
   + |A⋈C| = selectivity * |A X C|
            = 1/max(1K, 100K) * (1K*100K) = 1K
 + (AC)B and (AC)D with their corresponding costs:
-<img src = "https://github.com/xz2581/project1/blob/master/16.png">
+<img src = "https://github.com/xz2581/project1/blob/master/16.png" width = "450">
 + (AC)B is indeed the one with the less cost.
 
 ### Step Three: find the four-table join with the least cost
@@ -447,4 +469,4 @@ Note: The following two joins are not the same!
 
 
 ### The full process for determining the join orders is shown below
-<img src = "https://github.com/xz2581/project1/blob/master/7.png">
+<img src = "https://github.com/xz2581/project1/blob/master/7.png" width = "450">
