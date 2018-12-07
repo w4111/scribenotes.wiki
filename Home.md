@@ -1,3 +1,5 @@
+# NOTE: ScribeNotes will stop taking edits on 12/11 11:59PM.
+
 # W4111 Scribe Notes
 
 The goal of these scribe notes is to eventually create a document that can replace and surpass the expensive textbook.  These notes are meant to supplement the lecture slides, which do not include detailed information nor full examples, and address the issue that the same questions are repeatedly asked on Piazza.
