@@ -230,6 +230,10 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
            * To be specific the following case is forbidden since T1 will hold the lock for W(A) before ABORT op
                * T1  `R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
                * T2  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A) W(A)`
+       * Some more facts about locks:
+           * When executing a query, the number of read locks needed should be consistent with the number of tuples/pages it actually reads. Let's take a look at an example:
+               * Suppose table T contains 10 records, id is the primary key, and we want to execute the following query as a transaction: UPDATE T SET a = a + 10 WHERE id = 10. So how many tuple read locks will this transaction acquire? Because there are totally 10 records and there is no index, we have to scan through all the tuples to find the one we want. Each tuple requires a read lock, hence there should be 10 tuple read locks.
+               * Now let's take a look at a tricky case: suppose we have a primary B+ tree index(or whatever other indexes) on T(id). In this case, since it is an equal query, with the help of the index, we only need to read the exact record the index leads us to. How we follow the index to find the record has nothing to do with the number of read locks. Therefore, only 1 read lock is required.
 
 #IX.  More Notes : To get better prepared for final
 * Why do we need the conflict serializability at all?
