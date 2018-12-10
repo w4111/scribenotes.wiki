@@ -1,18 +1,17 @@
 # Midterm 2 Study Guide  
   
-##__Important Definitions with Examples__  
-<details> 
-  <summary>__*Superkey*__</summary><br /><p>
+## __Important Definitions with Examples__  
+__*Superkey*__
+
 Given the following EMPLOYEE relation: 
 
 |_**SSn**_|Ename|Bdate|Address|Dnumber|
 |---|---|---|---|---|  
   
-where SSn is the __key__ for the relation and {Ssn}, {Ssn, Ename}, {Ssn,Ename,Bdate}, and any set of attributes that includes Ssn are all __superkeys__. If a relation schema has more than one such key, each is called a candidate key. One of the candidate keys is arbitrarily designated to be the primary key, and the others are called secondary keys. In a practical relational database, each relation schema must have a primary key. If no candidate key is known for a relation, the entire relation can be treated as a default superkey. In the previous schema, {Ssn} is the only candidate key for EMPLOYEE, so it is also the primary key. 
-</p></details>
+where SSn is the __key__ for the relation and {Ssn}, {Ssn, Ename}, {Ssn,Ename,Bdate}, and any set of attributes that includes Ssn are all __superkeys__. Candidate keys are sets of minimal superkeys, which means if any of attributes in candidate key is removed, the key cannot uniquely define a tuple. One of the candidate keys is arbitrarily designated to be the primary key. In a practical relational database, each relation schema must have a primary key. If no candidate key is known for a relation, the entire relation can be treated as a default superkey. In the previous schema, {Ssn} is the only candidate key for EMPLOYEE, so it is also the primary key. 
 
-<details> 
-  <summary>__*Prime attribute verses non-prime attribute*__</summary><br /><p>
+__*Prime attribute verses non-prime attribute*__
+
 An attribute of relation schema R is called a __prime attribute__ of R if it is a member of some candidate key of R. An attribute 
 is called __nonprime__ if it is not a prime attribute—that is, if it is not a member of any candidate key.  
   
@@ -20,7 +19,7 @@ Given the following schema, where the primary key for the relation is {Ssn,Pnumb
 
 |_**Ssn**_|_**Pnumber**_|Hours|  
 |---|---|---|  
-</p></details>
+
   
 __*Full Functional Dependency verses Partial Functional Dependency*__  
   
@@ -66,7 +65,7 @@ _EP3 relation_
 |_**Pnumber**_|Pname|Plocation
 |---|---|---|  
   
-###__Finding the Closure Set of Attributes__   
+### __Finding the Closure Set of Attributes__   
 Being able to find the the closure of a set of attributes is an important step in finding the candidate keys of a relation.  We begin by finding the closure of (AB)<sup>+</sup> in the following relation:  
 
 R(ABCDEF)  
@@ -88,7 +87,7 @@ Given the following functional dependencies:
 So (AB)<sup>+</sup> is __ABCDE__ 
  
 </p></details>
-###__Irreducible Set or Canonical Form of Functional Dependencies (known as Minimum Cover in this course)__  
+__*Irreducible Set or Canonical Form of Functional Dependencies (known as Minimum Cover in this course)*__  
 
 Used to determine if an attribute of a functional dependency is extraneous.  An attribute is said to be extraneous if we can remove it without changing the closure of the set of functional dependencies.  
   
@@ -376,3 +375,9 @@ A concurrent schedule is "correct" if the results are the same as those of a ser
          * Flush log records to disk before data pages persisted  
          * Persist all log records before commit  
          * Log is ordered, if record flushed, all previous records must be flushed  
+    * 1. Begin;
+    * 2. Write(A);
+    * 3. flush log record for "Write(A)" to disk;
+    * 4. flush A to disk;
+    * 5. flush log record for "COMMIT" to disk;
+    * 6. COMMIT;
