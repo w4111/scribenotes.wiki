@@ -54,5 +54,8 @@ Yiguang Zhang (yz3423):
 Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
 
+Mingkun Liu (ml4187)
+1. Added something new about the number of read locks in transactions and gave an example.
+
 Your name (UNI)
 1. your contribution
