@@ -5,13 +5,13 @@
 [[Relational Algebra | relational-algebra]] (7-9)  
 [[SQL | sql]] (10-12)  
 [[Advanced SQL | advancedsql]]  
-[[APIs | apis]]  
-[[Normalization | normalization]]  
-[[Physical Design | physical-design]]  
-[[Query Processing | query-proc]]  
-[[Transactions | transactions]] (22-23)  
-[[Recovery|Recovery]](24)  
-[[Review|Review]] (24)
+[[APIs | apis]]  (15)
+[[Normalization | normalization]]  (17-18)
+[[Physical Design | physical-design]]  (19-20)
+[[Query Processing | query-proc]]  (22)
+[[Transactions | transactions]] (23-24)  
+[[Recovery | Recovery]] (24)  
+[[Review|Review]] (26)
 
 ### Additional Topics  
 [[Instabase |infrastructure]]  
