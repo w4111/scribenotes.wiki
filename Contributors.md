@@ -60,5 +60,9 @@ Timothy Luk (tcl2131)
 Mingkun Liu (ml4187)
 1. Added something new about the number of read locks in transactions and gave an example.
 
+Wenting Zhu (wz2401)
+1. Added Hash Index example on Primary and Secondary Index.
+2. Added a visualize graph for Primary and Secondary Index.
+
 Your name (UNI)
 1. your contribution
