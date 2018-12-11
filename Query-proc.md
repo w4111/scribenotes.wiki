@@ -218,7 +218,7 @@ Basic approaches
 #### 4.4.1 Calculations for Accessing Cost Assumption
 + R (UNI, Name, Score)
 + Hash Index on **Score**
-+ # Records = 500,000
++ #Records = 500,000
 + Page Size = 2,000 bytes
 + Tuple Size(Record Size) = 100 bytes
 + Directory Entry Size = 10 bytes
@@ -228,7 +228,7 @@ Basic approaches
 #### 4.4.2 Accessing **min(Score)** on Primary and Secondary Hash Index
 + Since the index is built on Score and returning the min Score, we don't need to access the records.
 + Cost of scanning all the buckets(Data Pages) for the hash index can show the range of all the Scores. 
-+ So the cost of accessing **min(Score)** = # Directory Pages = # buckets = 500,000/(2,000/10) = 2,500 
++ So the cost of accessing **min(Score)** = #Directory Pages = #buckets = 500,000/(2,000/10) = 2,500 
 
 #### 4.4.3 Accessing **name**  where score = 100 on Primary Hash Index
 + Cost of one bucket access for the score value = 100 in the query 
