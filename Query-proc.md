@@ -214,6 +214,7 @@ Basic approaches
 
 ### 4.4 Primary and Secondary Hash Index Example
 <img src = "https://github.com/wz2401/intro_to_db/blob/master/Screen%20Shot%202018-12-11%20at%2011.32.23%20AM.png">
+
 #### 4.4.1 Calculations for Accessing Cost Assumption
 + R (UNI, Name, Score)
 + Hash Index on **Score**
