@@ -212,7 +212,31 @@ Basic approaches
     + ex1. count queries 
     + ex2. Select a from R where a > 0 
 
+### 4.4 Primary and Secondary Hash Index Example
+<img src = "https://github.com/wz2401/intro_to_db/blob/master/Screen%20Shot%202018-12-11%20at%2011.32.23%20AM.png">
+#### 4.4.1 Calculations for Accessing Cost Assumption
++ R (UNI, Name, Score)
++ Hash Index on **Score**
++ # Records = 500,000
++ Page Size = 2,000 bytes
++ Tuple Size(Record Size) = 100 bytes
++ Directory Entry Size = 10 bytes
++ No other overhead when storing data on pages
++ You can assume that there are no overflow pages in the hash index
 
+#### 4.4.2 Accessing **min(Score)** on Primary and Secondary Hash Index
++ Since the index is built on Score and returning the min Score, we don't need to access the records.
++ Cost of scanning all the buckets(Data Pages) for the hash index can show the range of all the Scores. 
++ So the cost of accessing **min(Score)** = # Directory Pages = # buckets = 500,000/(2,000/10) = 2,500 
+
+#### 4.4.3 Accessing **name**  where score = 100 on Primary Hash Index
++ Cost of one bucket access for the score value = 100 in the query 
++ Cost of Accessing = 1
+
+#### 4.4.5 Accessing **name** where score = 100 on Secondary Hash Index 
++ Cost of one bucket access for the score value = 100 in the query and
++ Cost of one page access to fetch the record(given that it is secondary) 
++ Cost of Accessing = 1 + 1 = 2
 
 # V. The Join 
 - Core database operation
