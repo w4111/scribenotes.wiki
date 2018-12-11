@@ -15,9 +15,9 @@ Arjun Srivatsa (ass2186)
 Ziao Wang (zw2498)
 1. Fixed the WRONG statement regarding superkey and candidate key in midterm1 study guide.
 2. Fixed some format errors in that page.
-3. Fixed format errors in midterm2 study guide.
-4. Improved the statement of superkey, candidate keys in midterm2 study guide.
-5. Added examples for correct WAL in midterm2 study guide.
+3. Fixed format errors and improved the statement of superkey, candidate keys in midterm2 study guide.
+4. Added examples for correct WAL in midterm2 study guide.
+5. Fixed empty links in sidebar and added lecture numbers to each navigation.
 
 Yiguang Zhang (yz3423):
 1. Added Example 4.2 to the Normalization lecture.
