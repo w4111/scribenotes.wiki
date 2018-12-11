@@ -169,7 +169,7 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
     * That is to say: if transactions are just reading, then there are no anomalies
     * This also suggests that tracking writes may help us prevent anomalies
 
-#VII. Conflict Serializability
+# VII. Conflict Serializability
 * Definition: For any conflicting operations O1 of T1, O2 of T2, O1 always before O2 in the schedule or O2 always before O1 in the schedule. For example:
     * **There are two Ts**
          * T1: `R(A)W(A)` `R(B)W(B)`
@@ -202,7 +202,7 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
          * We see a non-conflict serializable schedule where some edges connect T1 to T2 and some connect T2 to T1.
 ![](https://github.com/harrybari/w4111ScribeNotes/blob/master/newgraphcycle.PNG)
 
-#VIII.  Conflict Serializability issues
+# VIII.  Conflict Serializability issues
 * There are several potential problems with conflict serializability which we will discuss below:
    * **Not recoverable** 
           * T1:`R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B)ABORT`
@@ -235,7 +235,7 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
                * Suppose table T contains 10 records, id is the primary key, and we want to execute the following query as a transaction: UPDATE T SET a = a + 10 WHERE id = 10. So how many tuple read locks will this transaction acquire? Because there are totally 10 records and there is no index, we have to scan through all the tuples to find the one we want. Each tuple requires a read lock, hence there should be 10 tuple read locks.
                * Now let's take a look at a tricky case: suppose we have a primary B+ tree index(or whatever other indexes) on T(id). In this case, since it is an equal query, with the help of the index, we only need to read the exact record the index leads us to. How we follow the index to find the record has nothing to do with the number of read locks. Therefore, only 1 read lock is required.
 
-#IX.  More Notes : To get better prepared for final
+# IX.  More Notes : To get better prepared for final
 * Why do we need the conflict serializability at all?
     * Serializability is more preferable, but there's no way to check/guarantee serializablity. 
     * We have simple rules/algorithm to check conflict serializability.
