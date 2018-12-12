@@ -1,7 +1,6 @@
 # Table of Contents 
-* [here](#homework-review)
-* Homework Review
-* Lecture 2 Summary
+* [Homework Review](#homework-review)
+* [Lecture 2 Summary](#lecture-2-overview)
     * Inconsistencies/Constraint Violations
     * It is Hard to Design Applications
     * Entities
@@ -9,7 +8,7 @@
     * Entity Graph Representation
     * Relationships
     * Examples
-* Detailed Notes on ER Modeling
+* [Detailed Notes on ER Modeling](#entity-relationship-modeling-(detailed-version))
     * What is Entity-Relationship Model?
     * Why do we need Entity-Relationship Model?
     * Basic Concepts for ER Modeling
@@ -25,7 +24,7 @@ target in `el.lower()` will match if there is a substring in `el.lower()` matche
 
 modifying to **target == el.lower()** will get the correct result.
 
-# Lecture 2: Entity-Relationship Model
+# Lecture 2 Overview
 ## Inconsistencies/Constraint Violations
 
 * duplicate attribute: 
