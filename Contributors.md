@@ -64,5 +64,9 @@ Wenting Zhu (wz2401)
 1. Added Hash Index example on Primary and Secondary Index.
 2. Added a visualize graph for Primary and Secondary Index.
 
+Huijun Cui (hc2829)
+1. Added serial/conflict serializable/serializable relationship diagram on transactions.
+2. Edited some paragraphs on Query Processing to make it easier to be read.
+
 Your name (UNI)
 1. your contribution
