@@ -1,5 +1,5 @@
 # Table of Contents 
-* [here](#Homework Review)
+* [here](#homework-review)
 * Homework Review
 * Lecture 2 Summary
     * Inconsistencies/Constraint Violations
