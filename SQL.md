@@ -196,8 +196,9 @@ WHERE qualification
       `SELECT S1.sid`  
       `FROM   Sailors AS S1, Sailors AS S2`  
       `WHERE  S1.age > S2.age`   
+
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img4.png)
-      ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img4.png)
+![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img4.png)
       <details>
          <summary>And if we want additional fields we must label them explicitly</summary>
          `SELECT S1.name, S1.age, S2.name, S2.age`  
@@ -206,16 +207,21 @@ WHERE qualification
       </details>
   </details>
 </details>
+
 ##[Livecode](https://www.instabase.com/ewu/w4111-public/fs/Instabase%20Drive/Examples/sql.ipynb)
-![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img5.png)
+
+![](https://github.com/Practical-Theorist/w4111proj1/blob/master/age2.jpg)
 #### AS: give name to the output attribute (e.g. age2)
-![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img6.png)
+
+![](https://github.com/Practical-Theorist/w4111proj1/blob/master/like.png)
 - `LIKE`: match all strings that are similar to the given string.
 - e.g. 'e_%': match the name of all sailors who's name starts with 'e' and has at least one more character in the name.  
-![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img7.png)
-![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img8.png)
+
+![](https://github.com/Practical-Theorist/w4111proj1/blob/master/union.png)
+![](https://github.com/Practical-Theorist/w4111proj1/blob/master/intersect.png)
 - INCORRECT! (B.color = ‘red’ AND B.color = ‘blue’) == FALSE, so it will return an EMPTY table.
-![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img9.png)
+
+![](https://github.com/Practical-Theorist/w4111proj1/blob/master/b1r1.jpg)
 - (B1.bid = R1.bid) gives all the distinct sailors who reserve red boat.
 
 
