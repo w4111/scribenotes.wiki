@@ -410,10 +410,9 @@ A continuation of the process of evaluating queries:
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/8.png)
 
 # User Defined Functions (UDFs)
-</br>
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/9.png)
-- Custom functions that can be called in database
-- Many languages: SQL, python, C, perl, etc
-- Input arguments could be tables or columns with a certain data type like "int"
-- Input arguments can be called using "$1", "$2", etc or their given names 
+* Custom functions that can be called in database
+* Many languages: SQL, python, C, perl, etc
+* Input arguments could be tables or columns with a certain data type like "int"
+* Input arguments can be called using "$1", "$2", etc or their given names 
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/10.png)
