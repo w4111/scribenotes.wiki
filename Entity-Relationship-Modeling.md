@@ -1,4 +1,4 @@
-# Table of Contents (Structure)
+# Table of Contents 
 * Homework Review
 * Lecture 2 Summary
     * Inconsistencies/Constraint Violations
@@ -9,12 +9,11 @@
     * Relationships
     * Examples
 * Detailed Notes on ER Modeling
-    * Inconsistencies/Constraint Violations
-    * It is Hard to Design Applications
-    * Entities
-    * Keys
-    * Entity Graph Representation
-# Homework Review
+    * What is Entity-Relationship Model?
+    * Why do we need Entity-Relationship Model?
+    * Basic Concepts for ER Modeling
+    * Using the ER Model
+    * Software Tools for ER Modeling
 
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img1.png)
 
@@ -259,7 +258,7 @@ You might want to add constraints to this relationship, such as a user cannot te
 For example, this ternary relationship can be interpreted as “for a course, and a particular assignment, a user gets graded”. Remember, these relationships set just indicates that it is possible that a user could get graded for specific assignments. It does not mean all users must get graded or all assignments must get graded. That is the difference between the set and an entry of the set.
 
 
-### Basics for ER Modeling - Constraints
+### Constraints
 Help avoid corruption and inconsistencies. Including:
   * Key constraints
   * Participation constraints
@@ -294,7 +293,7 @@ Arrows only go inwards to relationship diamond.
     In this case, if a user was deleted, the WallPosts will also disappear. That is what “weak entity” means. It cannot exist without the owner “Users”.
 Owner and weak entity sets must be in 1-to-many relationship set. Weak entity set must have total participation in this identifying relationships set.
 
-* Notation summary:
+#### Notation summary:
 
 <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.10Notations.png" width="300">
 
