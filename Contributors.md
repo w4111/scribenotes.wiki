@@ -72,7 +72,8 @@ Huijun Cui (hc2829)
 5. Fixed bugs and updated invalid links (for slides pictures) in [SQL](https://github.com/w4111/scribenotes/wiki/SQL). 
 
 Christina Yun Liu (cyl2137)
-1. Removed confusing elements, fixed image links, modified order of notes, and expanded on definitions in ER Models.
+1. Removed confusing elements, fixed image links, modified order of notes, added table of contents, and expanded on definitions in ER Models.
+2. Added table of contents for Relational Algebra.
 
 Your name (UNI)
 1. your contribution
