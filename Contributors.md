@@ -74,6 +74,7 @@ Huijun Cui (hc2829)
 Christina Yun Liu (cyl2137)
 1. Removed confusing elements, fixed image links, modified order of notes, added table of contents, and expanded on definitions in ER Models.
 2. Added table of contents for Relational Algebra.
+3. Fixed like nine image links on SQL.
 
 Your name (UNI)
 1. your contribution
