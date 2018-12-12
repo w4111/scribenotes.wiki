@@ -65,9 +65,9 @@ Wenting Zhu (wz2401)
 2. Added a visualize graph for Primary and Secondary Index.
 
 Huijun Cui (hc2829)
-1. Added serial/conflict serializable/serializable relationship diagram on transactions.
-2. Edited some paragraphs on Query Processing to make it easier to be read.
-3. Add DBMS picture and corrected typos/sentences on recovery.
+1. Added serial/conflict serializable/serializable relationship diagram on [Transactions](https://github.com/w4111/scribenotes/wiki/transactions).
+2. Edited some paragraphs on [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) to make it easier to be read.
+3. Add DBMS picture and corrected typos/sentences on [Recovery](https://github.com/w4111/scribenotes/wiki/Recovery).
 
 Your name (UNI)
 1. your contribution
