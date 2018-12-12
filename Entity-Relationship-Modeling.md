@@ -391,10 +391,13 @@ They are separate ideas, you may want to separate them out.
   * Before: we had 2 separate relationships that we accidentally merged into a single one
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/6two_relationships.png?raw=true)
 
-* Question: If we want students can only submit assignment once, is that representable?
+<details> 
+  <summary> If we want students can only submit assignment once, is that representable? </summary><br /><p>
   * If you put an arrow from assignment to submit, then it means that student can only submit one from ANY assignments
   * This is not representable by the current diagram.
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/7submit_one_from_any.png?raw=true)
+</p></details>
+
 <details> 
   <summary> How can we represent students submit multiple times for multiple assignments? </summary><br /><p>
 Draw a thick line between students and submitted
