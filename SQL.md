@@ -315,12 +315,12 @@ Check [Instabase](https://www.instabase.com/ewu/w4111-public/fs/Instabase%20Driv
 Aggregates: Functions over sets.  
 Syntax: Function(expression). Expression can contain math (age*2+5) and "DISTINCT"- distinct expression vals.
 Examples of aggregates:  
-- counting: COUNT(*)
-- average: AVG(s.age)
-- SUM( [DISTINCT] A)
-- MAX/MIN(A)
-- STDDEV(A)
-- CORR(A,B)
+* counting: COUNT(*)
+* average: AVG(s.age)
+* SUM( [DISTINCT] A)
+* MAX/MIN(A)
+* STDDEV(A)
+* CORR(A,B)
 <br/>
 Note: SELECT COUNT(\*) = SELECT COUNT(name), we are not using name in any meaningful way. However SELECT COUNT(*) =/= SELECT COUNT(DISTINCT name) could be smaller than count(\*).  
 Sum(\*) doesn't work. We cannot sum over attributes.  
@@ -336,8 +336,8 @@ SELECT target-list
 FROM relation-list  
 WHERE qualification  
 GROUP BY grouping-list  
-- grouping list: expressions that define groups. Set of tuples w/ same value for all attributes in grouping-list.
-- target-list contains attribute names that are a subset of the grouping list, or aggregate expressions.  
+* grouping list: expressions that define groups. Set of tuples w/ same value for all attributes in grouping-list.
+* target-list contains attribute names that are a subset of the grouping list, or aggregate expressions.  
 What if we want reservations per boat? If we didn't know all our boats, we can use group by.  
 SELECT bid, count(*)  
 FROM Reserves R  
@@ -364,49 +364,49 @@ Suppose we had select a, sum(b), c. If we look at 1: the last step would yield: 
 <br/>
 # HAVING 
 <br/>
-- Once there are groups, want to filter again. 
-- group-qualification used to remove groups (like WHERE)
-- expressions must have one value per group. 
-- Shouldn't have access to other attributes after the group by. Instead, filter before you group using WHERE.  
+* Once there are groups, want to filter again. 
+* group-qualification used to remove groups (like WHERE)
+* expressions must have one value per group. 
+* Shouldn't have access to other attributes after the group by. Instead, filter before you group using WHERE.  
 A continuation of the process of evaluating queries:  
 ![](https://github.com/cchao595/scribenotes/blob/master/14.png)
 
 # ORDER BY
-- Expressions to determine precedence in output table
-- ASC: Ascending (Lowest to Highest)
-- DESC: Descending (Highest to Lowest)
+* Expressions to determine precedence in output table
+* ASC: Ascending (Lowest to Highest)
+* DESC: Descending (Highest to Lowest)
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/2.png)
 
 # LIMIT
-- Limit to only first n results in output table 
-- OFFSET: skip n rows in beginning before beginning to return rows.
+* Limit to only first n results in output table 
+* OFFSET: skip n rows in beginning before beginning to return rows.
 ![](https://github.com/lh2728/linahuang/blob/master/Screen%20Shot%202016-10-22%20at%2011.01.53%20PM.png)
 
 
 #NULL
-- Means "unknown" or "maybe" 
-- Example: NULL AND True? Could be true if NULL were TRUE: = NULL
-- Example: 1/NULL? Could be error if NUll were 0, but not necessarily: = NULL
-- IS NULL & IS NOT NULL: tests if a value is NULL or NOT NULL
+* Means "unknown" or "maybe" 
+* Example: NULL AND True? Could be true if NULL were TRUE: = NULL
+* Example: 1/NULL? Could be error if NUll were 0, but not necessarily: = NULL
+* IS NULL & IS NOT NULL: tests if a value is NULL or NOT NULL
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/1.png)
 
 # JOIN
 <br/>
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/4.png)
-- INNER JOIN: returns all matched rows; is default JOIN type
+* INNER JOIN: returns all matched rows; is default JOIN type
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/5.png)
-- NATURAL JOIN: equi-join for each pair of attributes with the same name 
-- LEFT OUTER JOIN: returns all matched rows and **unmatched rows from table on left of join clause**
+* NATURAL JOIN: equi-join for each pair of attributes with the same name 
+* LEFT OUTER JOIN: returns all matched rows and **unmatched rows from table on left of join clause**
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/6.png)
-- RIGHT OUTER JOIN: returns all matched rows and **unmatched rows from table on right of join clause**
-- FULL OUTER JOIN: returns all matched rows and unmatched rows from **both sides of join**
+* RIGHT OUTER JOIN: returns all matched rows and **unmatched rows from table on right of join clause**
+* FULL OUTER JOIN: returns all matched rows and unmatched rows from **both sides of join**
 <br/>
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/7.png)
 
 # Table Constraints
-- Inserts/Deletes/Updates that violate Integrity Constraints rejected
-- CHECK: ensures columns meet certain criteria
-- CONSTRAINT: sets rules for the data 
+* Inserts/Deletes/Updates that violate Integrity Constraints rejected
+* CHECK: ensures columns meet certain criteria
+* CONSTRAINT: sets rules for the data 
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/8.png)
 
 # User Defined Functions (UDFs)
