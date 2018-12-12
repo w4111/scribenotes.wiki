@@ -393,9 +393,11 @@ They are separate ideas, you may want to separate them out.
 
 <details> 
   <summary> If we want students can only submit assignment once, is that representable? </summary><br /><p>
-  * If you put an arrow from assignment to submit, then it means that student can only submit one from ANY assignments
-  * This is not representable by the current diagram.
+</br>
+* If you put an arrow from assignment to submit, then it means that student can only submit one from ANY assignments
+* This is not representable by the current diagram.
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/7submit_one_from_any.png?raw=true)
+
 </p></details>
 
 <details> 
