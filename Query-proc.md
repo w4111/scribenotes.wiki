@@ -173,9 +173,9 @@ Basic approaches
 
 # IV. Complementary Concepts
 ## 4.1 Primary and Secondary Index
-    Primary: data is stored in the leaf nodes. 
-    Secondary: leaf nodes only contain pointers to actual data files.
-    The query optimizer attempts to determine the most efficient way to execute a given query by considering the possible query plans.
++    Primary: data is stored in the leaf nodes. 
++    Secondary: leaf nodes only contain pointers to actual data files.
++    The query optimizer attempts to determine the most efficient way to execute a given query by considering the possible query plans.
 
 
 #### Example 4.1: Primary Index and Secondary Index Example
