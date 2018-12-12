@@ -15,7 +15,7 @@ modifying to **target == el.lower()** will get the correct result.
 
 * duplicate attribute: 
 
-  * Search a author name on [dblp](http://dblp.uni-trier.de/), the site for computer science publications. You may find different authors with the same name, which is not unique. Therefore, we call this as Inconsistencies.
+  * Search an author name on [dblp](http://dblp.uni-trier.de/), the site for computer science publications. You may find different authors with the same name, which is not unique. Therefore, we call this Inconsistencies.
   * Error may happen if two people own the same bank account.
   * Error may happen if two people own the same facebook id. Sending messages to wrong friends, etc.
 
@@ -53,9 +53,9 @@ Note: set is non-duplicate.
 
 ## Keys
 * unique
- * candidate key : a unique key 
- * primary key : a selected candidate key. Of course unique.
- * composite key : two attributes to make a row unique
+ * candidate key: a unique key 
+ * primary key: a selected candidate key. Of course unique.
+ * composite key: two attributes to make a row unique
    * airplane number + flight date makes a flight unique, ie can be specifically identified  
 
       | Airplane Number | Flight Date |
@@ -122,10 +122,10 @@ Age is not good because age may vary with time. Use birthday instead.
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.38.01%20PM.png)
  * Weak Entities
    * A weak entity can only be uniquely identified by using the primary key of its owner entity
-    * Owner and weak entity sets must be in one to many relationship set
+    * Owner and weak entity sets must be in one to many relationship sets
     * Weak entity set must have total participation in this identifying relationships set
-    * An user has many wall posts AND a wall post belongs to exact one user. 
-    * If an user is deleted, his/her posts are deleted. 
+    * An user has many wall posts AND a wall post belongs to exactly one user. 
+    * If a user is deleted, his/her posts are deleted. 
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.38.09%20PM.png)
 
 ## Quiz
@@ -151,11 +151,11 @@ Entity-Relationship (ER) Modeling is very important in the database. This sectio
    * ISA Hierarchies, Aggregation
 
 ##What is Entity-Relationship Model?
-For building a new Application, we typically have a few steps, including Requirements, Conceptual Database Design, Logical Design, Schema Refinement and Physical Database Design.
+For building a new Application, we typically have a few steps, including Requirements, Conceptual Database Design, Logical Design, Schema Refinement, and Physical Database Design.
  * Requirements:
    When we build an application, we have a few steps. Typically, you will first consider what are you going to build (functionality, features). 
  * Conceptual Database Design:
-Once you have features, you do Conceptual Database Design (What data you are going to store, and what are the relationships between the data). That is where ER model come from.
+Once you have features, you do Conceptual Database Design (What data you are going to store, and what are the relationships between the data). That is where ER model comes from.
  * Logical Design:
 Formal database schema. Formally implement into the database.
  * Schema Refinement:
@@ -164,10 +164,10 @@ Fix potential problems, normalization. To remove possible inconsistencies and er
 The database could work, but maybe slow. This step is to make it fast.
 
 ##Why do we need Entity-Relationship Model?
-* 1. Database in real world is incredibly complex. 
+* 1. Database in the real world is incredibly complex. 
 
 For example, a typical fortune 100 company has around 10k different information (data) systems, and 90% of them are relational databases (DBMSes). A typical database has >100 tables and one typical table has 50 – 200 attributes. If you don’t design this in a structural or systematic way, you may end up with many tables but don’t know how to deal with it.
-For example, wikipedia seems very simple but turns out to have many databases.
+For example, Wikipedia seems very simple but turns out to have many databases.
 
 * 2. Hope to help reduce the possible inconsistencies and data errors in your database.
 
@@ -177,7 +177,7 @@ Databases need to provide guarantees, so that you can build applications on them
 
 * 3. It is hard to Design Applications.
 
-For example, if you are building a web application, you would need an App Server to serve your web pages, as shown in the figure. There will be multiple different types of functions to support different types of functionalities. Of course you need users, so you implement multiple ways to create new users in three places in your code base, as shown in App Server block the three blue filled rectangle. Then people would start to use this app, by Web, Mobile or Import. Now you have codes in 3 places, and because people are using it, you will never be able to delete them. If at this time, you want to guarantee that your app only permit unique username, you would update the sign up function by adding check_unique (username), as shown in red filled rectangle. But there is an issue because other two functions have not been updated. So you have to make sure these teams responsible for Mobile and Import to also update their codes. Thus whenever you want to update something new, you would have to make sure all the teams (Web, Mobile, and so on) to add this function. That would be a nightmare because the code bases are typically hundreds of thousands of lines of code.
+For example, if you are building a web application, you would need an App Server to serve your web pages, as shown in the figure. There will be multiple different types of functions to support different types of functionalities. Of course you need users, so you implement multiple ways to create new users in three places in your code base, as shown in App Server block the three blue filled rectangle. Then people would start to use this app, by Web, Mobile or Import. Now you have codes in 3 places, and because people are using it, you will never be able to delete them. If at this time, you want to guarantee that your app only permits unique username, you would update the sign up function by adding check_unique (username), as shown in red filled rectangle. But there is an issue because the other two functions have not been updated. So you have to make sure these teams responsible for Mobile and Import to also update their codes. Thus whenever you want to update something new, you would have to make sure all the teams (Web, Mobile, and so on) to add this function. That would be a nightmare because the code bases are typically hundreds of thousands of lines of code.
 
 <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/2.1.png" width="350">
 <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/2.2.png" width="380">
@@ -215,7 +215,7 @@ A key is the minimal set of attributes that uniquely identify an entity.
 
    * An Example:
 
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.1.png" width="600">
+    ![](https://github.com/wyd856570831/ScribeNotes/blob/master/3.1.png)
 
 In this example, Entity is represented by rectangle, attributes are represented by eclipses, keys are underlined. The left diagram means "course" is an entity set, it has attributes like cid, name, loc, schedule, and cid is the key. Similarly, Entity Set "Users" has attributes uid, name, age, and summary, and uid is the key.
 Attributes should be invariant to time so that your database will not goes wrong in the future. So “age” is a subtle bug in this example.
@@ -229,12 +229,12 @@ Attributes should be invariant to time so that your database will not goes wrong
 
      <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.2.png" width="200">
      
-     Rectangle represents entities, and diamond represents relationships. In this example, "Users" can "take" "Courses". The reason that we don’t just draw a line between two entities is that there could be multiple relationships between these two entities.
+     Rectangle represents entities, and the diamond represents relationships. In this example, "Users" can "take" "Courses". The reason that we don’t just draw a line between two entities is that there could be multiple relationships between these two entities.
 In this case, the relationship could be interpreted as users can take courses. How to interpret depends on your application.
 
      * Users can take different roles in same relationships set. 
-    The interpretation in this case, is that users can be teachers or students, so users can teach other users.
-You might want to add constrains to this relationship, such as a user cannot teach themselves.
+    The interpretation, in this case, is that users can be teachers or students, so users can teach other users.
+You might want to add constraints to this relationship, such as a user cannot teach themselves.
 
     <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.3UsersTeaches.png" width="350">
 
@@ -248,7 +248,7 @@ You might want to add constrains to this relationship, such as a user cannot tea
     <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.5GradedRed.png" width="400">
 
     Connected three entities. N-array relationships are possible too.
-For example, this ternary relationship can be interpreted as “for a course, and a particular assignment, a user gets graded”. Remember, this relationships set just indicates that it is possible that a user could get graded for specific assignments. It does not mean all users must get graded or all assignments must get graded. That is the difference between the set and an entry of the set.
+For example, this ternary relationship can be interpreted as “for a course, and a particular assignment, a user gets graded”. Remember, these relationships set just indicates that it is possible that a user could get graded for specific assignments. It does not mean all users must get graded or all assignments must get graded. That is the difference between the set and an entry of the set.
 
 
 ###Basics for ER Modeling - Constraints
@@ -271,12 +271,12 @@ In Specific:
 <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.7Arrows.png" width="500">
 * Participation Constraints：
     e.g. a course needs at least one instructor. In this case, the participation of “Courses” in “Instructs” is total, otherwise (not thick line), it is a partial participation constraint.
-    This constraint can be represented by thick line. 
+    This constraint can be represented by the thick line. 
 
     
     <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.8thick.png" width="600">
 
-    In this case, the thick line with arrow means each course has exactly one instructor, and the thick line without arrow means each course needs to be taken by at least one student.
+    In this case, the thick line with an arrow means each course has exactly one instructor, and the thick line without arrow means each course needs to be taken by at least one student.
 Arrows only go inwards to relationship diamond.
 
 * Weak Entities：
@@ -395,12 +395,12 @@ They are separate ideas, you may want to separate them out.
 * the table on the bottom left represents the diamond
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/5graders_students_assignment.png?raw=true)
 
-* Better approach: split it up by  having graders to assignments and students to assignments.
+* Better approach: split it up by having graders to assignments and students to assignments.
   * Before: we had 2 separate relationships that we accidentally merged into a single one
   ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/6two_relationships.png?raw=true)
 
 * Question: If we want students can only submit assignment once, is that representable?
-  * If you put an arrow from assignment to submitted, then it means that student can only submit one from ANY assignments
+  * If you put an arrow from assignment to submit, then it means that student can only submit one from ANY assignments
   * This is not representable by the current diagram.
   ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/7submit_one_from_any.png?raw=true)
 * Question: How can we represent students submit multiple times for multiple assignments
