@@ -84,10 +84,9 @@ Note: set is non-duplicate.
 Age is not good because age may vary with time. Use birthday instead.
 
 ## Relationships
-* Symbol definition
+### Symbol definition
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.37.51%20PM.png)
-### Relationship
- * Key Constraints
+### Key Constraints
  * 1-to-1
    * A course has at most one instructor AND users can instruct at most one course
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.38.28%20PM.png)
@@ -138,7 +137,7 @@ Age is not good because age may vary with time. Use birthday instead.
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.37.39%20PM.png)
 
 
-#Entity Relationship Modeling (detailed version)
+# Entity Relationship Modeling (Detailed Version)
 Entity-Relationship (ER) Modeling is very important in the database. This section first introduces the entity-relationship model as part of database design process. Then addresses the reasons that we should use ER model (such as the complexity of databases or reducing possible inconsistencies and data errors). Finally, this section introduces the ER basic concepts such as Entity, Relationships, Constraints, and so forth.
 
  * What is Entity-Relationship Model?
@@ -149,7 +148,7 @@ Entity-Relationship (ER) Modeling is very important in the database. This sectio
    * Constraints 
    * ISA Hierarchies, Aggregation
 
-##What is Entity-Relationship Model?
+## What is Entity-Relationship Model?
 For building a new Application, we typically have a few steps, including Requirements, Conceptual Database Design, Logical Design, Schema Refinement, and Physical Database Design.
  * Requirements:
    When we build an application, we have a few steps. Typically, you will first consider what are you going to build (functionality, features). 
@@ -162,7 +161,7 @@ Fix potential problems, normalization. To remove possible inconsistencies and er
  * Physical Database Design:
 The database could work, but maybe slow. This step is to make it fast.
 
-##Why do we need Entity-Relationship Model?
+## Why do we need Entity-Relationship Model?
 * 1. Database in the real world is incredibly complex. 
 
 For example, a typical fortune 100 company has around 10k different information (data) systems, and 90% of them are relational databases (DBMSes). A typical database has >100 tables and one typical table has 50 – 200 attributes. If you don’t design this in a structural or systematic way, you may end up with many tables but don’t know how to deal with it.
@@ -185,14 +184,14 @@ For example, if you are building a web application, you would need an App Server
 Ideally, the unique username data guarantee could be enforced in DBMS, as shown above, because that’s where you store and manage data.
 “DRY” principle you should follow in Computer Science. Don’t copy a lot. It may result in many bugs. That's because when you copy code or other stuff from one place to another, if you changed one of them, the other one will not be changed. 
 
-##Basic Concepts for ER Modeling
+## Basic Concepts for ER Modeling
 Basic concepts for ER Modeling includes:
    * Entity and Entity Set
    * Relationships and Relationships Set
    * Constraints 
    * ISA Hierarchies, Aggregation
 
-###Basics for ER Modeling - Entity and Entity Set
+### Basics for ER Modeling - Entity and Entity Set
    * Entity:
 An object that is distinguishable from other objects of the same “type”. For example, when it comes to Users, there is difference between Bob and Alice. Each one would be one entity.
 An entity is described as set of attributes and their values.
@@ -220,13 +219,13 @@ In this example, Entity is represented by rectangle, attributes are represented 
 Attributes should be invariant to time so that your database will not goes wrong in the future. So “age” is a subtle bug in this example.
 
 
-###Basics for ER Modeling - Relationships and Relationships Set
+### Basics for ER Modeling - Relationships and Relationships Set
    * Relationships:
      Association between 2 or more entities. E.g. Alice is taking Intro to Databases.
    * Relationship Set: 
      A collection of all relationships of a particular type. For example,
 
-     <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.2.png" width="200">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.2.png" width="200">
      
      Rectangle represents entities, and the diamond represents relationships. In this example, "Users" can "take" "Courses". The reason that we don’t just draw a line between two entities is that there could be multiple relationships between these two entities.
 In this case, the relationship could be interpreted as users can take courses. How to interpret depends on your application.
@@ -235,22 +234,22 @@ In this case, the relationship could be interpreted as users can take courses. H
     The interpretation, in this case, is that users can be teachers or students, so users can teach other users.
 You might want to add constraints to this relationship, such as a user cannot teach themselves.
 
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.3UsersTeaches.png" width="350">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.3UsersTeaches.png" width="350">
 
      * Relationships sets can have descriptive attributes.
     Users could take courses multiple times, so you can add an attribute “since” to track at which time this user took the course.
 
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.4SinceRed.png" width="300">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.4SinceRed.png" width="300">
 
    * Ternary Relationships
 
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.5GradedRed.png" width="400">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.5GradedRed.png" width="400">
 
     Connected three entities. N-array relationships are possible too.
 For example, this ternary relationship can be interpreted as “for a course, and a particular assignment, a user gets graded”. Remember, these relationships set just indicates that it is possible that a user could get graded for specific assignments. It does not mean all users must get graded or all assignments must get graded. That is the difference between the set and an entry of the set.
 
 
-###Basics for ER Modeling - Constraints
+### Basics for ER Modeling - Constraints
 Help avoid corruption and inconsistencies. Including:
   * Key constraints
   * Participation constraints
@@ -263,7 +262,7 @@ In Specific:
    * One to Many: e.g., a course has at most one instructor.
    * One to One: e.g., a course has at most one instructor and one instructor has at most one course.
   
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.6Many.png" width="500">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.6Many.png" width="500">
 
     We could use arrows to represent these constraints. An arrow means “at most one”, with the direction from the end to the arrow. 1-to-many and 1- to-1 cases are shown as follows.
 
@@ -272,8 +271,7 @@ In Specific:
     e.g. a course needs at least one instructor. In this case, the participation of “Courses” in “Instructs” is total, otherwise (not thick line), it is a partial participation constraint.
     This constraint can be represented by the thick line. 
 
-    
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.8thick.png" width="600">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.8thick.png" width="600">
 
     In this case, the thick line with an arrow means each course has exactly one instructor, and the thick line without arrow means each course needs to be taken by at least one student.
 Arrows only go inwards to relationship diamond.
@@ -281,20 +279,16 @@ Arrows only go inwards to relationship diamond.
 * Weak Entities：
     A weak entity can only be uniquely identified by using the primary key of its owner entity.
 
-    
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.9WeakEntity.png" width="250">
-
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.9WeakEntity.png" width="250">
 
     In this case, if a user was deleted, the WallPosts will also disappear. That is what “weak entity” means. It cannot exist without the owner “Users”.
 Owner and weak entity sets must be in 1-to-many relationship set. Weak entity set must have total participation in this identifying relationships set.
 
 * Notation summary:
 
-
 <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/3.10Notations.png" width="300">
 
-
-###Basics for ER Modeling - ISA Hierarchies， Aggregation
+### Basics for ER Modeling - ISA Hierarchies， Aggregation
 * ISA (is a) Hierarchies
 
     Inheritance rules similar to programing languages.
@@ -304,7 +298,7 @@ Owner and weak entity sets must be in 1-to-many relationship set. Weak entity se
     Identify entities that participate in a relationship.
     E.g. If you don’t want some attributes of instructors (a subset of Users) belong to Students (another subset of Users), you need a Hierarchy.
 
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.1ISA.png" width="500">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.1ISA.png" width="500">
 
     In this case, an Instructor does not have a grade. A is a B, Instructors is a Users, Students is a Users.
 
@@ -327,14 +321,12 @@ For a given entity (User), must it be an instructor or student?  Yes or No. In t
     Relationships between entities and relationships. This is the case when you want to have relationship with another relationship.
     For example,
 
-
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.2Aggregation.png" width="500">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.2Aggregation.png" width="500">
 
     The diagram shows that a company can donates a particular Amount to a particular Course.
     If you want to treat this donation as an entity, you can use aggregation.
 
-    
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.3Aggre.png" width="500">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.3Aggre.png" width="500">
 
     Dashed box represents “entity” that represents the entire relationship. When considering Instructors manage donations, the Instructor manage donation (the whole relationship) itself, not Course or Companies. But in terms of implementation, the data of Courses or Companies are stored in themselves.
 
@@ -342,7 +334,7 @@ For a given entity (User), must it be an instructor or student?  Yes or No. In t
 
     Aggregation v.s. Ternary Relationships
    
-    <img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.4WhyAggre.png" width="500">
+<img src="https://github.com/wyd856570831/ScribeNotes/blob/master/4.4WhyAggre.png" width="500">
 
     When you want to put constraints on those entities, they apply to all entity sets. What if you want to ensure A company’s donation can be managed by at most one instructor, or what if you want courses has exactly one Instructor. In  this case, if you put constraint on courses, you also put constraints on Companies. That’s why this idea falls apart.
 Manages and Donates are distinct relationships with their own attributes.
@@ -365,19 +357,19 @@ They are separate ideas, you may want to separate them out.
   * first diagram: ie. if ibm donate to databases, they cannot donate it again because this is a set.
   * second diagram shows that you can now keep track of multiple Donations.
 
-  ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/1donations.png?raw=true)
+![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/1donations.png?raw=true)
 
 
 **Entity or Relationship?**
 * Say company say they want to give Columbia money and Columbia gets to choose which courses to allocate the money to
   * Redundancy of amount, need to remember to update everyone
   * Misleading implies amount tied to each donation individually
-  ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/2redundancy.png?raw=true)
+![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/2redundancy.png?raw=true)
 
 * Add “Donating Company”, move amount to attribute. What is the interpretation of this approach?
   * Company can donate this amount EVER
   * Issue if company wants to donate multiple time
-  ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/3donating_companies.png)
+![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/3donating_companies.png)
 
 
 * If company donates once to school for data related courses
@@ -386,7 +378,7 @@ They are separate ideas, you may want to separate them out.
     * donation now is it’s own key with time and amount.
   * Does this seem reasonable?
   * We need to make sure that there is a way for us to tell that the sum of the donations of the courses end up to be the right amount
-  ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/4donate_for_data_course.png?raw=true)
+![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/4donate_for_data_course.png?raw=true)
 
 **Binary or Ternary Relationships?**
 * Example: We have graders, students and assignments.
@@ -396,12 +388,12 @@ They are separate ideas, you may want to separate them out.
 
 * Better approach: split it up by having graders to assignments and students to assignments.
   * Before: we had 2 separate relationships that we accidentally merged into a single one
-  ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/6two_relationships.png?raw=true)
+![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/6two_relationships.png?raw=true)
 
 * Question: If we want students can only submit assignment once, is that representable?
   * If you put an arrow from assignment to submit, then it means that student can only submit one from ANY assignments
   * This is not representable by the current diagram.
-  ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/7submit_one_from_any.png?raw=true)
+![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/7submit_one_from_any.png?raw=true)
 * Question: How can we represent students submit multiple times for multiple assignments
   * thick line between students and submitted
  
