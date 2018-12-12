@@ -12,10 +12,9 @@
 +    Optimization: Find the “cheapest” execution plan for a query.
 
 ### Notice:
-    A relational algebra expression can be evaluated in many ways. 
-    An annotated expression specifying detailed evaluation strategy is called the execution plan 
-    (includes, e.g., whether index is used, join algorithms, etc.) 
-    among all semantically equivalent expressions, the one with the least costly evaluation plan is chosen.
++    A relational algebra expression can be evaluated in many ways. 
++    An annotated expression specifying detailed evaluation strategy is called the execution plan (includes, e.g., whether index is used, join algorithms, etc.) 
++    Among all semantically equivalent expressions, the one with the least costly evaluation plan is chosen.
 ## 1.3 What Optimization Options Do We Have?
 +    Access Path 
 +    Predicate push-down 
