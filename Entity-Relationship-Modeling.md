@@ -2,6 +2,10 @@
 * Homework Review
 * Lecture 2 Overview
 * Detailed Notes on ER Modeling
+<details> 
+  <summary> Rawr </summary><br /><p>
+test
+</p></details>
 
 # Homework Review
 
