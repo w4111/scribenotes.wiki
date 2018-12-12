@@ -1,8 +1,8 @@
 # I. Introduction
 ## 1.1 Background
-    Task: Find an efficient physical query plan (execution plan) for an sql query.
-    Goal: minimize the evaluation time for the query, compute query result as fast as possible.
-    Cost Factors: Disk accesses, read/write operations, [I/O, page transfer] (CPU time is typically ignored).
++    Task: Find an efficient physical query plan (execution plan) for an sql query.
++    Goal: minimize the evaluation time for the query, compute query result as fast as possible.
++    Cost Factors: Disk accesses, read/write operations, [I/O, page transfer] (CPU time is typically ignored).
 
 ## 1.2 Translate Sql to query plan
 ![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-15%20at%204.32.41%20PM.png?raw=true)
@@ -14,7 +14,7 @@
 ### Notice:
     A relational algebra expression can be evaluated in many ways. 
     An annotated expression specifying detailed evaluation strategy is called the execution plan 
-    (includes, e.g., whether index is used, join algorithms, . . . ) 
+    (includes, e.g., whether index is used, join algorithms, etc.) 
     among all semantically equivalent expressions, the one with the least costly evaluation plan is chosen.
 ## 1.3 What Optimization Options Do We Have?
 +    Access Path 
@@ -50,27 +50,27 @@
 - Push: 
    * Operators are input-driven
    * As operator gets data, push it to parent operator.
-   * vectorization, batched computation
+   * Vectorization batched computation
 - Pull: 
    * The root operator is likely the cursor
    * Operators are demand-driven
    * Do not do anything until parent operator asks for the next data.
-   * pipelining
+   * Pipelining
 
 ## 2.2 How to pick Access paths?
 Access Path refers to the path chosen by the system to retrieve data after a structured query language (SQL) request is executed. A query may request at least one variable to be filled up with one value or more.
 
 ### 2.2.1 Index + matching condition
-+    Sequential Scan: doesn't accept condition.
++    Sequential Scan: doesn't accept the condition.
 +    Hash Index Search: accepts conjunction of equality conditions on all search keys.
-+    Tree Index Search: accepts conjunction of terms of prefix of search keys.
++    Tree Index Search: accepts conjunction of terms of the prefix of search keys.
 
 Based on whether there is a "filter" operator directly above the scan operator, we can decide whether or not we want to use indices.
 
 ### 2.2.2 Selectivity
 +    Ratio of # outputs satisfying predicates vs # inputs
 +    Assume attribute selectivity is independent
-+    If attributes is primary key, you know exactly one matches it, and number of value equals to cardinality.
++    If attributes are primary keys, you know exactly one matches it, and the number of value equals to cardinality.
 
 #### Example 2.2
 Let: a=1 has 0.1 selectivity, and b>3 has 0.6 selectivity. The selectivity of a=1 & b>3 is 0.1* 0.6 = 0.06.
@@ -94,12 +94,12 @@ we can query this table like we query anything else.
 + System R is the first relational database. [See more about System R](http://www.webopedia.com/TERM/S/System_R.html)
 + Below is the statistics stored in System R, the information is not much because statistics in 1979 is very expensive, 
 database today has much more complicated statistics information.
-  + NCARD "relation cardinality” # tuples in relation
-  + TCARD # pages relation occupies
-  + ICARD # keys (distinct values) in index
-  + NINDX pages occupied by index
+  + NCARD   "relation cardinality” # tuples in relation
+  + TCARD   # pages relation occupies
+  + ICARD   # keys (distinct values) in index
+  + NINDX   pages occupied by index
   + min and max keys in indexes
-+ Database will use this information to compute the selectivity, otherwise it'll use the default estimate (5%).
++ Database will use this information to compute the selectivity, otherwise, it'll use the default estimate (5%).
 
 ## 2.3 Re-cap
 ### Condition 1: Data is not indexed.
@@ -112,10 +112,10 @@ B: number of pages; M: number of pages matched in WHERE clause; Example query: S
      +    Pipelining is not always possible, e.g. sort because each page needs to be compared to the rest unsorted pages.
 +    Pipeline Execution: Read a page from offers and pass to selection. As selection looks for tuples in the page that satisfy the predicate, can read the next page from offers. Similarly, pass valid pages to projection, and as projection returns value of projected attributes, selection can look for tuples in the page that satisfy the predicate.
 
-### Condition 2: Data is indexed as hash table.
+### Condition 2: Data is indexed as a hash table.
 Treat data pages as buckets
   + One primary bucket and possibly overflow buckets.
-  + A hashing function maps a key value into the bucket number where the data entry is stored .
+  + A hashing function maps a key value into the bucket number where the data entry is stored.
 
 It is only applicable for equalities.
 + Example query: 
@@ -152,12 +152,13 @@ It uses index to find all record, identify first index page and number of pages 
 
 # III. Predicate Push down: 
 <img src = "https://github.com/xz2581/project1/blob/master/8.png">
+
 + Access Path selection looks at operator right above the Scan. Thus, move filters close to Scan (change (b) -> (a) by pushing the selection operator down)
 + in a) we can combine scan data(R) and filter (a>10) together into index to find all the a > 10, but it is not applicable for b).
 
 Which option is faster if we have a B+ tree index on a?
 + a)Log F(B) + M pages: using Btree, go down the tree and find the starting value for a and scan to the right
-+ b)B pages : not using B tree, scans entire relation
++ b)B pages: not using B tree, scans entire relation
 
 ## Projection with DISTINCT clause
 Need to de-duplicate e.g., π<sub> Sailors </sub> (a<sub> rating >1 </sub>)
@@ -173,7 +174,7 @@ Basic approaches
 
 # IV. Complementary Concepts
 ## 4.1 Primary and Secondary Index
-    Primary: data is store in the leaf nodes. 
+    Primary: data is stored in the leaf nodes. 
     Secondary: leaf nodes only contain pointers to actual data files.
     The query optimizer attempts to determine the most efficient way to execute a given query by considering the possible query plans.
 
@@ -186,7 +187,7 @@ Basic approaches
 + IF we thought of the data being stored in the pages as tuples, THEN Underlying data has the schema R(a int, b int, c int, d int)
 + We built primary and secondary B+ trees with key = a.
 + Leaf page for primary index is data page. It stores the actual tuples.
-+ Leaf page for secondary index is directory page. It stores a values with corresponding pointers to the actual tuples.
++ Leaf page for secondary index is directory page. It stores values with corresponding pointers to the actual tuples.
 
 #### Example 4.2 Assumptions
 + Each page can fit in 8000 bytes of data.
