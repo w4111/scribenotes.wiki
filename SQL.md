@@ -210,7 +210,7 @@ WHERE qualification
 
 ##[Livecode](https://www.instabase.com/ewu/w4111-public/fs/Instabase%20Drive/Examples/sql.ipynb)
 
-![](https://github.com/Practical-Theorist/w4111proj1/blob/master/age2.jpg)
+![](https://github.com/Practical-Theorist/w4111proj1/blob/master/age2.png)
 #### AS: give name to the output attribute (e.g. age2)
 
 ![](https://github.com/Practical-Theorist/w4111proj1/blob/master/like.png)
@@ -221,7 +221,7 @@ WHERE qualification
 ![](https://github.com/Practical-Theorist/w4111proj1/blob/master/intersect.png)
 - INCORRECT! (B.color = ‘red’ AND B.color = ‘blue’) == FALSE, so it will return an EMPTY table.
 
-![](https://github.com/Practical-Theorist/w4111proj1/blob/master/b1r1.jpg)
+![](https://github.com/Practical-Theorist/w4111proj1/blob/master/b1r1.png)
 - (B1.bid = R1.bid) gives all the distinct sailors who reserve red boat.
 
 
