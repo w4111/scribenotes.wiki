@@ -1,4 +1,4 @@
-# NOTE: ScribeNotes will stop taking edits on 12/11 11:59PM.
+# NOTE: ScribeNotes will stop taking edits on Friday 12/14 11:59PM.
 
 Make sure you log yourself in the contributors page BEFORE then.
 
