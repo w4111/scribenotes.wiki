@@ -53,7 +53,7 @@ Note: set is non-duplicate.
 
 ## Keys
 * unique
- * '''candidate key''': a unique key 
+ * **candidate key**: a unique key 
  * primary key: a selected candidate key. Of course unique.
  * composite key: two attributes to make a row unique
    * airplane number + flight date makes a flight unique, ie can be specifically identified  
