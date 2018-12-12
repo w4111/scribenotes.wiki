@@ -54,8 +54,8 @@ Note: set is non-duplicate.
 ## Keys
 * unique
  * **candidate key**: a unique key 
- * primary key: a selected candidate key. Of course unique.
- * composite key: two attributes to make a row unique
+ * **primary key**: a selected candidate key. Of course unique.
+ * **composite key**: two attributes to make a row unique
    * airplane number + flight date makes a flight unique, ie can be specifically identified  
 
       | Airplane Number | Flight Date |
@@ -64,7 +64,7 @@ Note: set is non-duplicate.
       | EVA 66          | 04 Sep 2016 |
       | UA 36           | 04 Sep 2016 |
       | DEL 7           | 03 Sep 2016 |
- * surrogate key : a manually constructed key to identify a row  
+ * **surrogate key** : a manually constructed key to identify a row  
    * flight number  
 
       |Flight Number| Airplane Number | Flight Date |
@@ -74,8 +74,8 @@ Note: set is non-duplicate.
       |3            | UA 36           | 04 Sep 2016 |
       |4            | DEL 7           | 03 Sep 2016 |
 
-* non-unique
- * foreign key
+    * non-unique
+     * foreign key
 
 ## Entity graph representation
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img7.37.50%20PM.png)
