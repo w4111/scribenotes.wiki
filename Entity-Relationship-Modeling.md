@@ -1,11 +1,19 @@
 # Table of Contents (Structure)
 * Homework Review
-
-* Lecture 2 Overview
+* Lecture 2 Summary
     * Inconsistencies/Constraint Violations
+    * It is Hard to Design Applications
+    * Entities
+    * Keys
+    * Entity Graph Representation
+    * Relationships
+    * Examples
 * Detailed Notes on ER Modeling
     * Inconsistencies/Constraint Violations
-
+    * It is Hard to Design Applications
+    * Entities
+    * Keys
+    * Entity Graph Representation
 # Homework Review
 
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img1.png)
@@ -51,8 +59,7 @@ Task: Design an application to find a product in a supermarket. What's your data
  * Product
  * loc
 
-## Could we draw a line to represent the relationship between entities?
-(If you miss something, you may need to redesign the app.)
+## Entities
 * **Entity**: a row, which has a set of attributes.
 * **Entity Set**: a table. Differentiate each entity by a primary key, which is unique.    
 Note: set is non-duplicate.
@@ -82,12 +89,13 @@ Note: set is non-duplicate.
 
 * **foreign key**:  field (or collection of fields) in one table that refers to the PRIMARY KEY in another table.
 
-## Entity graph representation
+## Entity Graph Representation
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img7.37.50%20PM.png)
 
-<u>Keys</u> are underlined
-
-Age is not good because age may vary with time. Use birthday instead.
+* <u>Keys</u> are underlined
+* Age is not good because age may vary with time. Use birthday instead.
+* Entities are represented by rectangles
+* Relationships are represented by diamonds
 
 ## Relationships
 ### Symbol definition
