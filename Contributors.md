@@ -69,7 +69,7 @@ Huijun Cui (hc2829)
 2. Edited some paragraphs on [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) to make it easier to be read.
 3. Added DBMS picture and corrected typos/sentences on [Recovery](https://github.com/w4111/scribenotes/wiki/Recovery).
 4. Fixed some bugs of [Entity-Relationship Modelling](https://github.com/w4111/scribenotes/wiki/Entity-Relationship-Modeling). 
-5. Fixed bugs and updated invalid links (for slides pictures) in [SQL](https://github.com/w4111/scribenotes/wiki/SQL) 
+5. Fixed bugs and updated invalid links (for slides pictures) in [SQL](https://github.com/w4111/scribenotes/wiki/SQL). 
 
 Your name (UNI)
 1. your contribution
