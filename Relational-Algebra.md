@@ -1,6 +1,11 @@
 # Table of Contents
 * Overview
-* Core Operations
+* [Core Operations](#5-core-operations)
+     * [PROJECT](#project)
+     * [SELECT](#select)
+     * [UNION](#union)
+     * [SET DIFFERENCE](#set-difference)
+     * [CROSS PRODUCT](#crossproduct)
 * Additional Operations
 * Why learn Relational Algebra? 
 
