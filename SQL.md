@@ -321,15 +321,15 @@ Examples of aggregates:
 * MAX/MIN(A)
 * STDDEV(A)
 * CORR(A,B)
-<br/>
+
 Note: SELECT COUNT(\*) = SELECT COUNT(name), we are not using name in any meaningful way. However SELECT COUNT(*) =/= SELECT COUNT(DISTINCT name) could be smaller than count(\*).  
 Sum(\*) doesn't work. We cannot sum over attributes.  
 All SELECT values must also be aggregates. Ex: We cannot have SELECT S.name, MAX(S.age).  However, multiple aggregates do work. Ex: SELECT AVG(S.rating), MAX(S.age).  
 To get the name of age of oldest sailors:  
+
 ![](https://github.com/cchao595/scribenotes/blob/master/10.png)
-<br/>
 Which is more efficient?  
-#GROUP BY 
+# GROUP BY 
 <br/>
 Syntax:  
 SELECT target-list
