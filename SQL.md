@@ -363,12 +363,12 @@ We can also sort by a:
 Suppose we had select a, sum(b), c. If we look at 1: the last step would yield: (1,7, ?). There are 3 values in this case: 3, 7, and 9. We wouldn't know which the last number would be set to.
 <br/>
 # HAVING 
-<br/>
 * Once there are groups, want to filter again. 
 * group-qualification used to remove groups (like WHERE)
 * expressions must have one value per group. 
 * Shouldn't have access to other attributes after the group by. Instead, filter before you group using WHERE.  
 A continuation of the process of evaluating queries:  
+
 ![](https://github.com/cchao595/scribenotes/blob/master/14.png)
 
 # ORDER BY
@@ -391,16 +391,19 @@ A continuation of the process of evaluating queries:
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/1.png)
 
 # JOIN
-<br/>
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/4.png)
-* INNER JOIN: returns all matched rows; is default JOIN type
+
+* **INNER JOIN**: returns all matched rows; is default JOIN type
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/5.png)
-* NATURAL JOIN: equi-join for each pair of attributes with the same name 
-* LEFT OUTER JOIN: returns all matched rows and **unmatched rows from table on left of join clause**
+
+* **NATURAL JOIN**: equi-join for each pair of attributes with the same name 
+
+* **LEFT OUTER JOIN**: returns all matched rows and **unmatched rows from table on left of join clause**
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/6.png)
-* RIGHT OUTER JOIN: returns all matched rows and **unmatched rows from table on right of join clause**
-* FULL OUTER JOIN: returns all matched rows and unmatched rows from **both sides of join**
-<br/>
+
+* **RIGHT OUTER JOIN**: returns all matched rows and **unmatched rows from table on right of join clause**
+
+* **FULL OUTER JOIN**: returns all matched rows and unmatched rows from **both sides of join**
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/7.png)
 
 # Table Constraints
