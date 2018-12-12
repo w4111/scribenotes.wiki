@@ -209,27 +209,18 @@ WHERE qualification
 </details>
 
 ##[Livecode](https://www.instabase.com/ewu/w4111-public/fs/Instabase%20Drive/Examples/sql.ipynb)
-<br\>
 
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img5.png)
 #### AS: give name to the output attribute (e.g. age2)
-
-<br\>
 
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img6.png)
 - `LIKE`: match all strings that are similar to the given string.
 - e.g. 'e_%': match the name of all sailors who's name starts with 'e' and has at least one more character in the name.  
 
-<br\>
-
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img7.png)
-
-<br\>
 
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img8.png)
 - INCORRECT! (B.color = ‘red’ AND B.color = ‘blue’) == FALSE, so it will return an EMPTY table.
-
-<br/>
 
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img9.png)
 - (B1.bid = R1.bid) gives all the distinct sailors who reserve red boat.
@@ -291,24 +282,29 @@ What if want names instead of sids?
 - Syntactically does not work- reserves do not store the names.  <br/>
 What if we replace **intersect** with **intersect all**?
 - Intersect all includes duplicates, but for this example this will not change anything, We know sid are primary keys, so we know there won't be duplicates. <br/>
-Similar trick for EXCEPT--> NOT IN  
+The similar trick for EXCEPT--> NOT IN  
 Example: Name of sailors that reserved all boats  
 Use double negation. "Reserved all boats" == "no boats without reservations"  
 Break query into smaller parts first. First, we take a look at Sailor 1.
 <br/>
+
 ![](https://github.com/cchao595/scribenotes/blob/master/5a.png)
 <br/>
+
 Hint says that we can look at the negation of boats reserved by Sailor 1.
 <br/> 
+
 ![](https://github.com/cchao595/scribenotes/blob/master/6.png) 
 <br/>
 For each boat, we want only boats that have not been reserved by Sailor 1. Equivalent statement: Select the boats which have not been reserved by Sailor 1.
 <br/>
+
 ![](https://github.com/cchao595/scribenotes/blob/master/7.png)
 <br/>
 Want to be able to express "All sailors without unreserved boats." Double negation is present in "without unreserved". To go from one sailor to all sailors, we take s.sid and s.name from Sailors. We use NOT EXISTS check if the query is true. 
 <br/>
 Alternatively, we can approach the problem the following way:  
+
 ![](https://github.com/cchao595/scribenotes/blob/master/8.png)
 <br/>
 The general structure of nested query of a statement "noun verb noun":  
