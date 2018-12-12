@@ -76,5 +76,11 @@ Christina Yun Liu (cyl2137)
 2. Added table of contents for Relational Algebra.
 3. Fixed like nine image links on SQL.
 
+Vernon Johnson (vtj2105)
+1. Added example for pushing evaluation of a selection with images
+2. Add helpful image for pipelining 
+3. Add example for search key prefixes used in Tree-index search
+All changes were  made on [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc)
+
 Your name (UNI)
 1. your contribution
