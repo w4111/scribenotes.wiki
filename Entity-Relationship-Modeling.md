@@ -2,10 +2,6 @@
 * Homework Review
 * Lecture 2 Overview
 * Detailed Notes on ER Modeling
-<details> 
-  <summary> Rawr </summary><br /><p>
-test
-</p></details>
 
 # Homework Review
 
@@ -399,9 +395,10 @@ They are separate ideas, you may want to separate them out.
   * If you put an arrow from assignment to submit, then it means that student can only submit one from ANY assignments
   * This is not representable by the current diagram.
 ![](https://github.com/pyw2102/w4111ScribedNotes/blob/master/ER-Modeling/7submit_one_from_any.png?raw=true)
-* Question: How can we represent students submit multiple times for multiple assignments
-  * thick line between students and submitted
- 
+<details> 
+  <summary> How can we represent students submit multiple times for multiple assignments? </summary><br /><p>
+Draw a thick line between students and submitted
+</p></details>
 
 # Software Tools for ER Modeling
 * [ERDPlus](https://erdplus.com)
