@@ -1,16 +1,16 @@
 # Table of Contents
-* Overview
+* [Overview](#overview)
 * [Core Operations](#5-core-operations)
      * [PROJECT](#project)
      * [SELECT](#select)
      * [UNION](#union)
      * [SET DIFFERENCE](#set-difference)
      * [CROSS PRODUCT](#crossproduct)
-* Additional Operations
-* Why learn Relational Algebra? 
-
-
-# Lecture 7 Relational Algebra
+* [Additional Operations](#additional-operations)
+    * [INSERSECT](#intersect)
+    * [JOIN](#join)
+    * [DIVISION](#division)
+* [Why learn Relational Algebra?](#Why-learn-relational-algebra?)
 
 Relational Algebra [Wikipedia](https://en.wikipedia.org/wiki/Relational_algebra)
 
