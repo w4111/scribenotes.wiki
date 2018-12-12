@@ -74,8 +74,7 @@ Note: set is non-duplicate.
       |3            | UA 36           | 04 Sep 2016 |
       |4            | DEL 7           | 03 Sep 2016 |
 
-    * non-unique
-     * foreign key
+* **foreign key**:  field (or collection of fields) in one table that refers to the PRIMARY KEY in another table.
 
 ## Entity graph representation
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img7.37.50%20PM.png)
