@@ -98,9 +98,9 @@ Also works in other systems. This is a way to recover from failure.
 After a crash, we should fix the database by 3 phases:
 * **Analysis:** Scan the log forward (from most recent checkpoint) to identify all Xacts that were active, and also all dirty pages in the buffer pool, as of the time of the crash: analyze the log to find status of all transactions
   * Whether a transaction has committed or not?
-* **Redo:** Redo all updates to dirty pages in the buffer pool, as needed, to ensure that all logged updates are in fact carried out and written to disk. (Establishes state to recover from.): Redo transactions that were committed but not in the database
+* **Redo:** Redo all updates to dirty pages in the buffer pool, as needed, to ensure that all logged updates are in fact carried out and written to disk. (Establishes state to recover from.): Redo transactions that were committed but not in the database. This ensures Durability.
   * Now at the same state at the point of the crash
-* **Undo:** Undo writes of all Xacts that were active at the crash (by restoring the value before a update, which is found in the log record for the update), working backward in the log. (A bit of care must be taken to accommodate the case of a crash occurring during the recovery process!): Undo partial (in flight) transactions that not been committed
+* **Undo:** Undo writes of all Xacts that were active at the crash (by restoring the value before a update, which is found in the log record for the update), working backward in the log. (A bit of care must be taken to accommodate the case of a crash occurring during the recovery process!): Undo partial (in flight) transactions that not been committed. This ensures Atomicity.
 
 ##Example
 <img src="https://github.com/cp2923/W4111_sribenote/blob/master/crash1.jpg" width="450">
@@ -206,3 +206,6 @@ This sequence of operations guarantees correct recovery after a crash at any tim
 ```
 
 This sequence of operations cannot guarantee correct recovery after a crash at any time. Since if we have a crash after step 2, the transaction does not actually commit and any operations should be redone, however, we cannot find the log of Write A, since we have not flushed the log into the disk yet. So if there is a crush after 2, the system could go wrong.
+
+Summary
+Method of recovery depends on failures you want to tolerate. You can't control when a crash may occur we keep a log in order to ensure smoother recoveries. Recovery ensure durability and atomicity.
