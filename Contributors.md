@@ -68,6 +68,7 @@ Huijun Cui (hc2829)
 1. Added serial/conflict serializable/serializable relationship diagram on [Transactions](https://github.com/w4111/scribenotes/wiki/transactions).
 2. Edited some paragraphs on [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) to make it easier to be read.
 3. Add DBMS picture and corrected typos/sentences on [Recovery](https://github.com/w4111/scribenotes/wiki/Recovery).
+4. Fixed some bugs of [Entity-Relationship Modelling](https://github.com/w4111/scribenotes/wiki/Entity-Relationship-Modeling) 
 
 Your name (UNI)
 1. your contribution
