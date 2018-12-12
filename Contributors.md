@@ -73,8 +73,8 @@ Huijun Cui (hc2829)
 
 Christina Yun Liu (cyl2137)
 1. Removed confusing elements, fixed image links, modified order of notes, added table of contents with links, and expanded on relationship definitions in "ER Models".
-2. Added table of contents for "Relational Algebra".
-3. Fixed like nine image links and make other elements easier to read on "SQL".
+2. Added table of contents with links for "Relational Algebra".
+3. Fixed like nine image links and made other elements easier to read on "SQL".
 
 Vernon Johnson (vtj2105)
 1. Added example for pushing evaluation of a selection with images
