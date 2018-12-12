@@ -8,7 +8,7 @@
     * Entity Graph Representation
     * Relationships
     * Examples
-* [Detailed Notes on ER Modeling](#entity-relationship-modeling-(detailed-version))
+* [Detailed Notes on ER Modeling](#entity-relationship-modeling)
     * What is Entity-Relationship Model?
     * Why do we need Entity-Relationship Model?
     * Basic Concepts for ER Modeling
@@ -147,7 +147,7 @@ Note: set is non-duplicate.
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.37.39%20PM.png)
 
 
-# Entity Relationship Modeling (Detailed Version)
+# Entity Relationship Modeling
 Entity-Relationship (ER) Modeling is very important in the database. This section first introduces the entity-relationship model as part of database design process. Then addresses the reasons that we should use ER model (such as the complexity of databases or reducing possible inconsistencies and data errors). Finally, this section introduces the ER basic concepts such as Entity, Relationships, Constraints, and so forth.
 
  * What is Entity-Relationship Model?
