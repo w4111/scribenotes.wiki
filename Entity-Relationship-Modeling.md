@@ -86,7 +86,7 @@ Age is not good because age may vary with time. Use birthday instead.
 ## Relationships
 * Symbol definition
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.37.51%20PM.png)
-* Relationship
+### Relationship
  * Key Constraints
  * 1-to-1
    * A course has at most one instructor AND users can instruct at most one course
@@ -101,7 +101,7 @@ Age is not good because age may vary with time. Use birthday instead.
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.38.22%20PM.png)
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/mm.png)
 
-* Relationships sets
+### Relationships sets
  * self-loop
    * Users takes different roles in same relationships set 
     * an user can teach many users AND an user can be taught by many users
