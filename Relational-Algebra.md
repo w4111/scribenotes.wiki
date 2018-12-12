@@ -1,6 +1,13 @@
+# Table of Contents
+* Overview
+* Core Operations
+* Additional Operations
+* Why learn Relational Algebra? 
+
+
 # Lecture 7 Relational Algebra
 
-Relational algebra [Wikipedia](https://en.wikipedia.org/wiki/Relational_algebra)
+Relational Algebra [Wikipedia](https://en.wikipedia.org/wiki/Relational_algebra)
 
 ## Overview
 
