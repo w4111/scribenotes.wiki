@@ -5,7 +5,8 @@
 +    Cost Factors: Disk accesses, read/write operations, [I/O, page transfer] (CPU time is typically ignored).
 
 ## 1.2 Translate Sql to query plan
-![](https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-15%20at%204.32.41%20PM.png?raw=true)
+<img src=https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-11-15%20at%204.32.41%20PM.png width="600">
+
 +    Query plan: A query plan (or query execution plan) is an ordered set of steps used to access data in a SQL relational database management system. This is a specific case of the relational model concept of access plans. It can be represented as a tree of relational operators. You can translate from SQL to relational algebra, or you can build the tree directly.
 +    Parsing and Translating: Translate the query into its internal form/ parse tree (Given query may have many kinds of trees). This is then translated into an expression of the relational algebra. – Parser checks syntax, validates relations, attributes and access permissions.
 +    Evaluation: The query execution engine takes a physical query plan (aka execution plan), executes the plan, and returns the result.
@@ -37,13 +38,13 @@
   * project a (all operators run concurrently) 
   * Cost: B
   * Pipelining is usually cheaper than naive execution, because temporary relations are not generated and stored on disk. However, it is not always possible. For example, sorting, as each page needs to be compared to the rest unsorted pages.
-
 - (if R is indexed) Hash index
   * Not appropriate
 - (if R is indexed) B+Tree index
   * use a>10 to find initial data page 
   * scan leaf data pages
   * Cost: $\log_F B + M$.
+<img src = "https://github.com/vtj2105/project1/blob/master/4.png" width = "300">
 
 ## 2.1 Push vs Pull?
 - Push: 
@@ -62,7 +63,9 @@ Access Path refers to the path chosen by the system to retrieve data after a str
 ### 2.2.1 Index + matching condition
 +    Sequential Scan: doesn't accept the condition.
 +    Hash Index Search: accepts conjunction of equality conditions on all search keys.
-+    Tree Index Search: accepts conjunction of terms of the prefix of search keys.
++    Tree Index Search: accepts conjunction of terms of prefix of search keys. For example, given search keys `<name, 
+ birthdate, age, school>` we can use `<name, birthdate>` or `<name>` but not `<age, school>` since it's not a prefix of keys.
+
 
 Based on whether there is a "filter" operator directly above the scan operator, we can decide whether or not we want to use indices.
 
@@ -169,7 +172,37 @@ Basic approaches
   + O(2n + n): 2n to sort and n to scan
 + 2. Hash: partition into N buckets remove duplicates on insert						
 + 3. Index on projected fields: scan the index pages, avoid reading data 
+## Pushing Selections
+Since joins are relatively expensive, it's generally good practice to reduce the size of joined tables as much as possible. Applying selections early, known as pushing selection, before a corresponding join operation can reduce the size of the join tables. For example, let's say we have the following SQL query:
+```SQL
+SELECT S.name
+FROM Reserves R, Sailors S
+WHERE R.sid = S.sid
+      AND R.bid = 100 AND S.rating > 5
+```
 
+The query translates to the following relational expression:
+t
+<img src="https://github.com/vtj2105/project1/blob/master/4.png" width="450">
+
+<img src="https://github.com/vtj2105/project1/blob/master/3.png" width="450">
+
+The selection `bid = 100` only requires the Reserve table to be scanned, and can therefore be applied before the join. And the selection rating > 5 uses an attribute only from Sailors table, and can be applied before the join. However, this involves writing the results of both of the scans to temporary tables, which is an additional cost factor. After the temporary tables are generated we can perform sort-merge join.
+
+The cost can be calculated as follows:
+```
+R = cost to scan Reserves table (pages)
+B = cost to scan Sailors table
+T1 = cost to generate temporary table from Reserves selection
+T2 = size of temporary table rom Sailors selection
+S1 = cost to sort T1
+S2 = cost to sort T2
+G = cost to merge sorted T1 and T2
+
+overall cost = R + B + T1 + T2 + S1 + S2 + G
+```
+The cost savings may vary depending on the table configuration and scan/sorting
+costs.
 
 # IV. Complementary Concepts
 ## 4.1 Primary and Secondary Index
