@@ -10,9 +10,9 @@
     * [INSERSECT](#intersect)
     * [JOIN](#join)
     * [DIVISION](#division)
-* [Why learn Relational Algebra?](#Why-learn-relational-algebra?)
+* [Why learn Relational Algebra?](#why-learn-relational-algebra?)
 
-Relational Algebra [Wikipedia](https://en.wikipedia.org/wiki/Relational_algebra)
+See Relational Algebra [Wikipedia](https://en.wikipedia.org/wiki/Relational_algebra)
 
 ## Overview
 
