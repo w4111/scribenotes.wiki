@@ -4,17 +4,17 @@
 A crash could happen at any point in time, we can’t control it.
 
 Reminder: This is the architecture of a DBMS
-![image](https://github.com/jh3768/imgs/blob/master/imgs/dbms_architecture.png?raw=true)
+![image](https://github.com/Practical-Theorist/w4111proj1/blob/master/DBMS.png)
 
-We want to figure out how do we actually decide what information to store so that whenever the crash happens, we are able to undo all the things that have not been committed and recover anything that has committed. The picture above gives you an idea of how the DBMS work and where is the lock manager, log manger, and transaction manager.
+We want to figure out how do we actually decide what information to store so that whenever the crash happens, we are able to undo all the things that have not been committed and recover anything that has committed. The picture above gives you an idea of how the DBMS work and where is the lock manager, log manager, and transaction manager.
 
 **Atomicity**:  Either all of a transaction's actions are carried out or none are
 
 **Durability**: if I commit, it’s there until the end of time
 
-That is to say we want to remove the effects of partial transactions from the database. Database may ensures transaction atomicity by undoing the actions of incomplete transactions. And if the system crashes before the changes made by a completed transaction are written to disk, the system should be able to restore these changes when it restarts.
+That is to say, we want to remove the effects of partial transactions from the database. The database may ensure transaction atomicity by undoing the actions of incomplete transactions. And if the system crashes before the changes made by a completed transaction are written to disk, the system should be able to restore these changes when it restarts.
 
-Before we start, we need to make some assumptions about our system. Intuitively, we can ask the database be able to recover the failure from OS, but it can do nothing about disk failure.
+Before we start, we need to make some assumptions about our system. Intuitively, we can ask the database to be able to recover the failure from OS, but it can do nothing about disk failure.
 
 **Assumption**: 
 * Disk is safe.
@@ -24,7 +24,7 @@ Before we start, we need to make some assumptions about our system. Intuitively,
 By looking at two basic crash case, we may find a solution for recovery.
 
 **First case: 'no steal'**
-How to prevent uncommitted writes appear after crash
+How to prevent uncommitted writes appear after a crash
 
 Naive solution: Don’t flush modified pages before commit
 
@@ -34,10 +34,10 @@ If a crash happens after a commit, how to make the transaction durable
 Naive solution: flush all modified pages
 
 **Problems**: 
-- What if a transcation writes 10 pages but crash after flushing page 1?
- - Second case fail. Disk contains partial results.
+- What if a transaction writes 10 pages but crash after flushing page 1?
+ - The second case fail. The disk contains partial results.
 
-- What if a transcation writes 10 pages then aborts?
+- What if a transaction writes 10 pages then aborts?
  - We have no idea how to re-load all modified pages from disk unless we store the data before modification.
 
 - What if T1 writes A; T2 writes B; T1 commits
@@ -53,12 +53,12 @@ One way to view database is just the log of everything you done to the database 
 
 Log records are typically much smaller than data page, just contain the information that you can undo an operation.
 
-From this consideration, at least the log need to contain:
+From this consideration, at least the log needs to contain:
 * old & new value
 * commit/abort actions
-* transcation id & transcation's previous log record
+* transaction id & transaction's previous log record
 
-The order of flushing log to disk and flushing data page to disk matters. (we can see this in next section)
+The order of flushing log to disk and flushing data page to disk matters. (we can see this in the next section)
 
 ## Protocol:
 
@@ -70,7 +70,7 @@ Attempt of Protocol
 
 <img src="https://github.com/cp2923/W4111_sribenote/blob/master/OK.jpg" width="400">
 
-Protocol is OK under this scenario. 
+The protocol is OK under this scenario. 
 
 If the crash is after we wrote A to disk, then we have the log record to undo it
 
@@ -78,38 +78,38 @@ If the crash happened before flushing A to disk, then we don’t need to undo it
 
 <img src="https://github.com/cp2923/W4111_sribenote/blob/master/Bad.jpg" width="450">
 
-Protocol is Bad under this scenario. 
+The protocol is Bad under this scenario. 
 
 If the crash is after we wrote A to disk, this is alright since we have enough information to re-run T1 to reproduce the correct state at the point of the crash.
 
 If the crash happens right when T1 commits, no log records have been written.
 
-**Write ahead logging (WAL)**
+**Write-ahead logging (WAL)**
 * Flush log records to disk before data pages persisted
 * Persist all log records before commit
 * Log is ordered, if record flushed, all previous records must be flushed
 
 First requirement guarantees UNDO info and second one guarantees REDO info.
 
-Also works in other system. This is a way to recover from failure.
+Also works in other systems. This is a way to recover from failure.
 
 **Aries Recovery Algorithm** Use WAL during normal database operation
 
-After crash, we should fix the database by 3 phases:
+After a crash, we should fix the database by 3 phases:
 * **Analysis:** Scan the log forward (from most recent checkpoint) to identify all Xacts that were active, and also all dirty pages in the buffer pool, as of the time of the crash: analyze the log to find status of all transactions
   * Whether a transaction has committed or not?
-* **Redo:** Redo all updates to dirty pages in the buffer pool, as needed, to ensure that all logged updates are in fact carried out and written to disk. (Establishes state to recover from.): Redo transactions that were committed but not in database
+* **Redo:** Redo all updates to dirty pages in the buffer pool, as needed, to ensure that all logged updates are in fact carried out and written to disk. (Establishes state to recover from.): Redo transactions that were committed but not in the database
   * Now at the same state at the point of the crash
-* **Undo:** Undo writes of all Xacts that were active at the crash (by restoring the before value of the update, which is found in the log record for the update), working backwards in the log. (A bit of care must be taken to accomodate the case of a crash occurring during the recovery process!): Undo partial (in flight) transactions that not been committed
+* **Undo:** Undo writes of all Xacts that were active at the crash (by restoring the value before a update, which is found in the log record for the update), working backward in the log. (A bit of care must be taken to accommodate the case of a crash occurring during the recovery process!): Undo partial (in flight) transactions that not been committed
 
 ##Example
 <img src="https://github.com/cp2923/W4111_sribenote/blob/master/crash1.jpg" width="450">
 
 First phase: If crash at this time, T1 is committed but not flushed while T2 is not committed but flushed. 
 
-Second phase: redo op5 
+The second phase: redo op5 
 
-Third phase: undo op6.
+The third phase: undo op6.
 
 
 What If crash happens while recovering like shown in the picture?
@@ -120,12 +120,12 @@ We need to redo undo op6.
 **So we also need to record redo and undo**
 
 ## Summary
-WAL protocol: flush to log before disk
+WAL protocol: flush to log before to disk
 
 ARIES Algorithm:
 *	Redo for durability and atomicity
 *	Undo for atomicity
-*	Redo all committed writes,  Undo uncommitted tranactions
+*	Redo all committed writes,  Undo uncommitted transaction
 *	Enables transactions bigger than memory!
 
 Buffer pool (database) can write RAM pages to disk any time
@@ -193,7 +193,7 @@ item_id        value
 10 COMMIT;
 ```
 
-This sequence of operations guarantee correct recovery after a crash at any time. Every time it write data to disk, the log record for that record is already in the disk. eg. Before flushing A to disk, we already have flushed a log for write(A) into disk, which makes sure that it can be recovered. This sequence of operations actually strictly follows the write ahead protocol mentioned during the lecture, which ensures the recovery of data after a crash at any time.
+This sequence of operations guarantees correct recovery after a crash at any time. Every time it writes data to disk, the log record for that record is already in the disk. eg. Before flushing A to disk, we already have flushed a log for write(A) into disk, which makes sure that it can be recovered. This sequence of operations actually strictly follows the write-ahead protocol mentioned during the lecture, which ensures the recovery of data after a crash at any time.
 
 2). 
 
@@ -205,4 +205,4 @@ This sequence of operations guarantee correct recovery after a crash at any time
 5. COMMIT
 ```
 
-This sequence of operations cannot guarantee correct recovery after a crash at any time. Since if we have a crash after step 2, the transaction does not actually committed and any operations should be redone, however, we cannot find the log of Write A, since we have not flush the log into the disk yet. So if there is a crush after 2, the system could go wrong.
+This sequence of operations cannot guarantee correct recovery after a crash at any time. Since if we have a crash after step 2, the transaction does not actually commit and any operations should be redone, however, we cannot find the log of Write A, since we have not flushed the log into the disk yet. So if there is a crush after 2, the system could go wrong.
