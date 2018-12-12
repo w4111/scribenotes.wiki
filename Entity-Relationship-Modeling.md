@@ -1,7 +1,13 @@
 # Table of Contents (Structure)
 * Homework Review
+<details> 
+  <summary> Lecture 2 Overview </summary></br>
+* Inconsistencies/Constraint Violations
+</details>
 * Lecture 2 Overview
+* Inconsistencies/Constraint Violations
 * Detailed Notes on ER Modeling
+    * Inconsistencies/Constraint Violations
 
 # Homework Review
 
@@ -12,8 +18,6 @@ target = "single malt scotch"
 target in `el.lower()` will match if there is a substring in `el.lower()` matches target.
 
 modifying to **target == el.lower()** will get the correct result.
-
-
 
 # Lecture 2: Entity-Relationship Model
 ## Inconsistencies/Constraint Violations
