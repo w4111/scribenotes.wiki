@@ -67,6 +67,7 @@ Wenting Zhu (wz2401)
 Huijun Cui (hc2829)
 1. Added serial/conflict serializable/serializable relationship diagram on transactions.
 2. Edited some paragraphs on Query Processing to make it easier to be read.
+3. Add DBMS picture and corrected typos/sentences on recovery.
 
 Your name (UNI)
 1. your contribution
