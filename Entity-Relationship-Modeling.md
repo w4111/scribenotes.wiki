@@ -1,4 +1,9 @@
-# Homework review
+# Table of Contents (Structure)
+* Homework Review
+* Lecture 2 Overview
+* Detailed Notes on ER Modeling
+
+# Homework Review
 
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img1.png)
 
@@ -10,7 +15,7 @@ modifying to **target == el.lower()** will get the correct result.
 
 
 
-# Lecture: 2 Entity-Relationship Model
+# Lecture 2: Entity-Relationship Model
 ## Inconsistencies/Constraint Violations
 
 * duplicate attribute: 
@@ -86,7 +91,7 @@ Age is not good because age may vary with time. Use birthday instead.
 ## Relationships
 ### Symbol definition
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.37.51%20PM.png)
-### Key Constraints
+### Key Constraints:
  * 1-to-1
    * A course has at most one instructor AND users can instruct at most one course
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.38.28%20PM.png)
@@ -100,7 +105,7 @@ Age is not good because age may vary with time. Use birthday instead.
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.38.22%20PM.png)
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/mm.png)
 
-### Relationships sets
+### Relationships Sets:
  * self-loop
    * Users takes different roles in same relationships set 
     * an user can teach many users AND an user can be taught by many users
