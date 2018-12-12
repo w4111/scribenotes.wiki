@@ -410,7 +410,7 @@ A continuation of the process of evaluating queries:
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/8.png)
 
 # User Defined Functions (UDFs)
-<br/>
+</br>
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/9.png)
 - Custom functions that can be called in database
 - Many languages: SQL, python, C, perl, etc
