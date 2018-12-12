@@ -1,11 +1,8 @@
 # Table of Contents (Structure)
 * Homework Review
-<details> 
-  <summary> Lecture 2 Overview </summary></br>
-* Inconsistencies/Constraint Violations
-</details>
+
 * Lecture 2 Overview
-* Inconsistencies/Constraint Violations
+    * Inconsistencies/Constraint Violations
 * Detailed Notes on ER Modeling
     * Inconsistencies/Constraint Violations
 
