@@ -184,7 +184,6 @@ WHERE qualification
 
 ### Table Alias (AS, Range Variables)
 - Disambiguate relations (useful when the same table is used multiple times)
-
 <details> 
   <summary>1. We want all sailors who are older than another sailor so we use a use a self join</summary>
   So we try:  
@@ -207,21 +206,15 @@ WHERE qualification
       </details>
   </details>
 </details>
-
 ##[Livecode](https://www.instabase.com/ewu/w4111-public/fs/Instabase%20Drive/Examples/sql.ipynb)
-
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img5.png)
 #### AS: give name to the output attribute (e.g. age2)
-
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img6.png)
 - `LIKE`: match all strings that are similar to the given string.
 - e.g. 'e_%': match the name of all sailors who's name starts with 'e' and has at least one more character in the name.  
-
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img7.png)
-
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img8.png)
 - INCORRECT! (B.color = ‘red’ AND B.color = ‘blue’) == FALSE, so it will return an EMPTY table.
-
 ![](https://github.com/CHJoanna/W4111_sribenote/blob/master/img9.png)
 - (B1.bid = R1.bid) gives all the distinct sailors who reserve red boat.
 
