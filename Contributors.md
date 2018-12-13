@@ -19,6 +19,7 @@ Ziao Wang (zw2498)
 3. Fixed format errors and improved the statement of superkey, candidate keys in midterm2 study guide.
 4. Added examples for correct WAL in midterm2 study guide.
 5. Fixed empty links in sidebar and added lecture numbers to each navigation.
+6. Corrected example 6.10 in Normalization.
 
 Benhao Chen (bc2801)
 1. Explain more specific about why we need to redo op5 first to undo op6 on [Recovery] (https://github.com/w4111/scribenotes/wiki/Recovery).
