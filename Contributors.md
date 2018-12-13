@@ -1,7 +1,7 @@
 Eugene Wu (ew2493)
 1. Created first entry in [[contributor's page | Contributors]]
 
-Benhao Chen(bc2801)
+
 Yuxuan Mei (ym2552)
 1. Reorganized notes on [relational algebra](https://github.com/w4111/scribenotes/wiki/Relational-Algebra) so that it's more by topic and coherent; added one sentence about the schema of division result; general style fixing.
 
@@ -21,8 +21,8 @@ Ziao Wang (zw2498)
 5. Fixed empty links in sidebar and added lecture numbers to each navigation.
 
 Benhao Chen(bc2801)
-1.explain more specific about why we need to redo op5 first to undo op6 in[Recovery (https://github.com/w4111/scribenotes/wiki/Recovery)
-2.Add deadlock chapter and add example of strict-2PL on[transactions](https://github.com/w4111/scribenotes/wiki/transactions)
+1.explain more specific about why we need to redo op5 first to undo op6 in[Recovery (https://github.com/w4111/scribenotes/wiki/Recovery).
+2.Add deadlock chapter and add example of strict-2PL on[transactions](https://github.com/w4111/scribenotes/wiki/transactions).
 
 Yiguang Zhang (yz3423):
 1. Added Example 4.2 to the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
