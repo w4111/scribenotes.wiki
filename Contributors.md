@@ -22,8 +22,10 @@ Ziao Wang (zw2498)
 6. Corrected example 6.10 in Normalization.
 
 Benhao Chen (bc2801)
-1. Explain more specific about why we need to redo op5 first to undo op6 on [Recovery] (https://github.com/w4111/scribenotes/wiki/Recovery).
-2. Add deadlock chapter and add example of strict-2PL on[transactions](https://github.com/w4111/scribenotes/wiki/transactions).
+1. Explain more specific about why we need to redo op5 first to undo op6 on [Recovery] (https://github.com/w4111/scribenotes/wiki/Recovery) in protocol part.
+2. Add deadlock concept and add example of strict-2PL on[transactions](https://github.com/w4111/scribenotes/wiki/transactions) in VIII. Conflict Serializability issues.
+3. Add 1.3 SSD VS HDD on [physical diesign](https://github.com/w4111/scribenotes/wiki/physical-design)
+
 
 Yiguang Zhang (yz3423):
 1. Added Example 4.2 to the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
