@@ -20,25 +20,25 @@ Ziao Wang (zw2498)
 5. Fixed empty links in sidebar and added lecture numbers to each navigation.
 
 Yiguang Zhang (yz3423):
-1. Added Example 4.2 to the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
-2. Added Example 4.3 to the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
-3. Fixed the table of Example 2.1 in the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture (the original link to the image was invalid).
-4. Fixed the table of Example 3.1 in the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture (the original link to the image was invalid).
+1. Added Example 4.2 to the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
+2. Added Example 4.3 to the Normalization lecture. [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization)
+3. Fixed the table of Example 2.1 in the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization).
+4. Fixed the table of Example 3.1 in the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture (the original link to the image was invalid).
 5. Added 'lossy decomposition' definition.
-6. Restated Section 3.3 -- Potential Problems with Decompositions (the original one wasn't clear). Normalization[https://github.com/w4111/scribenotes/wiki/Normalization]
-7. Corrected Example 4.1 in the Normalization lecture (the original FDs were wrong). Normalization[https://github.com/w4111/scribenotes/wiki/Normalization]
-8. Added the definition of sound and complete in the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture. 
-9. Added Example 6.4 to the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
-10. Fixed the ER diagram under Example 3.2 in the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture (the original link to the image was invalid).
+6. Restated Section 3.3 -- Potential Problems with Decompositions (the original one wasn't clear). [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization)
+7. Corrected Example 4.1 in the Normalization lecture (the original FDs were wrong). [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization)
+8. Added the definition of sound and complete in the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture. 
+9. Added Example 6.4 to the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
+10. Fixed the ER diagram under Example 3.2 in the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture (the original link to the image was invalid).
 11. Added "Strategies for Fast Data Access" section to the Physical Design lecture.[physical design](https://github.com/w4111/scribenotes/wiki/physical-design)
 12. Added an image under the "Record, Page and File Abstractions" section of the Physical Design lecture.[physical design](https://github.com/w4111/scribenotes/wiki/physical-design)
 13. Corrected the definition of "self-balancing" of a B+ tree in the Physical Design lecture.[physical design](https://github.com/w4111/scribenotes/wiki/physical-design)
 14. Added an image for primary and secondary index files in the Physical Design lecture.[physical design](https://github.com/w4111/scribenotes/wiki/physical-design)
-15. Added an image at the beginning of section V in the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
-16. Clarified sentences and re-numbered examples in Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
-17. Added Eugene's clarification on FDs to section 5 in the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
-18. Added Example 5.6 for the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
-19. Added Example 6.10 to the Normalization[https://github.com/w4111/scribenotes/wiki/Normalization] lecture.
+15. Added an image at the beginning of section V in the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
+16. Clarified sentences and re-numbered examples in [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
+17. Added Eugene's clarification on FDs to section 5 in the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
+18. Added Example 5.6 for the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
+19. Added Example 6.10 to the [Normalization](https://github.com/w4111/scribenotes/wiki/Normalization) lecture.
 20. Added formula for calculating number of plans in the "join the plan space" section.
 21. Added from sql to query tree diagram at the beginning of the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) lecture.
 22. Added a screenshot of "Estimate Size of Output" under the cost estimation session in the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) lecture, and added explanations.
