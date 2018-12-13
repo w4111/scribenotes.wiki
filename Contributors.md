@@ -64,9 +64,9 @@ Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
 
 Mingkun Liu (ml4187)
-1. Added some more facts about locks under VIII. Conflict Serializability issues in transactions and gave an example in [Transactions](https://github.com/w4111/scribenotes/wiki/transactions).
+1. Added 'some more facts about locks' under VIII. Conflict Serializability issues in transactions and gave an example in [Transactions](https://github.com/w4111/scribenotes/wiki/transactions).
 2. Added extra information on lookup cost calculation and gave an example (5.4) in [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc).
-3. Added some specifications on what relational algebra does in [Relational Algebra](https://github.com/w4111/scribenotes/wiki/Relational-Algebra).
+3. Added some specifications on 'What does relational algebra do' in [Relational Algebra](https://github.com/w4111/scribenotes/wiki/Relational-Algebra).
 4. Added comparisons of sequential scan, index scan and bitmap scan (2.2) in [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc).
 
 Wenting Zhu (wz2401)
