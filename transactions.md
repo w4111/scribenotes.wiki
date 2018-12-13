@@ -232,8 +232,8 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
                * T2  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A) W(A)`
        
          * We need know that lock is on the record
-         * T1 &emspR(A) W(A) W(A) 
-         * T2 W(B)              &emsp&emsp&emspW(B) W(A) W(A)
+         * T1 &emsp`R(A) W(A) W(A)` 
+         * T2 `W(B)`             &emsp&emsp&emsp`W(B) W(A) W(A)`
          * In the example above, though there is a exclusive lock on B, it will not influence the read and write operation 
            of A. So the example above meet the requirement of strict-2PL
      
