@@ -20,7 +20,7 @@ Ziao Wang (zw2498)
 4. Added examples for correct WAL in midterm2 study guide.
 5. Fixed empty links in sidebar and added lecture numbers to each navigation.
 
-Benhao Chen(bc2801)
+Benhao Chen (bc2801)
 1.Explain more specific about why we need to redo op5 first to undo op6 on [Recovery] (https://github.com/w4111/scribenotes/wiki/Recovery).
 2.Add deadlock chapter and add example of strict-2PL on[transactions](https://github.com/w4111/scribenotes/wiki/transactions).
 
