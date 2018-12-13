@@ -46,7 +46,7 @@ Yiguang Zhang (yz3423):
 24. Added an introduction section with examples in the [Transactions](https://github.com/w4111/scribenotes/wiki/transactions) lecture.
 25. Fixed images in the [physical design](https://github.com/w4111/scribenotes/wiki/physical-design) lecture.
 26. Fixed images to the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc).
-27. Made the API[https://github.com/w4111/scribenotes/wiki/apis] lecture better structured, and added explanation to many concepts.
+27. Made the [API](https://github.com/w4111/scribenotes/wiki/apis) lecture better structured, and added explanation to many concepts.
 28. Fixed images to the [API](https://github.com/w4111/scribenotes/wiki/apis) lecture.
 29. Made [physical design](https://github.com/w4111/scribenotes/wiki/physical-design) lecture better structured.
 30. Made [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) better structured.
