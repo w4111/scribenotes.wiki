@@ -57,7 +57,17 @@
    * Do not do anything until parent operator asks for the next data.
    * Pipelining
 
-## 2.2 How to pick Access paths?
+## 2.2 Sequential Scan vs Index Scan vs Bitmap Scan in PostgreSQL
+- Sequential Scan:
+   * If you select a LOT of data from a table, PostgreSQL will use sequential scan
+   * If the SELECT returns more than approximately 5-10% of all rows in the table, a sequential scan is much faster than an index scan
+- Index Scan:
+   * When only a small number of rows are selected, PostgreSQL directly ask the index
+   * Generally only when we are dealing with equality selections will we use hash index scan
+- Bitmap Scan:
+   * If we read too much for an index scan to be efficient and too little for a sequential scan, PostgreSQL will use Bitmap Scan
+
+## 2.3 How to pick Access paths?
 Access Path refers to the path chosen by the system to retrieve data after a structured query language (SQL) request is executed. A query may request at least one variable to be filled up with one value or more.
 
 ### 2.2.1 Index + matching condition
