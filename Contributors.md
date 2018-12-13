@@ -43,14 +43,14 @@ Yiguang Zhang (yz3423):
 21. Added from sql to query tree diagram at the beginning of the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) lecture.
 22. Added a screenshot of "Estimate Size of Output" under the cost estimation session in the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) lecture, and added explanations.
 23. Added **two** examples in the cost estimation session in the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) lecture.
-24. Added an introduction section with examples in the transactions lecture.
-25. Fixed images in the physical design lecture.
+24. Added an introduction section with examples in the [Transactions](https://github.com/w4111/scribenotes/wiki/transactions) lecture.
+25. Fixed images in the [physical design](https://github.com/w4111/scribenotes/wiki/physical-design) lecture.
 26. Fixed images to the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc).
 27. Made the API lecture better structured, and added explanation to many concepts.
 28. Fixed images to the API lecture.
-29. Made physical design lecture better structured.
+29. Made [physical design](https://github.com/w4111/scribenotes/wiki/physical-design) lecture better structured.
 30. Made [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc) better structured.
-31. Added explantations to the physical design lecture.
+31. Added explantations to the [physical design](https://github.com/w4111/scribenotes/wiki/physical-design)lecture.
 32. Added explantations to the [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc).
 
 
