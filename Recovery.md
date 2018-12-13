@@ -116,7 +116,7 @@ What If crash happens while recovering like shown in the picture?
 
 <img src="https://github.com/cp2923/W4111_sribenote/blob/master/crash2.jpg" width="450">
 
-We need to redo undo op6.
+We need to redo undo op6. But T1 already commits, we need to save what has been finished by T1, and also undo op6. So we need to follow the order of log, first redo op5, when it arrives op6, undo it.
 **So we also need to record redo and undo**
 
 ## Summary
