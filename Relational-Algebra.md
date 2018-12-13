@@ -25,6 +25,8 @@ See Relational Algebra Page on [Wikipedia](https://en.wikipedia.org/wiki/Relatio
 - It allows us to manipulate and retrieve data from database. 
 - It is a domain specific language. 
 
+## What does relational algebra do?
+- It specifies the order of relational operations to perform. It is NOT a declarative language. 
 
 ## Relational Algebra vs. Relational calculus 
 Q: How many ways you can add two numbers to 3 ?  
