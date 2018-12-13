@@ -674,10 +674,11 @@ Relation `ABCDE`, key `A`, `BC ->A`, `D->B`, `C->D`
 * A->B, A->C, A ->D, A ->E, BC ->A, D->B, C->D
 * A->B, A->C, A ->D, A ->E, C ->A, D->B, C->D (since C->D and D->B)
 * A->B, A->C, A ->D, A ->E, C ->A, D->B (since C->A and A->D)
-2. BCNF:
-* DB,ACDE using D->B
-* DB,AC,ADE using A->C
-* DB, CD, AE, AD using A->E
+2. BCNF: 
+
+* Key: A, C
+* DB,ACDE using D->B 
+* Since other FDs did not violate BCNF, ends.
 3. Recover dependency:
 * DB,AC,AE,AD,AB to recover lost dependency A->B.
 
