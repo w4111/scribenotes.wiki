@@ -107,6 +107,8 @@ You can spend some money on RAM for active data, Disk for main database, seconda
 - Boeing 787 generates 1⁄2 TB per flight 
 - Disk has best cost-capacity ratio
 - SSDs help reduce read variance
+## 1.3 SSD VS HDD
+Like a memory stick, there are no moving parts to an SSD. Rather, information is stored in microchips. Conversely, a hard disk drive uses a mechanical arm with a read/write head to move around and read information from the right location on a storage platter. This difference is what makes SSD so much faster.
 
 ## 2.2 Random vs. sequential access
 If you are doing random access (randomly placed in storage device), how many can you read per sec? 316 values/sec
