@@ -63,7 +63,7 @@ Timothy Luk (tcl2131)
 1. Added the other layers of dbms and on the heap file implementation and edited some ambiguity to physical design.
 
 Mingkun Liu (ml4187)
-1. Added something new about the number of read locks in transactions and gave an example in [Transactions](https://github.com/w4111/scribenotes/wiki/transactions).
+1. Added new topics about the number of read locks in transactions and gave an example in [Transactions](https://github.com/w4111/scribenotes/wiki/transactions).
 2. Added extra information on lookup cost calculation and gave an example in [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc).
 3. Added some specifications on what relational algebra does in [Relational Algebra](https://github.com/w4111/scribenotes/wiki/Relational-Algebra)
 
