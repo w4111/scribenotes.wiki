@@ -59,6 +59,7 @@ Timothy Luk (tcl2131)
 
 Mingkun Liu (ml4187)
 1. Added something new about the number of read locks in transactions and gave an example.
+2. Added extra information on lookup cost calculation and gave an example.
 
 Wenting Zhu (wz2401)
 1. Added Hash Index example on Primary and Secondary Index.
