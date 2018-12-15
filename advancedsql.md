@@ -210,4 +210,113 @@ In the above example, in the final line, we indicate that we used python. The 'p
 
 As an example of the power of a UDF, you can imagine a function that takes as input text such as a sailor name and returns the content of the research results page from querying google.
 
+# Windows (AA4 topic)
+
+The WINDOW function allows us to perform calculations across a set of table rows without needing to use aggregation. As opposed to aggregation this allows rows maintain their separate identities.
+
+The following is the syntax for the WINDOW function: 
+
+` SELECT <attributes> OVER ([ PARTITION BY <attribute> ] [ ORDER BY <attribute> [ frame_clause ] ] ) FROM <table> `
+ 
+Below we have an example of how to use the WINDOW function:
+
+  depname  | empno | salary |          avg          
+-----------|-------|--------|-----------------------
+ develop   |    11 |   5200 | 5020.0000000000000000
+ develop   |     7 |   4200 | 5020.0000000000000000
+ develop   |     9 |   4500 | 5020.0000000000000000
+ develop   |     8 |   6000 | 5020.0000000000000000
+ develop   |    10 |   5200 | 5020.0000000000000000
+ personnel |     5 |   3500 | 3700.0000000000000000
+ personnel |     2 |   3900 | 3700.0000000000000000
+ sales     |     3 |   4800 | 4866.6666666666666667
+ sales     |     1 |   5000 | 4866.6666666666666667
+ sales     |     4 |   4800 | 4866.6666666666666667
+
+`SELECT depname, empno, salary, avg(salary) OVER (PARTITION BY depname) FROM empsalary;`
+
+The above statement returns the department of each worker, their employee number, their salary, and the average salary in their department.
+
+## Explanation of syntax
+
+`SELECT` : As usual this is the keyword for the attributes you would like to get from the database (Note that the statement following this makes of use aggregate functions. 
+
+
+` OVER ` : Designates the rows over which to apply the aggregate function.  If this contains ` PARTITION BY `, it will apply the aggregate function to rows with the same value for the attribute following PARTITION. If it contains ` ORDER BY `, it will simply return the the rows in the order desired. If there are no arguments following ` OVER `, the aggregate function will be applied to all rows in the table.
+
+` FROM ` : The tables from which to pick the values.
+
+
+## Examples
+
+Here are what these statement below will return:
+
+1.
+
+  depname  | empno | salary | rank 
+-----------|-------|--------|------
+ develop   |     8 |   6000 |    1
+ develop   |    10 |   5200 |    2
+ develop   |    11 |   5200 |    2
+ develop   |     9 |   4500 |    4
+ develop   |     7 |   4200 |    5
+ personnel |     2 |   3900 |    1
+ personnel |     5 |   3500 |    2
+ sales     |     1 |   5000 |    1
+ sales     |     4 |   4800 |    2
+ sales     |     3 |   4800 |    2
+
+SELECT depname, empno, salary, rank() OVER (PARTITION BY depname ORDER BY salary DESC) FROM empsalary;
+
+
+2.
+
+SELECT salary, sum(salary) OVER () FROM empsalary;
+
+  depname  | empno | salary | rank 
+-----------|-------|--------|------
+ develop   |     8 |   6000 |    1
+ develop   |    10 |   5200 |    2
+ develop   |    11 |   5200 |    2
+ develop   |     9 |   4500 |    4
+ develop   |     7 |   4200 |    5
+ personnel |     2 |   3900 |    1
+ personnel |     5 |   3500 |    2
+ sales     |     1 |   5000 |    1
+ sales     |     4 |   4800 |    2
+ sales     |     3 |   4800 |    2
+
+3.
+
+SELECT salary, sum(salary) OVER () FROM empsalary;
+
+ salary |  sum  
+--------|-------
+   5200 | 47100
+   5000 | 47100
+   3500 | 47100
+   4800 | 47100
+   3900 | 47100
+   4200 | 47100
+   4500 | 47100
+   4800 | 47100
+   6000 | 47100
+   5200 | 47100
+
+4.
+
+SELECT salary, sum(salary) OVER (ORDER BY salary) FROM empsalary;
+
+ salary |  sum  
+--------|-------
+   3500 |  3500
+   3900 |  7400
+   4200 | 11600
+   4500 | 16100
+   4800 | 25700
+   4800 | 25700
+   5000 | 30700
+   5200 | 41100
+   5200 | 41100
+   6000 | 47100
 
