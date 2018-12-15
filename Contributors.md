@@ -92,6 +92,10 @@ Vernon Johnson (vtj2105)
 2. Add helpful image for pipelining 
 3. Add example for search key prefixes used in Tree-index search
 
+Jing Qian (jq2282)
+1. Gave an abstraction of the review class.
+2. Added the examples and solutions mentioned in the review class on "Review", including cost estimation and 3NF decomposition.
+
 All changes were  made on [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc)
 
 
