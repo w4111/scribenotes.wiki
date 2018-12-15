@@ -218,3 +218,89 @@ Lastly, remove any redundant tables (any tables with attributes that are a subse
 If the BCNF decomposition had lost some of the functional dependencies (as can happen with BCNF), then we would have had to create a new relation XY for every functional dependency X-Y not in any of the relations yielded from the BCNF decomposition. 
 
 Thus, we have a 3NF decomposition without redundancies!
+
+# Examples in the Review session:
+In the review session, Professor Wu answered questions from students in following topics: costs of NLJ and INL, index, multi-table join, 3NF decomposition and serializability.
+
+## 1. Comparison between costs of Nested Loop Join and Indexed Nested Loop Join.
+1) S NLJ T, cost = |S| + |S|\*|T|. 
+|S|: \# of pages in S. To minimize the cost, |S| should be small.<br>
+|T|: \# of pages in T. <br>
+Load S1 page, then load T1 page, compare; then load T2 page, compare... <br>
+Load S2 page, then load T1 page, compare; then load T2 page, compare... <br>
+......
+
+2) S INL T, cost = |S| + #tuples in S \* (lookup cost). 
+Still join S and T but have index on T. Here let's assume T has primary hash index and has no overflow pages. For each tuple in S1, look up hash index of T. 
+* If T is secondary hash index, the lookup cost + 1.
+
+## 2. Index-only query
+1) If we want 𝜎<sub>a</sub>(T) or π<sub>b, c</sub>(𝜎<sub>a</sub>(T)) , we need to follow the pointer to the data page to read the tuples. <br>
+2) However, if we only want π<sub>a</sub>(𝜎<sub>a</sub>(T)), we don't need to read the tuples, only need the index page. Neither does "select max(a)" query.<br>
+3) For π<sub>a, c</sub>(𝜎<sub>a</sub>(T)), we need to filter according to a then filtering to c, the cost remains the same.
+
+## 3. Multi-table join
+|       | Tuples | #Pages |
+|-------|--------|--------|
+|   T1  |   2k   |   200  |
+|   T2  |   2k   |   200  |
+|   T3  |   200  |   20   |
+
+INFO: <br>
+10 tuples/page <br>
+50 directories/page <br>
+T1: no index <br>
+T2: secondary index tree <br>
+T3: primary hash (no overflow) <br>
+* Assume there are 100 buckets. Since there are 200 tuples, the expected number of tuples per bucket is 2. So we don't need to worry about overflow. If there is overflow in hash index, for unique lookup, expect to scan half of all overflow; for non-unique lookup, need to scan all overflows.
+Try Selinger with NLJ, INL:<br>
+T1 NLJ T2: 200 + 200 \* 200 
+    * Same cost with T2 NLJ T1.
+T1 INL T2: 200 + 2000 \* 3
+    * For T2: #leaf = 2000/50 = 40, so height of tree = 1. Because one node could direct to 50 children and here we only need 40 leaves, height = 1 is enough. Then the lookup cost of T2 = 1 + 1 + 1 (secondary index).
+T1 (secondary) hash join T2: 200 + 200 + 2000 \* 1 
+    * The second cost of 200 is to build in memory the secondary hash.
+So the cheapest cost between T1 and T2 is hash join, then INL, NLJ is the most expensive.
+
+(T1 join T2) join T3, supposing the T1 join T2 selectivity is 1/2000, the card = 2000^2 * 1/2000.
+
+## 4. 3NF Decomposition 
+
+### Example 1:
+For ABCDE, we have the function dependence:
+(1) A -> BCDE
+(2) BC -> A
+(3) D -> B
+(4) C -> D
+
+#### Is AB, BCDE a 3NF decomposition? <br>
+Let's look at AB first. we couldn't find any of (1), (2), (3), (4) in projection onto AB (which means none of them is part of AB), so no violates.
+Then BCDE, we could find FD 3) and 4) in projection onto BCDE, violates. In conclusion, AB, BCDE is not a 3NF decomposition.
+
+#### Then how to do 3NF decomposition? 
+Step 1: Find the minimum cover:<br>
+1) Convert to standard form - only one element on the right: A -> B, A -> C, A -> D, A -> E, BC -> A, D -> B, C -> D.<br>
+2) Minimizer left side: C -> D and D -> B, so C -> B and then BC -> A could be C -> A.<br>
+3) Delete redundant FDs: no A -> B, no A -> D.<br>
+So F<sub>min</sub> = {A -> C, A -> E, C -> A, D -> B, C -> D}.
+
+Step 2: Decompose on F<sub>min. 
+* Choosing different order of FD may lead to different result.
+We find that C is in fact a key. 
+Let's choose D -> B, decompose into DB, ACDE. 
+Although there are projections in ACDE, ACDE doesn't violate BCNF because A and C are keys.
+
+Step 3: Check whether is lost FD or redundant tables. No.
+
+DB, ACDE is a 3NF decomposition.
+
+### Example 2:
+Still ABCDE, we have the function dependence:
+(1) A -> BC
+(2) BCD -> E
+(3) AC -> D
+
+Similar way, find the minimum cover: A -> B, A -> C, A -> D, BCD -> E.
+So A is a key.
+Check BCD -> E, neither BCD or E is part of key.
+So we could decompose ABCDE into BCDE, BCDA.
