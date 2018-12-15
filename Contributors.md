@@ -95,6 +95,7 @@ Vernon Johnson (vtj2105)
 Jing Qian (jq2282)
 1. Gave an abstraction of the review class.
 2. Added the examples and solutions mentioned in the review class on "Review", including cost estimation and 3NF decomposition.
+3. Added piazza question about weak entity on "ER modeling".
 
 All changes were  made on [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc)
 
