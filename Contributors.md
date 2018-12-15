@@ -99,6 +99,12 @@ Jing Qian (jq2282)
 
 All changes were  made on [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc)
 
+Denizalp Goktas (dg2906)
+
+1. Added a section in advanced SQL on WINDOW functions.
+2. Added examples for WINDOW function.
+3. Corrected spacings in transactions page in order to display locks correctly.
+4. Fixed multiple code indents.
 
 Your name (UNI)
 1. your contribution
