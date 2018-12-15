@@ -138,6 +138,7 @@ Note: set is non-duplicate.
     * Weak entity set must have total participation in this identifying relationships set
     * An user has many wall posts AND a wall post belongs to exactly one user. 
     * If a user is deleted, his/her posts are deleted. 
+    * A weak entity could have more than one owner. For example, it could be owned by other two entities at the same time in a ternary relationship.
 ![](https://github.com/micklinISgood/scribenotes/blob/master/L2/img10.38.09%20PM.png)
 
 ## Examples
