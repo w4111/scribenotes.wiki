@@ -1,8 +1,8 @@
-## This is the start of a study guide for the midterm.  Please add anything you think would be useful.
+##This is the start of a study guide for the midterm.  Please add anything you think would be useful.
 
-# Important Terms
+## Important Terms
 
-## Chapter 2
+###Chapter 2
 
 <details> 
   <summary>All Terms</summary><br />
@@ -163,7 +163,7 @@ Here, the combination of {eid,eage} and {eid,ename} are both candidate keys.
 
 ***superkey***
 
-A ***superkey*** is a candidate key plus zero or more attributes. Superkey is NOT a candidate key because it does not satisfy that "for any subset of the it, it could NOT uniquely identify a tuple". However, keys are superkey according to its definition.
+A ***superkey*** is acandidate key plus zero or more attributes. Every candidate key is a superkey however the reverse is not true - every superkey cannot be a candidate key.  The minimal superkey is the candidate key.
 
 Example:
 
@@ -176,11 +176,14 @@ Example:
 
 In this example, empoyeeID is the only candidate key
 
-What are all the superkeys?
+What are all the superkey's?
 
+- employeeID
 - employeeID + salary
 - employeeID + employeename
 - employeeID + salary + employeename
+
+As stated, the minimal superkey is the candidate key.  Therefore, the candidate key in this case is empoyeeID.
 
 Note that every relation is guaranteed to have a key. Since a relation is a set of tuples, the set of all fields is always a superkey.
 
