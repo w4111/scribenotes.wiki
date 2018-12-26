@@ -83,6 +83,7 @@ As examples of edits and their correspondence to extra credit:
 * 0.1-0.5%: [Minor comments](https://github.com/w4111/scribenotes/wiki/physical-design/_compare/c2d5d93728b822e58476224a6c6cec70d34e1a48...b5ae5cc0bf30e5a1c5c3b2eb7c5abaed43ca32ee), or [Formatting](https://github.com/w4111/scribenotes/wiki/transactions/_compare/077b80c915715a55cb3a97dc38606e5fd2625099...411b56654a805215ca80525718d09a04d5334437)
 * 1%-1.5%: [Added window function examples](https://github.com/w4111/scribenotes/wiki/advancedsql/_compare/04830a42cc88d65118773fa34ff9090527c6271f...d4f411418f3357261dfb56980202011c7a50f802), or [added clarifications about locks](https://github.com/w4111/scribenotes/wiki/transactions/_compare/cf4c7ae58d587c318c687bfd0db281ea5dff4ec0...077b80c915715a55cb3a97dc38606e5fd2625099)
 * 2-4%: [Added considerable amount of details and content](https://github.com/w4111/scribenotes/wiki/transactions/_compare/7b45b6feae3ad3976e4004b7b6df83d151a410ba...ac35c3608ff55a2895ea45fed0bdb790bb750be1)
+* >4%: [Created content for initial study guide](https://github.com/w4111/scribenotes/wiki/Midterm-Study-Guide/_compare/49809d4fcaa35e5a3e6030f618fab037ada6afc1...b9a1a07d0454d8042fbc56e669d416efa19f55cb)
 
 
 ## Format
