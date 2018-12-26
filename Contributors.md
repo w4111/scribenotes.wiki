@@ -1,4 +1,4 @@
-Eugene Wu (ew2493)
+Eugene Wu (ew2493, sirrice)
 1. Created first entry in [[contributor's page | Contributors]]
 
 
@@ -106,5 +106,5 @@ Denizalp Goktas (dg2906)
 3. Corrected spacings in transactions page in order to display locks correctly.
 4. Fixed multiple code indents.
 
-Your name (UNI)
+Your name (UNI and **GitHub** username)
 1. your contribution
