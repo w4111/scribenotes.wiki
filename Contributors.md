@@ -1,5 +1,5 @@
 Your name (UNI and **GitHub** username)
-1. your contribution
+1. your contribution with **link to edited page sections** 
 
 ---
 
