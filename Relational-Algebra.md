@@ -163,7 +163,6 @@ General definition: cross-product followed by selections and projections (Ramakr
 ### Equi-join
 - A special case of condition join where the join condition consists solely of equalities.
 - To avoid redundancy, left side of the equality is retained, right side dropped.
-- E.g., if the join condition is (R.name1 = S.name2), S.name2 is dropped as the final step of the join (after doing the cross product and selection)
 
 ### Natural join
 - Further special case of equi-join in which equalities are specified on all fields having the same name.
@@ -183,8 +182,12 @@ Answer: The join condition does NOT consist solely of equalities, so it is consi
 First the cross product is computed between each pair of tuples in tables S1 and R1. Then for each tuple, we check if the theta condition holds. In this case we check whether S1.sid is less than R1.sid and select those tuples for which it is true
 ### Equi-join
 ![](https://github.com/arjunsrivatsa/scribenotes/blob/master/equijoin.PNG)
-Since the equi-join is just a special case of theta join with the selection criterion being an equality, we apply the same thought process as before, first taking the cross product, then filtering via pairs where S1.sid = R1.sid 
-The crucial difference between this and theta join is only one copy of the attribute field is kept in the final results. For example, we can see only one copy of the sid attribute in the final table.
+
+The equi-join is just a special case of theta join with the selection criterion being an equality between attributes of the same name. 
+We apply the same thought process as before, first taking the cross product, then filtering via pairs where S1.sid = R1.sid The crucial difference between this and theta join is only one copy of the attribute field is kept in the final results. For example, we can see only one copy of the sid attribute in the final table.
+
+An important thing to highlight is that for the join to be an equi-join, the equality needs to be on attributes of the same name. For example, if you wanted to join two tables S and T on the equality S.a=T.b, then this would be a theta-join, and both S.a and T.b would be retained as fields in the resulting table. 
+
 ### Natural join
 ![](https://github.com/arjunsrivatsa/scribenotes/blob/master/natural%20join.jpg)
 The main difference between this and equijoin is that is checks ALL fields which share common attributes between the two tables. The algorithm for finding the natural join is as follows. First compute the cross product(like always), then discard the tuples for which attribute(table 1) != attribute(table2) for all attributes in common between tables. At the end, discard one column of each similar attribute. The final example within the image illustrates the case with more than one similar attribute. 
