@@ -483,6 +483,7 @@ If we know that Name->BDay, and BDay->Age, then we know that Name->Age
 
 ## 2. Armstrong's Axioms:
 * **Reflexivity**: if Y⊆X then X -> Y
+
     The "trivial" rule-a column always determines itself, and a set of column always determines a subset of that set.
     * A-> A
     * (X, Y)->Y
