@@ -18,3 +18,5 @@ Yu Han Huang (yh3093, floraxhuang)
 [[https://github.com/w4111/scribenotes/wiki/Normalization#3-decomposing-into-3nf]]
 4. Added two attributes of Closure of FDs
 [[https://github.com/w4111/scribenotes/wiki/Normalization#1-closure-of-fds]]
+5. Added description to example 6.9
+[[https://github.com/w4111/scribenotes/wiki/Normalization#example-69]]
