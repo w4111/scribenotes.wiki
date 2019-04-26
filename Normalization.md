@@ -316,7 +316,7 @@ In words:
 | Relations | BCNF? | Reason |
 | ------ | ------ | ------ |
 | ABCD | NO | `A -> B` is not trivially satisfied (ie. `B` in not in `A`) and `A` is not a superkey of `ABCD` |
-| AB, AC, AD | YES | `A` is superkey of `AB` and `AC` (again don't really care about `AD`) |
+| AB, AC, AD | YES | `A` is superkey of `AB` and `AC`, and the only FD applies to `AD` is the trivial one: `AD`->`AD` |
 | AB, AC, D | YES* | **BUT** this is **NOT** desirable because we've lost data about how `D` relates to the rest `A`, `B`, and `C` |
 | ABC, D | YES* | `A -> B` and `A -> C` implies `A -> BC`, which is satisfied by this relation; but like the relation above, this is **NOT** desirable because we've lost data about `D` |
 
@@ -329,31 +329,31 @@ So why is `AB, AC, AD` considered a "good" decomposition while `AB, AC, D` is "b
 
 | Relations | BCNF? | Reason |
 | ------ | ------ | ------ |
-| SHNAC | NO | for `S -> NA`, `NA` is not in `S` and `S` is not a superkey of `SHNAC` => NOT BCNF |
-| SNA, SHC | NO | for `S -> NA`, `S` is a superkey of `SNA`... ignore `SHC` because does not contain `NA`... for `H -> C`, ignore `SNA`... `H` not superkey of `SHC` => NOT BCNF (ie. `H -> C` FD is not satisfied) |
-| SNA, HC, SH | YES | for `S -> NA`, `S` is a superkey of `SNA`... ignore `HC` and `SH`... for `H -> C`, ignore `SNA`... `H` is a superkey of `HC`... ignore `SH` => YES BCNF (ie. all FDs satisfied!) |
+| SHNAC | NO | #first check `S` -> `NA` <br/> &nbsp;&nbsp; `NA` is not in `S` and `S` is not a superkey of `SHNAC` (`S` -> `NA` not trivially satisfied) <br/> Therefore, this is not BCNF. |
+| SNA, SHC | NO | #first check `S` -> `NA` <br/> &nbsp;&nbsp; `S` is a superkey of `SNA` (`S` -> `NA` trivially satisfied) <br/> then check `H` -> `C` <br/> &nbsp;&nbsp; `H` is not superkey of SHC ( `H` -> `C` not trivially satisfied) <br/> Therefore, this is not BCNF. |
+| SNA, HC, SH | YES | #first check `S` -> `NA` <br/> &nbsp;&nbsp; `S` is a superkey of `SNA` ( `S` -> `NA` trivially satisfied) <br/> then check `H` -> `C` <br/> &nbsp;&nbsp; `H` is a superkey of HC ( `H` -> `C` trivially satisfied) <br/> All of the FDs are satisfied. Therefore, this is not BCNF. <br/> (Here, table SH is a table of keys and satisfies the trivial FD `SH` -> `SH`)|
 
 #### Example 5.3
 **Given the relation `IJKLM` and the functional dependency `IJ -> K`**
 
 | Relations | BCNF? | Reason |
 | ------ | ------ | ------ |
-| IJKLM | NO | Should be pretty obvious by now: `IJ` is not a superkey of `IJKLM` (and `K` is not in `IJ`) |
-| IJK, KLM | YES* | `IJ` is a superkey of `IJK`, but this is **NOT** desirable because we cannot recover the original table |
-| IJK, IJLM | YES | `IJ` is a superkey of `IJK` and we can perform a lossless join on `IJ` |
+| IJKLM | NO | #Check `IJ -> K` <br/> &nbsp;&nbsp; `IJ` is not a superkey of `IJKLM` , nor is `K` in `IJ` (`IJ` -> `K` not trivially satisfied) <br/> Therefore, it is not BCNF. |
+| IJK, KLM | YES* | #Check `IJ -> K` <br/> &nbsp;&nbsp; `IJ` is a superkey of `IJK` (`IJ` -> `K` trivially satisfied) <br/>  This is BCNF, but it is **NOT** desirable because we cannot recover the original table. |
+| IJK, IJLM | YES | #Check `IJ -> K` <br/> &nbsp;&nbsp; `IJ` is a superkey of `IJK` (`IJ` -> `K` trivially satisfied) <br/> This is BCNF, and since we can perform a lossless join on `IJ`, we can recover the original table. |
 
-**Ok what if we add the functional dependency `L -> M`?**
+**What if we add an additional functional dependency `L -> M` to example 5.3?**
 
 | Relations | BCNF? | Reason |
 | ------ | ------ | ------ |
-| IJK, IJLM | NO | Now, because of our new FD `L` must also be a superkey which isn't true for `IJLM` |
-| IJK, LM | YES* | Again, technically this is in BCNF, but it is **NOT** desirable because we lose data about how `IJK` relates to `LM` and therefore can't accurately recover the original table |
-| IJK, LM, IJL | YES | `IJ` is superkey of `IJK`, `L` is superkey of `LM`, and we can perform a lossless join using `IJL` |
+| IJK, IJLM | NO | #Check `L`-> `M` <br/> &nbsp;&nbsp; `L` is not a super key of `IJLM` or in `IJ` (`L` -> `M` not trivially satisfied) <br/> Therefore, it is not BCNF. |
+| IJK, LM | YES* | #Check `L`-> `M` <br/> &nbsp;&nbsp; `L` is a super key of `LM` (`L` -> `M` trivially satisfied) <br/> Therefore, it is BCNF. However, it is **NOT** desirable because we lose data about how `IJK` relates to `LM` and therefore can't accurately recover the original table. |
+| IJK, LM, IJL | YES | #Check `L`-> `M` <br/> &nbsp;&nbsp; `L` is a super key of `LM` (`L` -> `M` trivially satisfied) <br/> Therefore, it is BCNF. We can also perform a lossless join using `IJL` (which is a table of keys) |
 
 Things to note about this last example:
 * We can kind of see a pattern begin to emerge for BCNF:
- * A simple decomposition could just be a relation for each FD and then an additional relation of all the keys if there is no common key between the two tables
- * So for this last example: `IJK` and `LM` are relations for each FD and `IJL` is just a table of the keys
+ * A simple decomposition could just be a relation for each FD and then an additional relation of all the keys if there is no common key between the two tables.
+ * So for this last example: `IJK` and `LM` are relations for each FD and `IJL` is just a table of the keys.
 * We can also begin to see a rough outline of the algorithm for decomposing a relation to BCNF
  * Basically, if the relation isn't in BCNF, just keep breaking the relation up along the lines mentioned above until the relation is in BCNF
 
@@ -378,6 +378,7 @@ Intuitively, we can understand this as, "while BCNF is violated, find a relation
 **NOTE:** that we have "lost" `BC -> N` since there is no longer a relation that contains all three attributes, but this is ok because we are in BCNF and apparently no one cares :/
 
 ### (4). A formal BCNF Decomposition Algorithm
+In BCNF, you perform decomposition based on FDs implied by armstrong’s axioms.
 #### Algorithm
 ```
     DecomposedRelations = { R }
@@ -385,12 +386,16 @@ Intuitively, we can understand this as, "while BCNF is violated, find a relation
     while DecomposedRelations is not empty
       R = pop a relation from DecomposedRelations
       FR = subset of FDs in R's projection
-      for fd X->Y in FR
-        if fd violates BCNF with respect to R
-          NewRs = decompose R using fd 
-          add NewRs to DecomposedRelations
-          continue while loop
+      Does there exist an fd X->Y in FR's closure that violates BCNF?
+      if yes:
+        NewRs = decompose R using X->Y
+        add NewRs to DecomposedRelations
+        continue while loop
 ```
+
+Thus, you continue until all FDs implied by your set of functional dependencies do not violate BCNF for the decomposition.
+What this means is that your decomposition may have been lossy and thus lose potential keys!
+
 #### Example 5.5: Step By Step Example
 ```
     R:   ABCDE
@@ -409,7 +414,30 @@ Intuitively, we can understand this as, "while BCNF is violated, find a relation
       Only C->D is in its projection, so ACDE is redundant.
       Decompose into: CD, ACE
 
-    ACE has empty projection, thus it's in BCNF
+    ACE has empty projection
+
+    Thus, there are no FDs that violate BCNF for the decomposition: BD, CD, ACE
+```
+There is also another way to think about it, in terms of a procedure:
+
+```
+      For each attribute or combination of attributes in R. Call it _attrs_
+      Does the closure of _attrs_ contain all attributes in R?
+      If yes: 
+        continue
+      Else: 
+        decompose relation wrt _attrs_ and its closure
+      Recall that _attrs_ --> _attrs_ is trivially true.
+```
+#### An example to this:
+
+```
+    Given A->B, B->C, and relation ABCD
+
+    Consider A:                 it determines B, and C, but not D
+    Decompose using A->B:       AB, ACD
+    Consider A for ACD:         it determines C, but not D
+    Decompose using A->C:       AB, AC, AD
 ```
 ## 2. 3rd Normal Form (3NF)
 We relax BCNF (BCNF is a stricter version of 3NF):
@@ -424,6 +452,7 @@ We relax BCNF (BCNF is a stricter version of 3NF):
 This new condition is NOT trivial, as this key is minimal, not a superkey. This guarantees lossless join AND dependency preserving decomposition
 
 Tradeoff is that a relation in 3NF form does retain some redundancies. 
+
 #### Example 5.6
 Schema: SBDC
 SBD -> C,S -> C is not in 3NF;
@@ -445,16 +474,17 @@ Yes, but we can improve our data design abilities by understanding redundancy
 Let's start with an example: 
 If we know that Name->BDay, and BDay->Age, then we know that Name->Age
 
-A functional dependency f' is implied by a set F if f' is true when F is true. 
-
-All the functional dependencies that can be implied from F is called the closure (F<sup>+</sup>)
-
-We can construct a closure of a set F using Armstrong's axioms
+#### Some attributes
+* A functional dependency f' is implied by a set F if f' is true when F is true. 
+* All the functional dependencies that can be implied from F is called the closure (F<sup>+</sup>)
+* We can construct a closure of a set F using Armstrong's axioms, which can be done automatically.
+* The closure can be computed. However, it can be slow and expensive (exponential in number of attributes)
+* We can also check if X -> Y is in the closure of F by expanding X using axioms (i.e using X+ = attribute closure of X). That way, we can check if Y is implied in the attribute closure.
 
 ## 2. Armstrong's Axioms:
-* **Reflexivity**: if attribute Y is a subset of key X, then X->Y
-    The "trivial" rule-a column always determines itself, and a set of column always determines a subset of that set
-    * A->A
+* **Reflexivity**: if Y⊆X then X -> Y
+    The "trivial" rule-a column always determines itself, and a set of column always determines a subset of that set.
+    * A-> A
     * (X, Y)->Y
 * **Augmentation**: if X->Y, then XZ->YZ for any Z
     * A->B, C->C by reflexivity. So, (A,C)->(B,C)
@@ -630,6 +660,9 @@ Run BCNF on Fmin
 For X->Y in Fmin not in projection onto R1,.., Rn
     create relation X->Y
 ```
+Therefore, in 3NF, you first compute the minimal cover of the FDs. Note that the minimal cover may not always be unique. Once you have the minimal cover, the procedure is similar to BCNF, with two key differences:
+* Checking violation of X->Y in 3NF also allows Y to be part of a key (minimal key).
+* Once you have performed BCNF decomposition, any lost dependencies are added as new relations.
 
 **Notes:** Based on the solution of homework & final, the algorithm for a 3NF decomposition is:
 
