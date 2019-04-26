@@ -694,13 +694,14 @@ Therefore, in 3NF, you first compute the minimal cover of the FDs. Note that the
 
 Relation `ABCDE`, FDs `A->BCDE`, `B->C`, `D->EC`.
 
-```
-1. Applying `B->C`, `BC`, `ABDE`
-2. Applying `D->E` (projection of `D->EC` on `ABDE`), `BC`, `DE`, `ABD`
-3. Fmin = { A->B, A->D, B->C, D->E, D->C }
-4. `D->C` is missing
-5. 3NF: `BC`, `DE`, `ABD`, `DC`
-```
+1. Get Fmin with (1) Turning FDs to standard form (2) Minimizing left side of FDs (3) Remove redundant FDs,
+and we get Fmin = { A->B, A->D, B->C, D->E, D->C }
+2. Applying `B->C`, we can decompose R to `BC` and `ABDE`
+3. Applying `D->E`, we can decompose R to `BC`, `DE` and `ABD`
+4. Applying `A->B`, we can decompose R to `BC`, `DE`, `AB`, `AD`
+5. `A->D` is addressed in decomposition `AD`
+6. Checking our Fmin, we see that we are missing `D->C`. Therefore, we add `DC` to R
+7. We get our final 3NF: `BC`, `DE`, `AB`, `AD`, `DC`
 
 #### Example 6.10
 Relation `ABCDE`, key `A`, `BC ->A`, `D->B`, `C->D`
