@@ -20,3 +20,7 @@ Yu Han Huang (yh3093, floraxhuang)
 [[https://github.com/w4111/scribenotes/wiki/Normalization#1-closure-of-fds]]
 5. Added description to example 6.9
 [[https://github.com/w4111/scribenotes/wiki/Normalization#example-69]]
+
+Siyu Tao (st3185, st3185)
+1. Corrected minor formatting issues on the presentation of T1 and T2 in three sections. 
+[[https://github.com/w4111/scribenotes/wiki/transactions]]
