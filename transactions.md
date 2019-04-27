@@ -191,7 +191,7 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
          * T1:`R(A) W(A)``R(B)W(B)`&emsp;&emsp;&emsp;&emsp; 
          * T2: &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A)W(A)``R(B)W(B)`
          * We see that T1 completely executes before T2, and T2 never performs a blind write (a write without first looking at the object) so this schedule is serializable.
-   * **One Not Serializable**
+    * **One Not Serializable:**
          * T1: `R(A)`&emsp;&emsp;`W(A)`&emsp;&emsp;`R(B) W(B)`
          * T2: &emsp;&emsp;`R(A)`&emsp;&emsp;`W(A)`&emsp;&emsp;&emsp;&emsp;`R(B) W(B)`
          * In this case, T1.R(A) is conflicted with T2.W(A) and T1.R(A) is executed first; however, T2.R(A) is conflicted with T1.W(A), but T2.R(A) is executed first. Therefore, it is not serializable.
@@ -204,15 +204,14 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
 
 # VIII.  Conflict Serializability issues
 * There are several potential problems with conflict serializability which we will discuss below:
-   * **Not recoverable** 
-          * T1:`R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B)ABORT`
-          * T2:&emsp;&emsp;&emsp;&emsp;`R(A)COMMIT`
-          * In this case, T1 operates on object A but later decides to abort this modification(In reality, it might happen when T1 reads another value B and finds something wrong with B, requiring an abort on the former modification). However, before it can abort, T2 commits the modification, rendering the abort unsuccessful.
-   * **Cascading Rollback**    
-          * T1:`R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
-          * T2:&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A)W(A)`
-          * In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right after. Although T1 only want to abort its own modification on A, T2's modification is aborted as well because T2 had not committed its modifications on A. 
-*
+    * **Not recoverable** 
+         * T1:`R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B)ABORT`
+         * T2:&emsp;&emsp;&emsp;&emsp;`R(A)COMMIT`
+         * In this case, T1 operates on object A but later decides to abort this modification(In reality, it might happen when T1 reads another value B and finds something wrong with B, requiring an abort on the former modification). However, before it can abort, T2 commits the modification, rendering the abort unsuccessful.
+    * **Cascading Rollback**    
+         * T1:`R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
+         * T2:&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A)W(A)`
+         * In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right after. Although T1 only want to abort its own modification on A, T2's modification is aborted as well because T2 had not committed its modifications on A. 
 * What should we do?
    * **Lock-based concurrency control**
        * The idea is to have a shared(read) lock where both parties can perform the function and exclusive(write) lock where only one party can write on an object at a time.
