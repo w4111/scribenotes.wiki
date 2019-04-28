@@ -219,7 +219,7 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
                * T1  `R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B) ABORT`
                * T2 &emsp;&emsp;&emsp;&emsp;`R(A) COMMIT`
                * The case will cause some problems, but it is allowed for this lock mechanism.
-       * Two-phase locking(2PL) :
+          * Two-phase locking(2PL) :
                * Growing phase: 
                1)Each txn requests the locks that it needs from the DBMS’s lock manager.
                2)The lock manager grants/denies lock requests.
