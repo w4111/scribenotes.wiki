@@ -193,10 +193,11 @@ We now turn our attention from the way pages are stored on disk and brought into
 
 ### (i). Units that we’ll care about
 - B # data pages on disk for relation
-- R # records per data age (we talk about it in terms of records, not the physical size of page) 
+- R # records per data page (we talk about it in terms of records, not the physical size of page) 
 - D avg time to read/write data page to/from disk. 
 
-- I.e. if i have 100 records per page, and 100 pages in a table, then we’ll have roughly 10,000 records in that particular table. 
+- I.e. if i have 100 records per page, and 100 pages in a table, then we’ll have roughly 10,000 records in that particular table.
+- It simplifies life when we are able to compute costs. The results can be estimated and fine to not be exactly correct.
 - We ignore sequential access for now. It will be added back in later on.
 
 ## 4.2 Unordered Heap Files
