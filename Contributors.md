@@ -28,4 +28,4 @@ Siyu Tao (st3185, st3185)
 Alpha Lu(yl3963,yl3963)
 1.Added clearer definitions for 2PL and strict 2PL. 
 2.Added pros and cons for 2PL and strict 2PL.
-[https://github.com/w4111/scribenotes/wiki/transactions]
+[[https://github.com/w4111/scribenotes/wiki/transactions]]
