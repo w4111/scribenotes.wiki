@@ -22,14 +22,13 @@ Yu Han Huang (yh3093, floraxhuang)
 [[https://github.com/w4111/scribenotes/wiki/Normalization#example-69]]
 
 Siyu Tao (st3185, st3185)
-1. Corrected minor formatting issues on the presentation of T1 and T2 in three sections. 
+1. Corrected formatting issues on the presentation of T1 and T2 in three sections. 
 [[https://github.com/w4111/scribenotes/wiki/transactions]]
+2. Corrected the error in minimum cover example
+[[https://github.com/w4111/scribenotes/wiki/Review]]
 
 Alpha Lu(yl3963,yl3963)
-
 1.Added clearer definitions for 2PL and strict 2PL. 
-
 2.Added pros and cons for 2PL and strict 2PL.
 [[https://github.com/w4111/scribenotes/wiki/transactions]]
-
 3.Summurised common types of trx failures.[[https://github.com/w4111/scribenotes/wiki/Recovery]]
