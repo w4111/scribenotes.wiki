@@ -165,7 +165,7 @@ The first step is already done for us! All the dependencies are already in stand
 
 The minimum cover we end up getting is the following:
 
-AB->C, C->A, BC->D, CD->B, D->E, D->G, BE->C, CG->B, CE->G
+AB->C, C->A, BC->D, D->E, D->G, BE->C, CG->B, CE->G
 
 How did we get this? 
 
