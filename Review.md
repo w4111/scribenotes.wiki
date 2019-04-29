@@ -195,22 +195,35 @@ Thus, our final closure is A->C, AD->B, BD->C, AD->C
 * R(A,B,C,D,E)
 * FDs = {A->C, B->B, C->BD, D->E}
 * Using the rules, compute F+:
+
 (1) Write all LHS:
+
 A->
+
 B->
+
 C->
+
 D->
 
 (2) Copy FDs as is:
+
 A->  C
+
 B-> B
+
 C->  CD
+
 D->    E
 
 (3) Use rules:
+
 A->AB**C**DE
+
 B-> **B**
+
 C-> B**CD**E
+
 D->   D**E**
 
 ## 3NF Decomposition
