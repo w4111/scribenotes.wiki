@@ -308,7 +308,14 @@ __Isolation__ - ensures that concurrent execution results in a system state that
   
 __Durability__ - this property states that changes made by a transaction must be permanent.  The changes must __NOT__ be due to a database failure.  This property is the responsibility of the Recovery Manager.  
 
-__*Decomoposition*__ -
+__*3NF, BCNF and Decomposition*__ -
+
+__BCNF__ –Guaranteed to minimize the amount of space that you need (redundancy free) , BUT if you have a dependency that crosses tables, will have to do a join in order to check that dependency.
+
+__3NF__ –Guaranteed to be dependency preserving because it bases its table structure after a very logical form of dependencies, BUT has the possibility of having some attributes in multiple tables (extra attributes in multiple tables) with the idea to make that dependency easier to check.
+
+Both BCNF and 3NF guarantees lossless join, but BCNF is more restrictive than 3NF. BCNF is always redundancy-free, and 3NF is always dependency preserving (but possible to containa redundant data).
+
 __Lossless Join__ –Let R be a relations schema and let F be a set of functional dependencies on R. Let R1 and R2 be a form of decomposition on R. This decomposition is a lossless-join decomposition if at least one of the following FD’s is in F+: R1 ∩ R2 -> R1, R1 ∩ R2 -> R2. In other words R1 ∩ R2 is a super key of R1 or R2, it is lossless
 
 __Dependency Preserving__ – when update is made, system should be able to check to see if the update will create an illegal relation / not satisfy the FD’s - thus should decompose so that you can do update verification without having to do joins – i.e. every dependency is in the same relation 
