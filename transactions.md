@@ -225,7 +225,6 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
                2)The lock manager grants/denies lock requests.
                * Shrinking phase: 
                The txn is allowed to only release locks that it previously acquired. It cannot acquire new locks.
-               * pros: sufficient to guarantee conflict serializability.
                * cons: subject to cascading aborts/still have "dirty reads".
  
                 
@@ -237,7 +236,7 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
           * Strict two-phase locking (Strict 2PL):
                * Growing phase: acquire locks   
                * Shrinking phase: release locks. But HOLD ON locks until commit/abort.
-               * pros:1.Does not incur cascading aborts.2.Aborted txns can be undone by just restoring original values of modified tuples.
+               * pros:1.Does not incur cascading aborts.2.Aborted txns can be undone by just restoring original values of modified tuples.3.sufficient to guarantee conflict serializability.
                * cons: May lead to deadlocks.（Solution: Detection or Prevention）
   
                * This idea is useful and can avoid cascading rollbacks and guarantees serializable schedules.
