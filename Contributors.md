@@ -31,3 +31,5 @@ Alpha Lu(yl3963,yl3963)
 
 2.Added pros and cons for 2PL and strict 2PL.
 [[https://github.com/w4111/scribenotes/wiki/transactions]]
+
+3.Summurised common types of trx failures.[[https://github.com/w4111/scribenotes/wiki/Recovery]]
