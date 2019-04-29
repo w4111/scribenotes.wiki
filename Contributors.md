@@ -20,6 +20,8 @@ Yu Han Huang (yh3093, floraxhuang)
 [[https://github.com/w4111/scribenotes/wiki/Normalization#1-closure-of-fds]]
 5. Added description to example 6.9
 [[https://github.com/w4111/scribenotes/wiki/Normalization#example-69]]
+6. Added description and typo/format to
+[[https://github.com/w4111/scribenotes/wiki/physical-design#i-units-that-well-care-about]]
 
 Siyu Tao (st3185, st3185)
 1. Corrected formatting issues on the presentation of T1 and T2 in three sections. 
