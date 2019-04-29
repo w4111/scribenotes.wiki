@@ -331,7 +331,7 @@ So why is `AB, AC, AD` considered a "good" decomposition while `AB, AC, D` is "b
 | ------ | ------ | ------ |
 | SHNAC | NO | #first check `S` -> `NA` <br/> &nbsp;&nbsp; `NA` is not in `S` and `S` is not a superkey of `SHNAC` (`S` -> `NA` not trivially satisfied) <br/> Therefore, this is not BCNF. |
 | SNA, SHC | NO | #first check `S` -> `NA` <br/> &nbsp;&nbsp; `S` is a superkey of `SNA` (`S` -> `NA` trivially satisfied) <br/> then check `H` -> `C` <br/> &nbsp;&nbsp; `H` is not superkey of SHC ( `H` -> `C` not trivially satisfied) <br/> Therefore, this is not BCNF. |
-| SNA, HC, SH | YES | #first check `S` -> `NA` <br/> &nbsp;&nbsp; `S` is a superkey of `SNA` ( `S` -> `NA` trivially satisfied) <br/> then check `H` -> `C` <br/> &nbsp;&nbsp; `H` is a superkey of HC ( `H` -> `C` trivially satisfied) <br/> All of the FDs are satisfied. Therefore, this is not BCNF. <br/> (Here, table SH is a table of keys and satisfies the trivial FD `SH` -> `SH`)|
+| SNA, HC, SH | YES | #first check `S` -> `NA` <br/> &nbsp;&nbsp; `S` is a superkey of `SNA` ( `S` -> `NA` trivially satisfied) <br/> then check `H` -> `C` <br/> &nbsp;&nbsp; `H` is a superkey of HC ( `H` -> `C` trivially satisfied) <br/> All of the FDs are satisfied. Therefore, this is BCNF. <br/> (Here, table SH is a table of keys and satisfies the trivial FD `SH` -> `SH`)|
 
 #### Example 5.3
 **Given the relation `IJKLM` and the functional dependency `IJ -> K`**
