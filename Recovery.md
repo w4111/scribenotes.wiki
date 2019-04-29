@@ -3,6 +3,28 @@
 # Purpose
 A crash could happen at any point in time, we can’t control it.
 
+## Transaction failures:
+
+### Logical Errors:
+Transaction cannot complete due to some internal error condition (e.g., integrity constraint violation).
+
+### Internal State Errors:
+DBMS must terminate an active transaction due to an error condition (e.g., deadlock).
+
+### Software Failure:
+Problem with the DBMS implementation (e.g., uncaught divide-by-zero exception).
+
+### Hardware Failure:
+1.The computer hosting the DBMS crashes (e.g., power plug gets pulled).
+2.Fail-stop Assumption: Non-volatile storage contents are assumed to not be corrupted by system crash.
+
+### STORAGE MEDIA FAILURE
+Non-Repairable Hardware Failure:
+1.A head crash or similar disk failure destroys all or part of non-volatile storage.
+
+2.Destruction is assumed to be detectable (e.g., disk controller use checksums to detect 
+failures).(No DBMS can recover from this! Database must be restored from archived version!!!)
+
 Reminder: This is the architecture of a DBMS
 ![image](https://github.com/Practical-Theorist/w4111proj1/blob/master/DBMS.png)
 
