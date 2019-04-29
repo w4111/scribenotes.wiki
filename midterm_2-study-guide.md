@@ -308,6 +308,14 @@ __Isolation__ - ensures that concurrent execution results in a system state that
   
 __Durability__ - this property states that changes made by a transaction must be permanent.  The changes must __NOT__ be due to a database failure.  This property is the responsibility of the Recovery Manager.  
 
+__*Decomoposition*__ -
+__Lossless Join__ –Let R be a relations schema and let F be a set of functional dependencies on R. Let R1 and R2 be a form of decomposition on R. This decomposition is a lossless-join decomposition if at least one of the following FD’s is in F+: R1 ∩ R2 -> R1, R1 ∩ R2 -> R2. In other words R1 ∩ R2 is a super key of R1 or R2, it is lossless
+
+__Dependency Preserving__ – when update is made, system should be able to check to see if the update will create an illegal relation / not satisfy the FD’s - thus should decompose so that you can do update verification without having to do joins – i.e. every dependency is in the same relation 
+
+__No redundancy__ – redundancy happens when both the left and right hand sides of one functional dependency appear in one relation repetitively, causing unnecessary inforamtion stored. Normalization usually solves most redundancy.
+
+
 # [[Join Problem Walkthroughs|join-problem-walkthroughs]]
 
 
