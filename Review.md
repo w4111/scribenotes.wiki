@@ -218,13 +218,13 @@ D->    E
 
 (3) Use rules:
 
-A-> AB**C**DE (by reflexive rule)
+A-> ABCDE (by reflexive rule)
 
-B->  **B**
+B->  B
 
-C->  B**CD**E
+C->  BCDE
 
-D->    D**E**
+D->    DE
 
 ## 3NF Decomposition
 
