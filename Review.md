@@ -191,6 +191,28 @@ Then, to get the nontrivial closure of F (we'll call it F+), we apply Armstrong'
 
 Thus, our final closure is A->C, AD->B, BD->C, AD->C
 
+### Another example
+* R(A,B,C,D,E)
+* FDs = {A->C, B->B, C->BD, D->E}
+* Using the rules, compute F+:
+(1) Write all LHS:
+A->
+B->
+C->
+D->
+
+(2) Copy FDs as is:
+A->  C
+B-> B
+C->  CD
+D->    E
+
+(3) Use rules:
+A->AB**C**DE
+B-> **B**
+C-> B**CD**E
+D->   D**E**
+
 ## 3NF Decomposition
 
 Consider the relation R(A, B, C, D, E), and the following functional dependencies:
