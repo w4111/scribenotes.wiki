@@ -308,7 +308,7 @@ __Isolation__ - ensures that concurrent execution results in a system state that
   
 __Durability__ - this property states that changes made by a transaction must be permanent.  The changes must __NOT__ be due to a database failure.  This property is the responsibility of the Recovery Manager.  
 
-__*3NF, BCNF and Decomposition*__ -
+__*3NF and BCNF*__
 
 __BCNF__ –Guaranteed to minimize the amount of space that you need (redundancy free) , BUT if you have a dependency that crosses tables, will have to do a join in order to check that dependency.
 
