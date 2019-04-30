@@ -1,6 +1,8 @@
 Your name (UNI and **GitHub** username)
 1. your contribution with **link to edited page sections** 
 
+**It is in your interest to make it EASY for Professor Wu to identify your CHANGES**
+
 ---
 
 Eugene Wu (ew2493, sirrice)
