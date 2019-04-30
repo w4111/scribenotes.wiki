@@ -210,16 +210,15 @@ A conflict serializable issue is not perfect, and certain issues can still arise
 
 In this situation, a first transaction’s operations depend on those of a second transaction. The second transaction commits, but the first transaction later aborts, meaning that what the second transaction committed has false information. Here is an example showing this scenario:
         * T1:`R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B)ABORT`
-        * T2: &emsp;&emsp;&emsp;&emsp;`R(A)COMMIT`
-        
-  * We see here that T1 wrote to A, then T2 read A and committed. But then T2 aborted, meaning that what T2 read is not correct! This situation can be very dangerous in practice. Imagine that you are dealing with very sensitive information, and now your user has been given incorrect data. 
+        * T2: &emsp;&emsp;&emsp;&emsp;`R(A)COMMIT`   
+        * We see here that T1 wrote to A, then T2 read A and committed. But then T2 aborted, meaning that what T2 read is not correct! This situation can be very dangerous in practice. Imagine that you are dealing with very sensitive information, and now your user has been given incorrect data. 
 
    * **Cascading Rollback**    
 
 A cascading rollback occurs when two transactions have operations that depend on each other’s output, and one transaction aborts, causing the other transaction to have to undo its operations. An example is shown below:
         * T1:`R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
         * T2: &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A)W(A)`
-    * In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right after. Although T1 only want to abort its own modification on A, T2's modification is aborted as well because T2 had not committed its modifications on A. 
+        * In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right after. Although T1 only want to abort its own modification on A, T2's modification is aborted as well because T2 had not committed its modifications on A. 
 
 * How can we prevent these two issues?
    * **Lock-based concurrency control**
