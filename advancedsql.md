@@ -320,7 +320,7 @@ SELECT salary, sum(salary) OVER (ORDER BY salary) FROM empsalary;
    5200 | 41100
    6000 | 47100
 
-Example often faced in data science questions:
+###  Example often faced in data science questions:
 
 Below is an example question which can be address by window function from leetcode.   
 I have encountered this question for several data scientist interviews and it can be addressed elegantly with window function.
