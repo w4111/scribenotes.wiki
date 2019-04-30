@@ -41,6 +41,11 @@ Fan Feng (ff2421,ff-uva)
 2. Added the definition and desirable properties of BCNF and 3NF in Midterm 2 study guide.
 [[https://github.com/w4111/scribenotes/wiki/midterm_2-study-guide]]
 
+Lehui Liu (ll3238, liulehui)
+1. add an example sql question often faced in data scientist interviews.
+using two ways: window function and  self join + subquery.
+[[https://github.com/w4111/scribenotes/wiki/advancedsql]]
+
 Tianyi Zhang (tz2390, TianyityZhang)
 1. Corrected pros for 2PL(should be for strict 2PL).
 [[https://github.com/w4111/scribenotes/wiki/transactions]]
