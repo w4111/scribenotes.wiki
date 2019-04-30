@@ -202,62 +202,54 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
          * We see a non-conflict serializable schedule where some edges connect T1 to T2 and some connect T2 to T1.
 ![](https://github.com/harrybari/w4111ScribeNotes/blob/master/newgraphcycle.PNG)
 
-# VIII.  Conflict Serializability issues
-* There are several potential problems with conflict serializability which we will discuss below:
+## VIII.  Addressing Potential Issues with Conflict Serializability
+
+A conflict serializable issue is not perfect, and certain issues can still arise. The two that we will discuss are situations where something is “Not recoverable,” and when you encounter “Cascading Rollbacks.”
+
     * **Not recoverable** 
+
+In this situation, a first transaction’s operations depend on those of a second transaction. The second transaction commits, but the first transaction later aborts, meaning that what the second transaction committed has false information. Here is an example showing this scenario:
+
          * T1:`R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B)ABORT`
          * T2:&emsp;&emsp;&emsp;&emsp;`R(A)COMMIT`
-         * In this case, T1 operates on object A but later decides to abort this modification(In reality, it might happen when T1 reads another value B and finds something wrong with B, requiring an abort on the former modification). However, before it can abort, T2 commits the modification, rendering the abort unsuccessful.
+         * We see here that T1 wrote to A, then T2 read A and committed. But then T2 aborted, meaning that what T2 read is not correct! This situation can be very dangerous in practice. Imagine that you are dealing with very sensitive information, and now your user has been given incorrect data. 
+
     * **Cascading Rollback**    
+
+A cascading rollback occurs when two transactions have operations that depend on each other’s output, and one transaction aborts, causing the other transaction to have to undo its operations. An example is shown below:
+
          * T1:`R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
          * T2:&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A)W(A)`
          * In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right after. Although T1 only want to abort its own modification on A, T2's modification is aborted as well because T2 had not committed its modifications on A. 
-* What should we do?
+
+* How can we prevent these two issues?
    * **Lock-based concurrency control**
-       * The idea is to have a shared(read) lock where both parties can perform the function and exclusive(write) lock where only one party can write on an object at a time.
-           * The original idea is not so useful in the following case:
-               * T1  `R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B) ABORT`
-               * T2 &emsp;&emsp;&emsp;&emsp;`R(A) COMMIT`
-               * The case will cause some problems, but it is allowed for this lock mechanism.
-          * Two-phase locking(2PL) :
-               * Growing phase: 
-               1)Each txn requests the locks that it needs from the DBMS’s lock manager.
-               2)The lock manager grants/denies lock requests.
-               * Shrinking phase: 
-               The txn is allowed to only release locks that it previously acquired. It cannot acquire new locks.
-               * cons: subject to cascading aborts/still have "dirty reads".
- 
-                
-           * The idea is not so useful in the following case:
-               * T1  `R(A) W(B) W(A)` &emsp; &emsp; &emsp; &emsp;`ABORT`
-               * T2  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A) W(A)`
-               * The case will cause some problems(it is unrecoverable), but it is allowed for this lock mechanism.
-         
-          * Strict two-phase locking (Strict 2PL):
-               * Growing phase: acquire locks   
-               * Shrinking phase: release locks. But HOLD ON locks until commit/abort.
-               * pros:1.Does not incur cascading aborts.2.Aborted txns can be undone by just restoring original values of modified tuples.3.sufficient to guarantee conflict serializability.
-               * cons: May lead to deadlocks.（Solution: Detection or Prevention）
-  
-               * This idea is useful and can avoid cascading rollbacks and guarantees serializable schedules.
-           * To be specific the following case is forbidden since T1 will hold the lock for W(A) before ABORT op
-               * T1  `R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
-               * T2  &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A) W(A)`
-       
-         * We need know that lock is on the record
-         * T1 &emsp;`R(A) W(A) W(A)` 
-         * T2 `W(B)` &emsp;&emsp;&emsp;`W(B) W(A) W(A)`
-         * In the example above, though there is a exclusive lock on B, it will not influence the read and write operation 
-           of A. So the example above meet the requirement of strict-2PL
-     
-       * deadlock
-         * When there is a lock on T1, T2 has to wait for T1 to commit. But if T1 also need to wait T2, then there might 
-         be a deadlock.No transaction can commit.
-       * Some more facts about locks:
+       * The idea is to have a shared (read) lock where both transactions can perform the function and exclusive (write) lock where only one party can write on an object at a time. 
+    
+          * Strict two-phase locking (Strict 2PL): 
+
+* In strict two-phase locking, we have the following two phases:
+               * Growing phase: during which locks are acquired by transactions
+               * Shrinking phase: during which the locks are released. The start of the shrinking phase for a transaction is marked by that transaction’s COMMIT/ABORT. Once this occurs, all locks are released by that transaction. 
+               
+	* pros:
+		1. Does not incur cascading rollbacks.
+		2. Aborted txns can be undone by just restoring original values of modified tuples.
+		3. Sufficient to guarantee conflict serializability.
+
+       * cons: May lead to deadlocks.（Solution: Detection or Prevention）
+             
+https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/strict2PLexample.png
+
+       * Deadlock
+         * When there is an exclusive lock on T1, T2 has to wait for T1 to commit. But if T1 also needs to wait for T2 to release the exclusive locks, then there might be a deadlock where no transaction can commit.
+
+https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/deadlock.png
+
+       * Number of locks :
            * When executing a query, the number of read locks needed should be consistent with the number of tuples/pages it actually reads. Let's take a look at an example:
                * Suppose table T contains 10 records, id is the primary key, and we want to execute the following query as a transaction: UPDATE T SET a = a + 10 WHERE id = 10. So how many tuple read locks will this transaction acquire? Because there are totally 10 records and there is no index, we have to scan through all the tuples to find the one we want. Each tuple requires a read lock, hence there should be 10 tuple read locks.
-               * Now let's take a look at a tricky case: suppose we have a primary B+ tree index(or whatever other indexes) on T(id). In this case, since it is an equal query, with the help of the index, we only need to read the exact record the index leads us to. How we follow the index to find the record has nothing to do with the number of read locks. Therefore, only 1 read lock is required.
-             
+               * Now let's take a look at a tricky case: suppose we have a primary B+ tree index (works for other index types as well) on T(id). In this case, since it is an equality query, with the help of the index, we only need to read the exact record that the index leads us to. Therefore, only 1 read lock is required. How we follow the index to find the record has nothing to do with the number of read locks.
 
 # IX.  More Notes : To get better prepared for final
 * Why do we need the conflict serializability at all?
@@ -268,8 +260,9 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
 * The image below simply explains the relationship between Serial, Serializable, and Conflict Serializable. 
 ![](https://github.com/Practical-Theorist/w4111proj1/blob/master/serial.png)   
     * There could be schedules that are Serializable but not Conflict Serializable. However, checking if a schedule is Serializable is very hard (NP-complete problem). Hence, sometimes checking if schedules are Conflict Serializable is usually the case as we do not have an efficient way to determine if a schedule is Serializable.
-![](https://github.com/jh3768/imgs/blob/master/imgs/graph.png?raw=true)
 
+
+![](https://cloud.githubusercontent.com/assets/17611263/21064322/2c2c6334-be28-11e6-8c62-79006e1d8ba7.png)
 
 * Caution! : Conflicts are *between* transactions
     * This is to keep in mind that, those 3 conflicts(RW,WR,WW) are for *between* transactions. Everyone may know that, but when in exams with complex schedules, it is easy to forget.
