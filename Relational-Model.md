@@ -257,7 +257,7 @@ Enact "Gatekeepers" on any modification statement (**INSERT**, **UPDATE**, **DEL
 
 ## General Constraints
 **Boolean expressions** are a powerful tool to define arbitrary constraints.
-Need to be careful, as these are expensive to check, as the database has no guarantee on how l
+
 ```sql
 CREATE TABLE Enrolled (
     sid int,
