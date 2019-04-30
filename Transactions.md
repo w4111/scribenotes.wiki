@@ -241,12 +241,12 @@ A cascading rollback occurs when two transactions have operations that depend on
 
       * cons: May lead to deadlocks.（Solution: Detection or Prevention）
              
-https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/strict2PLexample.png
+![]https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/strict2PLexample.png
 
       * Deadlock
          * When there is an exclusive lock on T1, T2 has to wait for T1 to commit. But if T1 also needs to wait for T2 to release the exclusive locks, then there might be a deadlock where no transaction can commit.
 
-https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/deadlock.png
+![]https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/deadlock.png
 
        * Number of locks :
            * When executing a query, the number of read locks needed should be consistent with the number of tuples/pages it actually reads. Let's take a look at an example:
