@@ -96,8 +96,8 @@ If one table is very wide, use PROJECT to narrow down the columns first (think a
 
 ## <a id="union">UNION</a>
 - A op B = Result 
-- A and B must be union-compatible (types should be compatible)
-- union remove duplicate, because we are operating on relations, which are sets
+- A and B must be union-compatible (each relation should have the same number of fields, and each corresponding field should be of the same type)
+- union will remove duplicate values, because we are operating on relations, which are sets
 
 ![](https://github.com/WillCGitHub/scribenotes/blob/master/Union2.JPG)
 
