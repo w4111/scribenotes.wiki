@@ -228,16 +228,17 @@ A cascading rollback occurs when two transactions have operations that depend on
     
        * Strict two-phase locking (Strict 2PL): 
 
-       * In strict two-phase locking, we have the following two phases:
-               * Growing phase: during which locks are acquired by transactions
-               * Shrinking phase: during which the locks are released. The start of the shrinking phase for a transaction is marked by that transaction’s COMMIT/ABORT. Once this occurs, all locks are released by that transaction. 
+  * In strict two-phase locking, we have the following two phases:
                
-	* pros:
-		1. Does not incur cascading rollbacks.
-		2. Aborted txns can be undone by just restoring original values of modified tuples.
-		3. Sufficient to guarantee conflict serializability.
+      * Growing phase: during which locks are acquired by transactions
+        * Shrinking phase: during which the locks are released. The start of the shrinking phase for a transaction is marked by that transaction’s COMMIT/ABORT. Once this occurs, all locks are released by that transaction. 
+               
+     * pros:
+	1. Does not incur cascading rollbacks.
+	2. Aborted txns can be undone by just restoring original values of modified tuples.
+	3. Sufficient to guarantee conflict serializability.
 
-       * cons: May lead to deadlocks.（Solution: Detection or Prevention）
+     * cons: May lead to deadlocks.（Solution: Detection or Prevention）
              
 https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/strict2PLexample.png
 
