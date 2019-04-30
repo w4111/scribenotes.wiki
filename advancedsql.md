@@ -320,3 +320,46 @@ SELECT salary, sum(salary) OVER (ORDER BY salary) FROM empsalary;
    5200 | 41100
    6000 | 47100
 
+Example often faced in data science questions:
+
+Below is an example question which can be address by window function from leetcode.   
+I have encountered this question for several data scientist interviews and it can be addressed elegantly with window function.
+
+Below is the link:
+https://leetcode.com/problems/department-top-three-salaries/ 
+
+Description:  
+The Employee table holds all employees. Every employee has an Id, and there is also a column for the department Id.   R(Id,Name,Salary,DepartmentId)  
+The Department table holds all departments of the company.    
+R(Id,name)  
+Write a SQL query to find employees who earn the top three salaries in each of the department. For the above tables, your SQL query should return the following rows (order of rows does not matter).
+
+Below are the two solutions:  
+
+1. Use self join and sub query 
+ 
+```
+select d.Name as Department, e1.Name as Employee, e1.Salary as Salary
+from Employee e1 join Department as d on d.Id = e1.DepartmentId
+where 3 > (
+    select count(distinct e2.Salary)
+    from Employee e2
+    where e2.Salary > e1.Salary and e1.DepartmentId = e2.DepartmentId
+)
+group by d.Name, e1.Name, e1.Salary Order by Salary DESC
+```
+
+2. using window function
+
+```
+Select Department , Employee, Salary
+    from
+        (Select 
+         d.name as Department , e.name as Employee, e.salary,
+         rank() over(partition by departmentid order by salary desc) as rank
+         from employee e
+         join department d
+         on e.departmentid = d.id
+         )a
+     where rank in (1,2,3)
+```
