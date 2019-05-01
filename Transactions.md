@@ -315,4 +315,30 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
 
         * Statement 6: The schedule exhibits the Lost Writes anomaly. (True)
         * Why: Clearly the 'W(B)' in T2 overwrites the result of 'W(B)' in T1.
- 
+
+* example 2:
+    * T1: &emsp; &emsp; `R(A)` &emsp; `W(B)`
+    * T2: `R(B) W(A)` &emsp; &emsp; &emsp; `W(B)`
+    * T3: &emsp; &emsp; &emsp; `R(A)` &emsp; &emsp; `W(B)`
+
+        * Statement 1: The schedule is serial. (False)
+        * Why: Clearly it's not.
+
+        * Statement 2: The schedule is serializable. (True)
+        * Why: It is quite tricky here. 'W(B)' in T3 overwrites the result of 'W(B)' in T2 thus the final result of variable B is assigned by T3.W(B) . Thus the order of 'W(B)' in T1 and T2 does not matter, we can switch the order of these two 'W(B)'s. Then 'W(B)' in T2 can be moved left to the third place. The order of 'W(B)' in T1 and 'R(A)' in T3 can be switched. Finally we get a serial schedule (T2 T1 T3).
+
+        * Statement 3: The schedule is conflict serializable. (False)
+        * Why: There is an arrow from 'W(A)' in T2 to 'R(A)' in T1 and another one from 'W(B)' in T1 to 'W(B)' in T2, which generates a circle.
+
+* example 3:
+    * T1: &emsp; `R(A)` &emsp; `W(B)` &emsp; &emsp; &emsp; 'R(C)'
+    * T2: `W(A)` &emsp; `R(C)` &emsp; `W(B) R(C) W(C)`
+
+        * Statement 1: The schedule exhibits the Dirty Read anomaly. (True)
+        * Why: After 'W(A)' in T2, there is a 'R(A)' in T1 afterwards. And it is the same for C.
+
+        * Statement 2: The schedule exhibits the Unrepeatable Read anomaly. (False)
+        * Why: There is pitfall here. The 'R(C)'s before 'W(C)' are all in T2, and 'R(C)' in T1 is after 'W(C)'. thus there is no unrepeatable read anomaly.
+
+        * Statement 3: The schedule exhibits the Lost Writes anomaly. (True)
+        * Why: Clearly the 'W(B)' in T2 overwrites the result of 'W(B)' in T1. 
