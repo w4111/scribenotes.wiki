@@ -297,3 +297,4 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
 * example 1:
     * T1: `R(A)` &emsp; `W(B)` &emsp; &emsp; `R(C)`
     * T2: &emsp; `W(A)` &emsp; `R(C) W(B)` &emsp; `R(C) W(C)`
+    Statement1: The schedule is serial. (False)
