@@ -397,7 +397,7 @@ for opage in outer:
   + NCARD(T) = 1000
   + ICARD(T.tid) = 100
 + Then consider join S INLJ T, suppose we need a B+ tree height of 2, how much is the lookup cost?
-+ When doing index lookup in T, we need to read the root node and one directory page, then we need 1 I/O tp read the leaf page, which will give us 10 matching records. Because NCARD(T)/ICARD(T.tid) = 10, which means we have 10 records for each distinct value. So we need 1 + 1 + 1 + 10 = 13 I/Os in total.
++ When doing index lookup in T, we need to read the root node and one directory page, then we need 1 I/O to read the leaf page, which will give us 10 matching records. Because NCARD(T)/ICARD(T.tid) = 10, which means we have 10 records for each distinct value. So we need 1 + 1 + 1 + 10 = 13 I/Os in total.
 
 ## 5.5 Recap
 <img src = "https://github.com/xz2581/project1/blob/master/9.png">
