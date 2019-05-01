@@ -476,26 +476,76 @@ Yes, but we can improve our data design abilities by understanding redundancy
 ### 1NF
 A relation is in 1NF if every attribute in that relation is singled valued attribute. In other words, if a relation contains composite or multi-valued attribute, it violates 1NF.
 
-|   sid(key)    | name           |  address  |  hobby  |   cost   |
-| ------------- |:--------------:|:---------:|:-------:|---------:|
-|       1       |       Eugene   | amsterdam |  trucks |  $$      |
-|       1       |       Eugene   | amsterdam |  cheese |  $       |
-|       2       |       Bob      |   40th    |  paint  |  $$$     |
-|       2       |       Bob      |   40th    |  cheese |  $       |
-|       4       |      Shaq      |  florida  |swimming |  $       |
-
 e.g.
 
-|   sid(key)    | number         |
-| ------------- |:--------------:|
-|       1       |       2,3      |
+|   sid(key)    | name           |  number   | 
+| ------------- |:--------------:|:---------:|
+|       1       |       Eugene   | 112, 113  |
 
-to 1NF:
+not in 1NF.
 
-|   sid(key)    | number         |
-| ------------- |:--------------:|
-|       1       |       2        |
-|       1       |       3        |
+
+### 2NF
+Non-prime Attribute: attributes which are not part of any candidate key
+
+Partial Dependency: if proper subset of candidate key determines non-prime attribute, it is called partial dependency.
+
+A relation is in 2NF iff it has no partial dependency.
+
+e.g. 
+
+|   student_no  | course_no      |course_name| 
+| ------------- |:--------------:|:---------:|
+|       1       |       W4111    | Database  |
+|       2       |       W4753    | ML        |
+|       1       |       W4753    | ML        |
+
+FD set: {course_no->course_name} <br/>
+Candidate Key: {student_no, course_no}
+
+In FD course_no->course_name, course_no (proper subset of candidate key) is determining course_name (non-prime attribute). Hence, it is partial dependency and relation is not in second normal form.
+
+To convert it to 2NF, we will decompose the relation as :
+
+student_course (student_no, course_no) <br/>
+course (course_no, course_name)
+
+Comments: This decomposition will be lossless join decomposition as well as dependency preserving.
+
+
+### 4NF
+Multivalued Dependency: A multivalued dependency on R, X ->->Y , says that if two tuples of R agree on all the attributes of X, then their components in Y may be swapped, and the result will be two tuples that are also in the relation, i.e., for each value of X, the values of Y are independent of the values of R-X-Y.
+
+e.g. Consider a bike manufacture company, which produces two colors (Black and white) in each model every year:
+
+|   bike_model  | year           |color      | 
+| ------------- |:--------------:|:---------:|
+|       K1001   |       2017     | Black     |
+|       K1001   |       2017     | Red       |
+|       K1002   |       2018     | Black     |
+|       K1002   |       2018     | Red       |
+|       K1003   |       2019     | Black     |
+|       K1003   |       2019     | Red       |
+
+Here columns year and color are independent of each other and dependent on bike_model. In this case these two columns are said to be multivalued dependent on bike_model. These dependencies can be represented like this: <br/>
+bike_model ->-> year, bike_model ->-> color
+
+A relation R is in 4NF if and only if the following conditions are satisfied:<br/>
+1. It should be in the Boyce-Codd Normal Form (BCNF).<br/>
+2. The table should not have any Multivalued Dependency.
+
+
+### 5NF
+Join Dependency: Join decomposition is a further generalization of Multivalued Dependencies. If the join of R1 and R2 over C is equal to relation R then we can say that a join dependency exists, where R1 and R2 are the decomposition R1(A, B, C) and R2(C, D) of a given relations R (A, B, C, D).
+
+A relation R is in 5NF if and only if it satisfies following conditions:<br/>
+1. R should be already in 4NF. <br/>
+2. It cannot be further non loss decomposed. (join dependency) 
+
+
+### Others?
+Remain to be discovered or created by you!
+
 
 # VI. Formalization of Normal Forms
 ## 1. Closure of FDs
