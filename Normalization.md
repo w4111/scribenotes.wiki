@@ -516,7 +516,7 @@ Comments: This decomposition will be lossless join decomposition as well as depe
 ### 4NF
 Multivalued Dependency: A multivalued dependency on R, X ->->Y , says that if two tuples of R agree on all the attributes of X, then their components in Y may be swapped, and the result will be two tuples that are also in the relation, i.e., for each value of X, the values of Y are independent of the values of R-X-Y.
 
-e.g. Consider a bike manufacture company, which produces two colors (Black and white) in each model every year:
+e.g. Consider a bike manufacture company, which produces two colors (Black and Red) in each model every year:
 
 |   bike_model  | year           |color      | 
 | ------------- |:--------------:|:---------:|
@@ -531,8 +531,8 @@ Here columns year and color are independent of each other and dependent on bike_
 bike_model ->-> year, bike_model ->-> color
 
 A relation R is in 4NF if and only if the following conditions are satisfied:<br/>
-1. It should be in the Boyce-Codd Normal Form (BCNF).<br/>
-2. The table should not have any Multivalued Dependency.
+1. R should be in the Boyce-Codd Normal Form (BCNF).<br/>
+2. It should not have any Multivalued Dependency.
 
 
 ### 5NF
