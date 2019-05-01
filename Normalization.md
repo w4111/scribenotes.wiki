@@ -471,6 +471,22 @@ I thought we were trying to get rid of redundancies?
 
 Yes, but we can improve our data design abilities by understanding redundancy 
 
+## 3. After learning 3NF, where did 1,2,4,5,6,7,8,9NF go? (not in test)
+
+### 1NF
+A relation is in 1NF if every attribute in that relation is singled valued attribute. In other words, if a relation contains composite or multi-valued attribute, it violates 1NF.
+
+e.g.
+| id | number |
+| ------ | ------ |
+| 1 | 2,3 |
+
+to 1NF:
+| id | number |
+| ------ | ------ |
+| 1 | 2 |
+| 1 | 3 |
+
 # VI. Formalization of Normal Forms
 ## 1. Closure of FDs
 Let's start with an example: 
