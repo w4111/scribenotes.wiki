@@ -118,6 +118,35 @@ SELECT name, count
 FROM Boats AS B, RedBoats AS RB
 WHERE B.bid = RB.bid AND count < 2
 ```
+### Recursive With
+The With query also allows us special kind of functions. We can call the function recursively to update or insert in the table. Recursion is a function that calls itself to perform an operation. With recursion we should always be careful and provide a termination condition. For example 
+``` sql
+WITH RECURSIVE t(n) as (
+Values(1)
+UNION
+select n+1 from t
+)
+select sum(n) from t;
+```
+The above query will not work since there is no termination condition. We see that the function is called for every n+1 and will never stop. The correct query would be 
+``` sql
+WITH RECURSIVE t(n) as (
+Values(1)
+UNION
+select n+1 from t where n < 10
+)
+select sum(n) from t;
+```
+Similary we can have the Fibonacci Series through a Recursive With 
+``` sql
+WITH RECURSIVE fib(n,m) as (
+Values(0,1)
+UNION ALL
+select m, n+m from fib where n < 50
+)
+select n from fib where n < 50;
+```
+Recursive With is quite powerful and allows us to write lots of complicated functions and loops
 
 # View
 - **Views** define tables that can be saved, as well as accessed by other people 
