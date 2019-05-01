@@ -146,7 +146,7 @@ select m, n+m from fib where n < 50
 )
 select n from fib where n < 50;
 ```
-Recursive With is quite powerful and allows us to write lots of complicated functions and loops
+Recursive With is quite powerful and allows us to write lots of complicated functions and loops. Expert SQL Users can write recursive with to populate the Breadth First Search(BFS) Tables. 
 
 # View
 - **Views** define tables that can be saved, as well as accessed by other people 
