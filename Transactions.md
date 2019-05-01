@@ -317,9 +317,9 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
         * Why: Clearly the 'W(B)' in T2 overwrites the result of 'W(B)' in T1.
 
 * example 2:
-    * T1: &emsp; &emsp; `R(A)` &emsp; `W(B)`
+    * T1: &emsp; &emsp; &emsp; `R(A)` &emsp; `W(B)`
     * T2: `R(B) W(A)` &emsp; &emsp; &emsp; `W(B)`
-    * T3: &emsp; &emsp; &emsp; `R(A)` &emsp; &emsp; `W(B)`
+    * T3: &emsp; &emsp; &emsp; &emsp; `R(A)` &emsp; &emsp; `W(B)`
 
         * Statement 1: The schedule is serial. (False)
         * Why: Clearly it's not.
@@ -331,8 +331,8 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
         * Why: There is an arrow from 'W(A)' in T2 to 'R(A)' in T1 and another one from 'W(B)' in T1 to 'W(B)' in T2, which generates a circle.
 
 * example 3:
-    * T1: &emsp; `R(A)` &emsp; `W(B)` &emsp; &emsp; &emsp; 'R(C)'
-    * T2: `W(A)` &emsp; `R(C)` &emsp; `W(B) R(C) W(C)`
+    * T1: &emsp; `R(A)` &emsp;  &emsp; `W(B)` &emsp; &emsp; &emsp; `R(C)`
+    * T2: `W(A)` &emsp; `R(C)` &emsp;  &emsp; `W(B) R(C) W(C)`
 
         * Statement 1: The schedule exhibits the Dirty Read anomaly. (True)
         * Why: After 'W(A)' in T2, there is a 'R(A)' in T1 afterwards. And it is the same for C.
