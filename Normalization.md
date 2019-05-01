@@ -483,6 +483,7 @@ A relation is in 1NF if every attribute in that relation is singled valued attri
 |       2       |       Bob      |   40th    |  paint  |  $$$     |
 |       2       |       Bob      |   40th    |  cheese |  $       |
 |       4       |      Shaq      |  florida  |swimming |  $       |
+
 e.g.
 
 |   sid(key)    | number         |
@@ -490,7 +491,8 @@ e.g.
 |       1       |       2,3      |
 
 to 1NF:
-|   sid(key)    | name           |
+
+|   sid(key)    | number         |
 | ------------- |:--------------:|
 |       1       |       2        |
 |       1       |       3        |
