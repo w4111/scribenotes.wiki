@@ -169,6 +169,14 @@ Why do we need concurrency? Serial schedules may preserve correctness and ACID g
     * That is to say: if transactions are just reading, then there are no anomalies
     * This also suggests that tracking writes may help us prevent anomalies
 
+* How to judge if a schedule is serializable?
+    * By switching orders to find an equivalent serial schedule
+    * For operations on different variables: can switch
+    * For operations on the same variable:
+        * RW, WR: cannot switch
+        * RR: can switch
+        * WW: tricky here! cannot switch between two transactions. But when there are three transactions all operating W(A) and W(A) happens last in T3, W(A) in T1 and T2 can be switched order. The logic here is the result of W(A) in T1 or T2 will be overwritten by W(A) in T3, thus the order of W(A) in T1 and T2 does not matter. 
+
 # VII. Conflict Serializability
 * Definition: For any conflicting operations O1 of T1, O2 of T2, O1 always before O2 in the schedule or O2 always before O1 in the schedule. For example:
     * **There are two Ts**
