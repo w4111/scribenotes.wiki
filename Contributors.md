@@ -56,7 +56,7 @@ Tianyi Zhang (tz2390, TianyityZhang)
 Zichen Pan (zp2197, Peter-Pan-001)
 1. Add detailed contents about 1NF, 2NF, 4NF and 5NF.<br/>
 [[https://github.com/w4111/scribenotes/wiki/Normalization]]
-2. Add how to judge if a schedule is serializable in the Serializable part.<br/>
+2. Add how to judge if a schedule is serializable in the end of Serializable Schedules part.<br/>
 [[https://github.com/w4111/scribenotes/wiki/transactions]]
 3. Add three examples of overall re-cap of transaction with detailed explanation in the end.<br/>
 [[https://github.com/w4111/scribenotes/wiki/transactions]]
