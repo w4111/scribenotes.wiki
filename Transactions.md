@@ -297,16 +297,22 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
 * example 1:
     * T1: `R(A)` &emsp; `W(B)` &emsp; &emsp; `R(C)`
     * T2: &emsp; `W(A)` &emsp; `R(C) W(B)` &emsp; `R(C) W(C)`
+
         * Statement 1: The schedule is serial. (False)
         * Why: The schedule is serial only if each transaction in the schedule is executed one by one without concurrency and interleaving. Clearly it's not the case.
+
         * Statement 2: The schedule is serializable. (True)
         * Why: There are no convenient methods to judge if it is serializable, just try to switch orders to see if we can get the same result as a serial schedule. First, we observe variable A. We notice that 'W(A)' in T2 is after 'R(A)' in T1, which cannot be switched order. Thus the only serial schedule chance we get that can be the same with this schedule is (T1 T2). Then we observe B. 'W(B)' in T1 could be moved left to the second place because it is originally executed before 'W(B)' in T2. For similar reasons 'R(C)' in T1 could be moved left to the third place that happens. Thus we get a serial schedule (T1 T2) which means the schedule is a serializable one.
+
         * Statement 3: The schedule is conflict serializable. (True)
         * Why: There is a convenient method to judge conflict serializable. We put an arrow between all the conflict operations from happening before to after. And then we treat each transaction as a unit to detect if there is a circle (if an arrow is pointed to T1 from T2 and another one from T1 to T2, then there is a circle). If  so, then the schedule is not conflict serializable. In this case, 'R(A)' in T1 points to 'W(A)' in T2, 'W(B)' in T1 points to 'W(B)' in T2, 'R(C)' in T1 points to 'W(C)' in T2. Thus all the arrows are from T1 to T2, which means it is conflict serializable.
+
         * Statement 4: The schedule exhibits the Dirty Read anomaly. (False)
         * Why: After 'W(A)' in T2, there is no 'R(A)' in T1 afterwards. And it is exactly the same for variable B and C. 
+
         * Statement 5: The schedule exhibits the Unrepeatable Read anomaly. (True)
         * Why: The 'R(A)' in T1 is unrepeatable considering the 'W(A)' in T2 afterwards. And the same for 'R(C)' in T1 and 'W(C)' in T2.
+
         * Statement 6: The schedule exhibits the Lost Writes anomaly. (True)
         * Why: Clearly the 'W(B)' in T2 overwrites the result of 'W(B)' in T1.
  
