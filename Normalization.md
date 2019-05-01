@@ -453,6 +453,8 @@ This new condition is NOT trivial, as this key is minimal, not a superkey. This 
 
 Tradeoff is that a relation in 3NF form does retain some redundancies. 
 
+Since we have relaxed the condition and added an extra OR condition, we can note that a relation in BCNF Form will always be in the 3rd Normal Form but the coverse will not be true
+
 #### Example 5.6
 Schema: SBDC
 SBD -> C,S -> C is not in 3NF;
