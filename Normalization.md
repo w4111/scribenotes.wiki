@@ -476,16 +476,24 @@ Yes, but we can improve our data design abilities by understanding redundancy
 ### 1NF
 A relation is in 1NF if every attribute in that relation is singled valued attribute. In other words, if a relation contains composite or multi-valued attribute, it violates 1NF.
 
+|   sid(key)    | name           |  address  |  hobby  |   cost   |
+| ------------- |:--------------:|:---------:|:-------:|---------:|
+|       1       |       Eugene   | amsterdam |  trucks |  $$      |
+|       1       |       Eugene   | amsterdam |  cheese |  $       |
+|       2       |       Bob      |   40th    |  paint  |  $$$     |
+|       2       |       Bob      |   40th    |  cheese |  $       |
+|       4       |      Shaq      |  florida  |swimming |  $       |
 e.g.
-| id | number |
-| ------ | ------ |
-| 1 | 2,3 |
+
+|   sid(key)    | number         |
+| ------------- |:--------------:|
+|       1       |       2,3      |
 
 to 1NF:
-| id | number |
-| ------ | ------ |
-| 1 | 2 |
-| 1 | 3 |
+|   sid(key)    | name           |
+| ------------- |:--------------:|
+|       1       |       2        |
+|       1       |       3        |
 
 # VI. Formalization of Normal Forms
 ## 1. Closure of FDs
