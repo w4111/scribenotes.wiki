@@ -292,3 +292,8 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
         * T2 wrote A, and T2 reads it again. No other transaction corrupted A in the meantime. So it's not dirty.
             * T1: `w(A)`&emsp;&emsp;
             * T2: &emsp;&emsp;`w(A) r(A)`
+
+# X. Examples For Overall Re-cap
+* example 1:
+    * T1: `R(A)`&emsp;`W(B)`&emsp;&emsp;`R(C)`
+    * T2: &emsp;`W(A)`&emsp;`R(C)``W(B)`&emsp;`R(C)``W(C)`
