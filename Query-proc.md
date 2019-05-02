@@ -23,6 +23,13 @@
 +    Join ordering
 
 # II. Access Path
++ Access Path: Access Path refers to the path chosen by the system to retrieve data after a structured query language (SQL) request is executed. A query may request at least one variable to be filled up with one value or more. In plain English, it is through what steps the database access and returns the target tuples. Typically, the database goes through a sequential scan if there is no index built for the target field. However, if the target tuples are from a field that has been indexed, the database can choose to use its index to quickly look up the matching conditions, therefore reduce the cost. This is why it's essential for us to understand the types of indexing, ie: primary, secondary, hash, trees.
+
++ In this class, we covered three access paths database can choose from:
+  * Sequential scan 
+  * Hash Index 
+  * Tree index 
+
 #### 2.1 Example
 <img src = "https://github.com/amanda132/W4111Notes/blob/master/Screen%20Shot%202018-12-05%20at%201.08.14%20AM.png?raw=true" width = "300">
 
@@ -32,34 +39,37 @@
   * read and project a
   * Cost: B + M + M
 
-- Pipelined exec (page at a time): Read a page from offers and pass to selection. As selection looks for tuples in the page that satisfy the predicate, can read the next page from offers. Similarly, pass valid pages to projection, and as projection returns value of projected attributes, selection can look for tuples in the page that satisfy the predicate.
-  * read first page of R 
-  * pass to σ filter $a > 10$ and pass to $\pi$ 
+- Original / No pipelining: The above example reads all pages in R first, costing B pages. It then evaluates the condition a>10, which yields M pages. It costs another M pages when it projects it and writes it out. 
+
+- Pipelined exec (1 page at a time): Pipelining is a process where the database executes a few operations simultaneously when it reads a page. Operations we CAN pipeline are: selection, projection, some join - ask prof. Wu for more info. We cannot pipeline sorting or any aggregations. So the above example can be optimized with pipelining as follows: 
+  * read the first page of R 
+  * pass to σ filter $a > 10$ and pass to $\pi$
   * project a (all operators run concurrently) 
   * Cost: B
-  * Pipelining is usually cheaper than naive execution, because temporary relations are not generated and stored on disk. However, it is not always possible. For example, sorting, as each page needs to be compared to the rest unsorted pages.
+  * Pipelining is usually cheaper than naive execution because temporary relations are not generated and stored on disk. However, keep in mind that it is not always possible. 
+
 - (if R is indexed) Hash index
-  * Not appropriate
+  * Not appropriate because $a > 10$ is a range. Since hash index will still have to search/scan through the qualifying leaf pages, it is not optimal. 
 - (if R is indexed) B+Tree index
   * use a>10 to find initial data page 
   * scan leaf data pages
-  * Cost: $\log_F B + M$.
+  * Cost: $ \log_F B + M $.
 <img src = "https://github.com/vtj2105/project1/blob/master/4.png" width = "300">
 
 ## 2.1 Push vs Pull?
 - Push: 
    * Operators are input-driven
-   * As operator gets data, push it to parent operator.
+   * As operator gets data, push it to parent operator
    * Vectorization batched computation
 - Pull: 
-   * The root operator is likely the cursor
+   * The root operator is likely the cursor, which avoids sending results to the client until requested
    * Operators are demand-driven
-   * Do not do anything until parent operator asks for the next data.
-   * Pipelining
+   * Do not do anything until the parent operator asks for the next data
+   * Easy for Pipelining
 
 ## 2.2 Sequential Scan vs Index Scan vs Bitmap Scan in PostgreSQL
 - Sequential Scan:
-   * If you select a LOT of data from a table, PostgreSQL will use sequential scan
+   * If you select a LOT of data from a table, PostgreSQL will use a sequential scan
    * If the SELECT returns more than approximately 5-10% of all rows in the table, a sequential scan is much faster than an index scan
 - Index Scan:
    * When only a small number of rows are selected, PostgreSQL directly ask the index
@@ -68,21 +78,23 @@
    * If we read too much for an index scan to be efficient and too little for a sequential scan, PostgreSQL will use Bitmap Scan
 
 ## 2.3 How to pick Access paths?
-Access Path refers to the path chosen by the system to retrieve data after a structured query language (SQL) request is executed. A query may request at least one variable to be filled up with one value or more.
+The effectiveness of an access path is evaluated by the cost of pages accessed. Picking the best access path is art plus magic. Jokes aside, the art here is understanding the cost of each step, ie, the cost of each operation, the magic is to keep a clear head about why. (Last but not least, especially in the hw and exams, pay attention to details and avoid silly mistakes.) 
+
+To calculate the page cost, we need to be very comfortable with the costs of the different indexings, by "comfortable" aka engraving the costs into your brain. We then need to find the right selectivity. Let's take a look.
 
 ### 2.2.1 Index + matching condition
-+    Sequential Scan: doesn't accept the condition.
-+    Hash Index Search: accepts conjunction of equality conditions on all search keys.
-+    Tree Index Search: accepts conjunction of terms of prefix of search keys. For example, given search keys `<name, 
++    Sequential Scan: Sequential scan doesn't accept any condition.
++    Hash Index Search: accepts conjunction of **equality** conditions on all search keys. We need to address all keys if it's a composite key. For example, given search keys `<name, 
+ birthdate>` we must use `<name, birthdate>`, either `<name>` or `<birthday>` will not work. 
++    Tree Index Search: accepts conjunction of terms of a prefix of search keys. For example, given search keys `<name, 
  birthdate, age, school>` we can use `<name, birthdate>` or `<name>` but not `<age, school>` since it's not a prefix of keys.
-
 
 Based on whether there is a "filter" operator directly above the scan operator, we can decide whether or not we want to use indices.
 
 ### 2.2.2 Selectivity
 +    Ratio of # outputs satisfying predicates vs # inputs
 +    Assume attribute selectivity is independent
-+    If attributes are primary keys, you know exactly one matches it, and the number of value equals to cardinality.
++    If the target attributes are primary keys, the selectivity is 1/(primary key cardinality) because there is only one value to match. 
 
 #### Example 2.2
 Let: a=1 has 0.1 selectivity, and b>3 has 0.6 selectivity. The selectivity of a=1 & b>3 is 0.1* 0.6 = 0.06.
@@ -95,10 +107,17 @@ Let: a=1 has 0.1 selectivity, and b>3 has 0.6 selectivity. The selectivity of a=
     + selectivity(A = 1) = 1 / 100 = 0.01
   + Ex3. A has 100 values, B has 10 values and C has 1 values:
     + selectivity(A = 1 and B = 1 and C = 1) = 1 / (100 * 10 * 1) = 0.001
-  + Ex4. The range of A is [0, 50):
-    + selectivity(A < 5) = 5 / 50 = 0.1
-  + Ex5. A has 100 values, B has 10 values:
-    + selectivity(A join B) = 1 / max(A, B) = 1 / max(100, 10) = 0.01
+  + Ex4. The range of A is [1, 51):
+    + selectivity (A < val) = (min(A) - val)/(max(A) - min(A))
+     = (A < 5) =  5 / 50 = 0.1 
+  + Ex5. The range of A is [1, 51):
+    + selectivity (A > val) = (max(A) - val)/(max(A) - min(A))
+     = (A > 5) =  45 / 50 = 0.9 
+  + Ex6. A has 100 values, B has 10 values:
+    + selectivity(A join B) = 1 / max(Card_A, Card_B) = 1 / max(100, 10) = 0.01
+  + Ex7. A has 100 values, B has 10 values, A reference B as foreign key:
+    then we know that there are only 10 distinct values for the 100 records in A
+    + selectivity(A join B) = 1/Card_B = 1/10 
 
 ### 2.2.3 System Catalog Keeps Statistics
 + The statistics info is kept as another table in most databases,
@@ -117,7 +136,7 @@ database today has much more complicated statistics information.
 ### Condition 1: Data is not indexed.
 B: number of pages; M: number of pages matched in WHERE clause; Example query: SELECT a FROM R WHERE a>10
 +    Execution Types:
-     +    Naive execution: Following query steps and only pass data to next level if it is completely processed in one level. Cost can be up to B+M+M given a where clause.
+     +    Naive execution: Following query steps and only pass data to next level if it is completely processed in one level. The cost can be up to B+M+M given a where clause.
      +    Pipelining. evaluate several operations simultaneously, and pass the result on to the next operation. Cost: B.
 +    Comparison:
      +    Pipelining is usually cheaper than naive execution, because temporary relations are not generated and stored on disk.
