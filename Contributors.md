@@ -6,6 +6,14 @@ Your name (UNI and **GitHub** username)
 Eugene Wu (ew2493, sirrice)
 1. Created first entry in [[contributor's page | Contributors]].   [Link to commit differences](https://github.com/w4111/scribenotes/wiki/Contributors/_compare/a510259b3d2fc0c2d0efbd6eb95933b2afff9521...44e9eb05a5103845d5b60fd64b6ccbb044084c70).  Click of "yyy revisions" under the page title.
 
+Addison Li(yl3870, addyying)
+[Query Processing]
+https://github.com/w4111/scribenotes/wiki/Query-proc
++ Explained Access Path at part II
++ Added explanation at example 2.1
++ Added 2.3, 2.2.1
++ Added more examples on 2.3
+
 Akshat Mittal (am5022, aksmit94)
 
 [Link to commit differences](https://github.com/w4111/scribenotes/wiki/Recovery/_compare/c8ae8fec64de7c1b1c30651404b8329d7d8be73e...f1b70c6935be53bf99f3f0e68f2638e029d1a996)
