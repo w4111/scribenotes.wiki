@@ -72,6 +72,8 @@ Fan Feng (ff2421,ff-uva)
 [[https://github.com/w4111/scribenotes/wiki/Review]]
 2. Added the definition and desirable properties of BCNF and 3NF in Midterm 2 study guide.
 [[https://github.com/w4111/scribenotes/wiki/midterm_2-study-guide]]
+3. Added 2 examples of ER modeling in ER Models.
+[[https://github.com/w4111/scribenotes/wiki/Entity-Relationship-Modeling]]
 
 Lehui Liu (ll3238, liulehui)
 1. add an example sql question often faced in data scientist interviews.
