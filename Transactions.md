@@ -248,10 +248,13 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
 	      2. Aborted txns can be undone by just restoring original values of modified tuples.
 	      3. Sufficient to guarantee conflict serializability.
 
-      * cons: May lead to deadlocks.（Solution: Detection or Prevention）            
+      * cons: May lead to deadlocks.（Solution: Detection or Prevention）   
+         
       * Deadlock
          * When there is an exclusive lock on T1, T2 has to wait for T1 to commit. But if T1 also needs to wait for T2 to release the exclusive locks, then there might be a deadlock where no transaction can commit.
+
 ![](https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/deadlockstrict2PL.png)
+
       * Number of locks :
            * When executing a query, the number of read locks needed should be consistent with the number of tuples/pages it actually reads. Let's take a look at an example:
                * Suppose table T contains 10 records, id is the primary key, and we want to execute the following query as a transaction: UPDATE T SET a = a + 10 WHERE id = 10. So how many tuple read locks will this transaction acquire? Because there are totally 10 records and there is no index, we have to scan through all the tuples to find the one we want. Each tuple requires a read lock, hence there should be 10 tuple read locks.
