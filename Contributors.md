@@ -16,9 +16,10 @@ Addison Li(yl3870, addyying)
 5. Added more examples on 2.3 [Example 2.3](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23)
 6. Modified bullet points to coherent short paragraphs for easy understanding 
 
-Litchi Yang (ly2465, litchiyang1225)
+Litchi Yang (ly2465, litchiyang1225/litchiyang)
 
-Added section 4.2.5 [Detailed Disk IO Estimation Using Index] in physical design **https://github.com/w4111/scribenotes/wiki/physical-design#425-detailed-disk-io-estimation-using-index**
+1. Added section 4.2.5 [Detailed Disk IO Estimation Using Index] in physical design **https://github.com/w4111/scribenotes/wiki/physical-design#425-detailed-disk-io-estimation-using-index**.
+1. Added explanation on V.The join The**https://github.com/w4111/scribenotes/wiki/physical-design#425-detailed-disk-io-estimation-using-index**.
 
 Akshat Mittal (am5022, aksmit94)
 
