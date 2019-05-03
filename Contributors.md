@@ -36,6 +36,10 @@ Antonia Lovjer (al3273, AntoniaLovjer)
 [[https://github.com/w4111/scribenotes/wiki/Relational-Algebra | Antonia Lovjer]]
 2. Reworked the section on Strict 2PL, clarifying definitions and adding visualizations. 
 [[https://github.com/w4111/scribenotes/wiki/Transactions]]
+3. Edited the relational algebra definition of union compatible. 
+[[https://github.com/w4111/scribenotes/wiki/Relational-Algebra]]
+4. Corrected typos and grammar in section on check constraints.
+[[https://github.com/w4111/scribenotes/wiki/Relational-Model]]
 
 Yu Han Huang (yh3093, floraxhuang)
 1. Edited the reasons for relations to be BCNF or not in Example 5.1. 5.2, 5.3
