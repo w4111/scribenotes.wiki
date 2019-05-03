@@ -74,6 +74,8 @@ Fan Feng (ff2421,ff-uva)
 [[https://github.com/w4111/scribenotes/wiki/midterm_2-study-guide]]
 3. Added 2 examples of ER modeling in ER Models.
 [[https://github.com/w4111/scribenotes/wiki/Entity-Relationship-Modeling]]
+4. Added an alternative way to perform division in SQL: using COUNT and gave an example in Relation Algebra.
+[[https://github.com/w4111/scribenotes/wiki/Relational-Algebra]]
 
 Lehui Liu (ll3238, liulehui)
 1. add an example sql question often faced in data scientist interviews.
