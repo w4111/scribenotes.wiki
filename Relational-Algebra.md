@@ -278,14 +278,17 @@ This query can be explained from the *innermost* loop to the *outermost* loop -
 ### Aside: Another way of express division in SQL (using COUNT)
 First look at an example:
 (B=Boats table; S=Sailors table; R=Reserves table)
-SELECT sname FROM S -- 1
-* WHERE NOT EXISTS (SELECT bid from B -- 2
-*  WHERE NOT EXISTS (SELECT R.bid FROM R -- 3
-*   WHERE R.bid = B.bid AND R.sid = S.sid))
 
-*-- 1: Want the names of all the Sailors…
-*-- 2: For which there is NOT a boat…
-*-- 3: That they DO NOT have a reservation with.
+```
+SELECT sname FROM S -- 1
+ WHERE NOT EXISTS (SELECT bid from B -- 2
+  WHERE NOT EXISTS (SELECT R.bid FROM R -- 3
+   WHERE R.bid = B.bid AND R.sid = S.sid))
+```
+
+* -- 1: Want the names of all the Sailors…
+* -- 2: For which there is NOT a boat…
+* -- 3: That they DO NOT have a reservation with.
 
 Here we use Double Negation method:
  Pick a Sailor
