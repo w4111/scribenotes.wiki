@@ -243,11 +243,9 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
 ![](https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/strict2PLexample.png)
                
        * pros:
-
 	      1. Does not incur cascading rollbacks.
 	      2. Aborted txns can be undone by just restoring original values of modified tuples.
 	      3. Sufficient to guarantee conflict serializability.
-
       * cons: May lead to deadlocks.（Solution: Detection or Prevention）   
          
       * Deadlock
