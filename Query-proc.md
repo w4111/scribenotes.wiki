@@ -311,6 +311,8 @@ costs.
 						
 - Best join implementation depends on the query, the data, the indices, hardware, etc
 
+- For the following estimation, we made the assumption that memory can only store two pages. If memory is large, then the disk cost for any join would be M+N.
+
 
 ## 5.1 Nested Loops Join
 ```		 	 	 		
