@@ -215,7 +215,7 @@ We need to know the kind of guarantees we need to make things work.
 
 * Importance of Logs
 
-* Understand Write Ahead Logging, what is provides and how
+* Understand Write Ahead Logging, what it provides and how
 
 * ARIES Recovery Algorithm and its steps
 
