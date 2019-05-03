@@ -9,12 +9,12 @@ Eugene Wu (ew2493, sirrice)
 Addison Li(yl3870, addyying)
 
 [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc)
-+ Explained Access Path at part II [How to pick access path](https://github.com/w4111/scribenotes/wiki/Query-proc#23-how-to-pick-access-paths)
-+ Added explanation at example 2.1 [example 2.1](https://github.com/w4111/scribenotes/wiki/Query-proc#21-example)
-+ Added Example 2.3 [example-23](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23) 
-+ Added 2.2.1 [Index + matching condition](https://github.com/w4111/scribenotes/wiki/Query-proc#221-index--matching-condition)
-+ Added more examples on 2.3 [Example 2.3](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23)
-+ Modified bullet points to coherent short paragraphs for easy understanding 
+1. Explained Access Path at part II [How to pick access path](https://github.com/w4111/scribenotes/wiki/Query-proc#23-how-to-pick-access-paths)
+2. Added explanation at example 2.1 [example 2.1](https://github.com/w4111/scribenotes/wiki/Query-proc#21-example)
+3. Added Example 2.3 [example-23](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23) 
+4. Added 2.2.1 [Index + matching condition](https://github.com/w4111/scribenotes/wiki/Query-proc#221-index--matching-condition)
+5. Added more examples on 2.3 [Example 2.3](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23)
+6. Modified bullet points to coherent short paragraphs for easy understanding 
 
 Litchi Yang (ly2465, litchiyang1225)
 Added section 4.2.5 [Detailed Disk IO Estimation Using Index] in physical design https://github.com/w4111/scribenotes/wiki/physical-design
