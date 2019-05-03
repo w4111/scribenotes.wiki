@@ -6,6 +6,17 @@ Your name (UNI and **GitHub** username)
 Eugene Wu (ew2493, sirrice)
 1. Created first entry in [[contributor's page | Contributors]].   [Link to commit differences](https://github.com/w4111/scribenotes/wiki/Contributors/_compare/a510259b3d2fc0c2d0efbd6eb95933b2afff9521...44e9eb05a5103845d5b60fd64b6ccbb044084c70).  Click of "yyy revisions" under the page title.
 
+Akshat Mittal (am5022, aksmit94)
+
+[Link to commit differences](https://github.com/w4111/scribenotes/wiki/Recovery/_compare/c8ae8fec64de7c1b1c30651404b8329d7d8be73e...f1b70c6935be53bf99f3f0e68f2638e029d1a996)
+
+1. Added section [Motivation](https://github.com/w4111/scribenotes/wiki/Recovery#motivation) in Recovery module
+2. Reformulated Durability and Atomicity and added section [Recovery and ACID Properties](https://github.com/w4111/scribenotes/wiki/Recovery#recovery-and-acid-properties) in Recovery module
+3. Restructured, added content and fixed typos for [Logs](https://github.com/w4111/scribenotes/wiki/Recovery#logs) in Recovery module
+4. Added section [Takeaways](https://github.com/w4111/scribenotes/wiki/Recovery#takeaways) in Recovery module
+5. Added content in [Summary](https://github.com/w4111/scribenotes/wiki/Recovery#summary) in Recovery module
+6. Miscellaneous grammar and typo fixes and improved phrasing where required in Recovery module 
+
 Antonia Lovjer (al3273, AntoniaLovjer)
 1. Edited the description of equi-join/theta-join in [[https://github.com/w4111/scribenotes/wiki/Relational-Algebra | Antonia Lovjer]]
 
