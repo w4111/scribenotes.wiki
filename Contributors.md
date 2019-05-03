@@ -17,7 +17,8 @@ Addison Li(yl3870, addyying)
 6. Modified bullet points to coherent short paragraphs for easy understanding 
 
 Litchi Yang (ly2465, litchiyang1225)
-Added section 4.2.5 [Detailed Disk IO Estimation Using Index] in physical design https://github.com/w4111/scribenotes/wiki/physical-design
+
+Added section 4.2.5 [Detailed Disk IO Estimation Using Index] in physical design **https://github.com/w4111/scribenotes/wiki/physical-design#425-detailed-disk-io-estimation-using-index**
 
 Akshat Mittal (am5022, aksmit94)
 
