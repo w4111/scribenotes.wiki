@@ -407,6 +407,7 @@ A continuation of the process of evaluating queries:
 ![](https://github.com/zzhanzzhao/scribenotes/blob/master/7.png)
 
 * **Visual Representation of Joins** 
+
 Below is the visual representation of SQL joins that I find most helpful when learning different types of joins. 
 Copy right belongs to C.L.Moffatt, 2008.
 
@@ -414,7 +415,7 @@ Note that in practice,
 - 'left join' = 'left outer join'
 - 'right join' = 'right outer join'
 - 'full join' = 'full outer join'
-- if you use 'join' without specify the join type, it is default to be inner join.
+- if you use 'join' without specifying join type, it is default to be 'inner join'.
  
 ![](https://github.com/elinsun/project1-s19/blob/master/Visual_SQL_JOINS_orig.jpg)
 
