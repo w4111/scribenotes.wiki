@@ -18,7 +18,10 @@ Akshat Mittal (am5022, aksmit94)
 6. Miscellaneous grammar and typo fixes and improved phrasing where required in Recovery module 
 
 Antonia Lovjer (al3273, AntoniaLovjer)
-1. Edited the description of equi-join/theta-join in [[https://github.com/w4111/scribenotes/wiki/Relational-Algebra | Antonia Lovjer]]
+1. Edited the description of equi-join/theta-join 
+[[https://github.com/w4111/scribenotes/wiki/Relational-Algebra | Antonia Lovjer]]
+2. Reworked the section on Strict 2PL, clarifying definitions and adding visualizations. 
+[[https://github.com/w4111/scribenotes/wiki/Transactions]]
 
 Yu Han Huang (yh3093, floraxhuang)
 1. Edited the reasons for relations to be BCNF or not in Example 5.1. 5.2, 5.3
