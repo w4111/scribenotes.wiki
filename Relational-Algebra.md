@@ -275,7 +275,7 @@ This query can be explained from the *innermost* loop to the *outermost* loop -
 * 2 = Selected all the books that the student has not reserved
 * 1 = Select students where (query 2) returns empty, or where there are  no books that the student hasn't reserved
 
-### Aside: Another way of express division in SQL (using COUNT)
+### Another way of express division in SQL (using COUNT)
 First look at an example:
 (B=Boats table; S=Sailors table; R=Reserves table)
 
@@ -291,18 +291,18 @@ SELECT sname FROM S -- 1
 * -- 3: That they DO NOT have a reservation with.
 
 Here we use Double Negation method:
- Pick a Sailor
- Then, pick a boat
- See if there is NOT a reservation for that sailor for that boat
- If there is a reservation for that boat (NOT EXISTS does not trip) it comes back out and finds the next boat
- It tries to find an example where there isn’t a reservation
- As soon as it gets all the way through, if that sname has not tripped anything (in other words, it has found that there DOES exist a reservation with that Sailor for EVERY boat), then that sname is added to the result set.
+* Pick a Sailor
+* Then, pick a boat
+* See if there is NOT a reservation for that sailor for that boat
+* If there is a reservation for that boat (NOT EXISTS does not trip) it comes back out and finds the next boat
+* It tries to find an example where there isn’t a reservation
+* As soon as it gets all the way through, if that sname has not tripped anything (in other words, it has found that there DOES exist a reservation with that Sailor for EVERY boat), then that sname is added to the result set.
 
 Alternatively, we can use “count” – kind of “cheating” but doesn’t always work. It works most times, but there are 
 instances where it won’t work
- Use “count” on the number of boats – how many unique? 5
- S X R and group by Sailor
- Use “distinct count” – if they have also uniquely reserved 5 boats then if the # boats and unique reservations are equal
+* Use “count” on the number of boats – how many unique? 5
+* S X R and group by Sailor
+* Use “distinct count” – if they have also uniquely reserved 5 boats then if the # boats and unique reservations are equal
 then they must have reserved all boats.
 ![](https://github.com/ff-uva/homework-1/blob/master/3.jpg)
 ![](https://github.com/ff-uva/homework-1/blob/master/4.jpg)
