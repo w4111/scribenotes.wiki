@@ -16,6 +16,9 @@ Addison Li(yl3870, addyying)
 + Added more examples on 2.3 [Example 2.3](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23)
 + Modified bullet points to coherent short paragraphs for easy understanding 
 
+Litchi Yang (ly2465, litchiyang1225)
+Added section 4.2.5 [Detailed Disk IO Estimation Using Index] in physical design https://github.com/w4111/scribenotes/wiki/physical-design
+
 Akshat Mittal (am5022, aksmit94)
 
 [Link to commit differences](https://github.com/w4111/scribenotes/wiki/Recovery/_compare/c8ae8fec64de7c1b1c30651404b8329d7d8be73e...f1b70c6935be53bf99f3f0e68f2638e029d1a996)
