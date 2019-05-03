@@ -7,7 +7,8 @@ Eugene Wu (ew2493, sirrice)
 1. Created first entry in [[contributor's page | Contributors]].   [Link to commit differences](https://github.com/w4111/scribenotes/wiki/Contributors/_compare/a510259b3d2fc0c2d0efbd6eb95933b2afff9521...44e9eb05a5103845d5b60fd64b6ccbb044084c70).  Click of "yyy revisions" under the page title.
 
 Yilin Sun(ys2780, elinsun)
-[SQL, https://github.com/w4111/scribenotes/wiki/SQL]
+
+[SQL](https://github.com/w4111/scribenotes/wiki/SQL)
 1. added visual representation and notes on different types of joins.
 
 Addison Li(yl3870, addyying)
