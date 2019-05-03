@@ -7,12 +7,15 @@ Eugene Wu (ew2493, sirrice)
 1. Created first entry in [[contributor's page | Contributors]].   [Link to commit differences](https://github.com/w4111/scribenotes/wiki/Contributors/_compare/a510259b3d2fc0c2d0efbd6eb95933b2afff9521...44e9eb05a5103845d5b60fd64b6ccbb044084c70).  Click of "yyy revisions" under the page title.
 
 Addison Li(yl3870, addyying)
+
 [Query Processing]
-https://github.com/w4111/scribenotes/wiki/Query-proc
-+ Explained Access Path at part II
-+ Added explanation at example 2.1
-+ Added 2.3, 2.2.1
-+ Added more examples on 2.3
+(https://github.com/w4111/scribenotes/wiki/Query-proc)
++ Explained Access Path at part II [How to pick access path] (https://github.com/w4111/scribenotes/wiki/Query-proc#23-how-to-pick-access-paths)
++ Added explanation at example 2.1 [example 2.1] (https://github.com/w4111/scribenotes/wiki/Query-proc#21-example)
++ Added Example 2.3 [example-23](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23) 
++ Added 2.2.1 [Index + matching condition] (https://github.com/w4111/scribenotes/wiki/Query-proc#221-index--matching-condition)
++ Added more examples on 2.3 [Example 2.3] (https://github.com/w4111/scribenotes/wiki/Query-proc#example-23)
++ Modified bullet points to coherent short paragraphs for easy understanding 
 
 Akshat Mittal (am5022, aksmit94)
 
