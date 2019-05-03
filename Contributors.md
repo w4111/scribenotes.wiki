@@ -6,11 +6,6 @@ Your name (UNI and **GitHub** username)
 Eugene Wu (ew2493, sirrice)
 1. Created first entry in [[contributor's page | Contributors]].   [Link to commit differences](https://github.com/w4111/scribenotes/wiki/Contributors/_compare/a510259b3d2fc0c2d0efbd6eb95933b2afff9521...44e9eb05a5103845d5b60fd64b6ccbb044084c70).  Click of "yyy revisions" under the page title.
 
-Yilin Sun(ys2780, elinsun)
-
-[SQL](https://github.com/w4111/scribenotes/wiki/SQL)
-1. added visual representation and notes on different types of joins.
-
 Addison Li(yl3870, addyying)
 
 [Query Processing](https://github.com/w4111/scribenotes/wiki/Query-proc)
@@ -20,6 +15,11 @@ Addison Li(yl3870, addyying)
 4. Added 2.2.1 [Index + matching condition](https://github.com/w4111/scribenotes/wiki/Query-proc#221-index--matching-condition)
 5. Added more examples on 2.3 [Example 2.3](https://github.com/w4111/scribenotes/wiki/Query-proc#example-23)
 6. Modified bullet points to coherent short paragraphs for easy understanding 
+
+Yilin Sun(ys2780, elinsun)
+
+[SQL](https://github.com/w4111/scribenotes/wiki/SQL)
+1. added visual representation and notes on different types of joins.
 
 Litchi Yang (ly2465, litchiyang1225/litchiyang)
 
