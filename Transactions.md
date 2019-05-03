@@ -219,18 +219,19 @@ A conflict serializable issue is not perfect, and certain issues can still arise
 In this situation, a first transaction’s operations depend on those of a second transaction. The second transaction commits, but the first transaction later aborts, meaning that what the second transaction committed has false information. Here is an example showing this scenario:
 * T1:`R(A) W(A)`&emsp;&emsp;&emsp;&emsp;`R(B)ABORT`
 * T2:&emsp;&emsp;&emsp;&emsp;`R(A)COMMIT`   
-We see here that T1 wrote to A, then T2 read A and committed. But then T2 aborted, meaning that what T2 read is not correct! This situation can be very dangerous in practice. Imagine that you are dealing with very sensitive information, and now your user has been given incorrect data. 
+We see here that T1 wrote to A, then T2 read A and committed. But then T1 aborted, meaning that what T2 read is not correct! This situation can be very dangerous in practice. Imagine that you are dealing with very sensitive information, and now your user has been given incorrect data. 
 
-   * **Cascading Rollback**    
+  * **Cascading Rollback**    
 
 A cascading rollback occurs when two transactions have operations that depend on each other’s output, and one transaction aborts, causing the other transaction to have to undo its operations. An example is shown below:
 * T1:`R(A) W(B) W(A)`&emsp;&emsp;&emsp;&emsp;`ABORT`
 * T2:&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;`R(A)W(A)`
-In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right after. Although T1 only want to abort its own modification on A, T2's modification is aborted as well because T2 had not committed its modifications on A. 
+
+In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right after. Although T1 only wanted to abort its own modification on A, T2's modification is aborted as well because T2 had not committed its modifications on A. 
 
 * How can we prevent these two issues?
    * **Lock-based concurrency control**
-       * The idea is to have a shared (read) lock where both transactions can perform the function and exclusive (write) lock where only one party can write on an object at a time. 
+       * Locks provide a transaction the permission to read or write certain data. There exist two types of locks: shared and exclusive. A shared (read) lock is when both transactions can perform the function and exclusive (write) locks where only one party can write on an object at a time. 
     
    * **Strict two-phase locking (Strict 2PL):**
 
@@ -238,6 +239,8 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
                
            * Growing phase: during which locks are acquired by transactions
            * Shrinking phase: during which the locks are released. The start of the shrinking phase for a transaction is marked by that transaction’s COMMIT/ABORT. Once this occurs, all locks are released by that transaction. 
+
+![](https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/strict2PLexample.png)
                
        * pros:
 
@@ -246,10 +249,9 @@ In this case, T2 reads the uncommitted data updated by T1, but T1 aborts right a
 	      3. Sufficient to guarantee conflict serializability.
 
       * cons: May lead to deadlocks.（Solution: Detection or Prevention）            
-![](https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/strict2PLexample.png)
       * Deadlock
          * When there is an exclusive lock on T1, T2 has to wait for T1 to commit. But if T1 also needs to wait for T2 to release the exclusive locks, then there might be a deadlock where no transaction can commit.
-![](https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/deadlock.png)
+![](https://github.com/AntoniaLovjer/W4111ScribeNotes/blob/master/deadlockstrict2PL.png)
       * Number of locks :
            * When executing a query, the number of read locks needed should be consistent with the number of tuples/pages it actually reads. Let's take a look at an example:
                * Suppose table T contains 10 records, id is the primary key, and we want to execute the following query as a transaction: UPDATE T SET a = a + 10 WHERE id = 10. So how many tuple read locks will this transaction acquire? Because there are totally 10 records and there is no index, we have to scan through all the tuples to find the one we want. Each tuple requires a read lock, hence there should be 10 tuple read locks.
