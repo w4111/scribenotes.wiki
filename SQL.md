@@ -415,7 +415,7 @@ Note that in practice,
 - 'left join' = 'left outer join'
 - 'right join' = 'right outer join'
 - 'full join' = 'full outer join'
-- if you use 'join' without specifying join type, it is default to be 'inner join'.
+- if you use 'join' without specifying join type, by default it is equivalent to 'inner join'.
  
 ![](https://github.com/elinsun/project1-s19/blob/master/Visual_SQL_JOINS_orig.jpg)
 
