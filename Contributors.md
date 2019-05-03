@@ -33,7 +33,7 @@ Akshat Mittal (am5022, aksmit94)
 
 Antonia Lovjer (al3273, AntoniaLovjer)
 1. Edited the description of equi-join/theta-join 
-[[https://github.com/w4111/scribenotes/wiki/Relational-Algebra | Antonia Lovjer]]
+[[https://github.com/w4111/scribenotes/wiki/Relational-Algebra]]
 2. Reworked the section on Strict 2PL, clarifying definitions and adding visualizations. 
 [[https://github.com/w4111/scribenotes/wiki/Transactions]]
 3. Edited the relational algebra definition of union compatible. 
