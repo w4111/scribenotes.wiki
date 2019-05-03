@@ -416,3 +416,35 @@ If we use 8kb pages to store integers and pointers, we can store roughly 500 ent
 - **Example 2:** If we have a uniform data distribution, only need equality constraints, and have no need for inserts: hash index
 
 **General guideline: Everything is predicated on the query you are running and its WHERE clause. Put a different way, the attributes and the types of predicates being applied to those attributes.**
+
+### 4.2.5 Detailed Disk IO Estimation Using Index
+#### Preparation
+* tuples per data page: 
+N * tuple size = page size * fill factor
+* fanout in directory page: 
+N * key size + (N+1) * pointer size = page size * fill factor
+* entries per leaf page: 
+N * (key size + pointer size) = page size * fill factor
+
+### B+ Tree Index
+#### primary index: 
+index height = log_fanout(leaf pages) = log_fanout(# tuples / tuples per page)\
+scan in leaf pages = 1 + overflow = selectivity * # tuples / tuples per page
+* total = index height + scan in leaf pages
+
+#### secondary index: 
+index height = log_fanout(leaf pages) = log_fanout(# <key, pointer> entries / entries per leaf page)\
+scan in leaf pages = 1 + overflow = selectivity * # entries / entries per leaf page\
+pointer lookup = selectivity * # entries
+* If only index needs to be returned: total = index height + scan in leaf pages
+* Otherwise: total = index height + scan in leaf pages + pointer lookup
+
+### Hash Index
+#### primary index: 
+scan in hash bucket = 1 + overflow = selectivity * # tuples / tuples per page
+
+#### secondary index: 
+scan in hash bucket = 1 + overflow = selectivity * # entries / entries per leaf page\
+pointer lookup = selectivity * # entries
+* If only index needs to be returned: total = scan in hash bucket
+* Otherwise: total = scan in hash bucket + pointer lookup
